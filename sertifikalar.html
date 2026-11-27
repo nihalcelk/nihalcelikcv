@@ -5,309 +5,316 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sertifikalarım ve Katılım Belgelerim | Nihal Çelik</title>
   <style>
+    :root {
+      --bg: #dfd4c3;
+      --card: #f7f2ea;
+      --ink: #241d16;
+      --muted: #5c5144;
+      --accent: #9c7444;
+      --border: rgba(156, 116, 68, 0.35);
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 32px 20px 64px;
-      background: #17120e;
-      color: #f4eee5;
-      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
     }
-    .page-wrap {
+    .nav {
       max-width: 1120px;
       margin: 0 auto;
-    }
-    .top-bar {
+      padding: 24px 28px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(181, 139, 85, 0.35);
+      gap: 16px;
     }
-    .back-link {
-      color: #f4eee5;
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink);
       text-decoration: none;
-      border: 1px solid rgba(181, 139, 85, 0.55);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.85;
+    }
+    .nav-links a:hover { opacity: 1; text-decoration: underline; }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 28px 72px;
+    }
+    .kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 2.4rem;
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+    .subtitle {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--muted);
+      margin: 0 0 36px;
+      font-size: 1rem;
     }
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 20px;
+      gap: 20px;
     }
     .cert-card {
-      background: rgba(244, 238, 229, 0.06);
-      border: 1px solid rgba(181, 139, 85, 0.38);
-      border-radius: 12px;
-      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+    }
+    .cert-badge {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .cert-title {
+      margin: 6px 0 6px;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+    .cert-org {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
     }
     .cert-open-btn {
-      background: rgba(181, 139, 85, 0.18);
-      color: #f4eee5;
-      border: 1px solid rgba(181, 139, 85, 0.6);
-      border-radius: 8px;
-      padding: 8px 12px;
+      align-self: flex-start;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--accent);
+      padding: 0 0 4px;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       cursor: pointer;
     }
-    @media (max-width: 1000px) {
+    @media (max-width: 1020px) {
       .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 580px) {
       .cert-grid { grid-template-columns: 1fr; }
     }
-    #certModal {
+    #modalBackdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      z-index: 9999;
+      background: rgba(24, 19, 14, 0.72);
+      z-index: 999;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
-    #certModal.open { display: flex; }
-    #certModalBox {
-      background: #1f1914;
-      border: 1px solid rgba(181, 139, 85, 0.65);
+    #modalBackdrop.open { display: flex; }
+    #modalCard {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      max-width: 820px;
+      max-width: 780px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 88vh;
       overflow: auto;
-      padding: 22px;
+      padding: 24px;
     }
   </style>
 </head>
 <body>
-  <div class="page-wrap">
-    <div class="top-bar">
-      <h1 style="margin:0;font-size:1.5rem;">Sertifikalarım ve Katılım Belgelerim</h1>
-      <a class="back-link" href="index.html#egitim">← Eğitim Yolculuğuna Dön</a>
-    </div>
+  <header class="nav">
+    <a class="brand" href="index.html">N.C.</a>
+    <nav class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="index.html#hakkimda">Hakkımda</a>
+      <a href="index.html#egitim">Eğitim</a>
+      <a href="index.html#deneyimler">Deneyimler</a>
+      <a href="sertifikalar.html">Sertifikalar</a>
+      <a href="index.html#iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="kicker">Eğitim &amp; Gelişim</div>
+    <h1>Sertifikalarım ve Katılım Belgelerim</h1>
+    <p class="subtitle">Katıldığım programlar, belgeler ve aktif sürdürdüğüm Dijital Üniversite Platformu kayıtları.</p>
+
     <div class="cert-grid">
-              <article class="cert-card"
-                data-title="Dijital Üniversite Platformu — Yapay Zeka ve Sosyal Sürdürülebilirlik"
-                data-org="Dijital Üniversite Platformu"
-                data-date="2026–2027 · Devam Ediyor"
-                data-note="Dijital Üniversite Platformu kapsamında aktif olarak sürdürülen Yapay Zeka ve Sosyal Sürdürülebilirlik dersleri katılımcı hatıra kartı."
-                data-file="dup-hatira-karti-nihal-celik.png">
-                <span class="cert-badge">2026–2027 · Devam Ediyor</span>
-                <h3 class="cert-title">Dijital Üniversite Platformu</h3>
-                <p class="cert-org">Yapay Zeka · Sosyal Sürdürülebilirlik</p>
-                <div class="cert-actions">
-                  <button type="button" class="cert-open-btn" data-file="dup-hatira-karti-nihal-celik.png">Kartı Görüntüle →</button>
-                </div>
-              </article>
-          <article class="cert-card"
-            data-title="Borusan Eşitlik Okulu Başarı Sertifikası"
-            data-org="Borusan ve toptalent School"
-            data-date="03/02/2026"
-            data-note="Borusan Eşitlik Okulu modüllerinin tamamlanması üzerine verilen başarı sertifikası."
-            data-file="belgeler/borusan.pdf">
-            <div>
-              <span class="cert-preview-tag">Başarı Sertifikası</span>
-              <h4 class="cert-title">Borusan Eşitlik Okulu</h4>
-              <p class="cert-meta">Borusan · 03/02/2026</p>
-            </div>
-            <div class="cert-actions">
-              <button type="button" class="cert-open-btn">Önizle →</button>
-              <a class="card-action-link" href="belgeler/borusan.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
-            </div>
-          </article>
-
-          <article class="cert-card"
-            data-title="Zorlu Deneyimlere Duyarlı Destek Teşekkür Belgesi"
-            data-org="Türk Kızılay — Kızılay Akademi"
-            data-date="23 Kasım 2025"
-            data-note="Kızılay Akademi tarafından çevrim içi düzenlenen Zorlu Deneyimlere Duyarlı Destek programı katılım ve teşekkür belgesi."
-            data-file="belgeler/kız-destek.pdf">
-            <div>
-              <span class="cert-preview-tag">Teşekkür Belgesi</span>
-              <h4 class="cert-title">Zorlu Deneyimlere Duyarlı Destek</h4>
-              <p class="cert-meta">Türk Kızılay Akademi · 23 Kasım 2025</p>
-            </div>
-            <div class="cert-actions">
-              <button type="button" class="cert-open-btn">Önizle →</button>
-              <a class="card-action-link" href="belgeler/kız-destek.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
-            </div>
-          </article>
-
-          <article class="cert-card"
-            data-title="Davranışsal Bağımlılıkları Anlamak Katılım Belgesi"
-            data-org="İstanbul Sabahattin Zaim Üniversitesi Bağımlılıkla Mücadele Komisyonu"
-            data-date="02 Aralık 2025"
-            data-note="Davranışsal Bağımlılıkları Anlamak etkinliğine katılım belgesi."
-            data-file="belgeler/izu-bagimlilik.pdf">
-            <div>
-              <span class="cert-preview-tag">Katılım Belgesi</span>
-              <h4 class="cert-title">Davranışsal Bağımlılıkları Anlamak</h4>
-              <p class="cert-meta">İzü · 02 Aralık 2025</p>
-            </div>
-            <div class="cert-actions">
-              <button type="button" class="cert-open-btn">Önizle →</button>
-              <a class="card-action-link" href="belgeler/izu-bagimlilik.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
-            </div>
-          </article>
-
-          <article class="cert-card"
-            data-title="İş Kulübü Eğitimi Katılım Belgesi"
-            data-org="Türkiye İş Kurumu (İŞKUR) — Beyoğlu Hizmet Merkezi"
-            data-date="31 Ekim 2025"
-            data-note="Özgeçmiş hazırlama ve mülakat teknikleri konulu İş Kulübü eğitimine katılım belgesi."
-            data-file="belgeler/iskur.pdf">
-            <div>
-              <span class="cert-preview-tag">Katılım Belgesi</span>
-              <h4 class="cert-title">İş Kulübü: Özgeçmiş ve Mülakat</h4>
-              <p class="cert-meta">İŞKUR · 31 Ekim 2025</p>
-            </div>
-            <div class="cert-actions">
-              <button type="button" class="cert-open-btn">Önizle →</button>
-              <a class="card-action-link" href="belgeler/iskur.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
-            </div>
-          </article>
-
-          <article class="cert-card"
-            data-title="Akran Eğitimi Katılım Belgesi"
-            data-org="Genç Kızılay — İÜÜ Genç Kızılay Eğitim Birimi"
-            data-date="Katılım Belgesi"
-            data-note="Genç Kızılay tarafından düzenlenen Akran Eğitimi katılım belgesi."
-            data-file="belgeler/genckizilay-akran.png">
-            <div>
-              <span class="cert-preview-tag">Katılım Belgesi</span>
-              <h4 class="cert-title">Akran Eğitimi</h4>
-              <p class="cert-meta">Genç Kızılay · Katılım Belgesi</p>
-            </div>
-            <div class="cert-actions">
-              <button type="button" class="cert-open-btn">Önizle →</button>
-              <a class="card-action-link" href="belgeler/genckizilay-akran.png" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
-            </div>
-          </article>
-
-          <article class="cert-card"
-            data-title="Tez Yazma Süreci Söyleşisi Katılım Belgesi"
-            data-org="Sosyal Hizmet Federasyonu — Sosyal Hizmet Akademisi"
-            data-date="7 Ekim 2025"
-            data-note="Tez Yazma Süreci: Kaynak, Yöntem ve Motivasyon söyleşisi katılım belgesi."
-            data-file="belgeler/shf-tez.pdf">
-            <div>
-              <span class="cert-preview-tag">Katılım Belgesi</span>
-              <h4 class="cert-title">Tez Yazma Süreci Söyleşisi</h4>
-              <p class="cert-meta">Sosyal Hizmet Akademisi · 7 Ekim 2025</p>
-            </div>
-            <div class="cert-actions">
-              <button type="button" class="cert-open-btn">Önizle →</button>
-              <a class="card-action-link" href="belgeler/shf-tez.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
-            </div>
-          </article>
-
-          <article class="cert-card"
-            data-title="Sosyal Medyada İçerik Üretim Süreci Sertifikası"
-            data-org="BTK Akademi ve Ankara Sosyal Bilimler Üniversitesi"
-            data-date="26.06.2026"
-            data-note="Sosyal Medyada İçerik Üretim Süreci, Hikâye Anlatıcılığı ve Görsel Dil eğitimi katılım sertifikası."
-            data-file="belgeler/btk-icerik.pdf">
-            <div>
-              <span class="cert-preview-tag">Katılım Sertifikası</span>
-              <h4 class="cert-title">İçerik Üretimi, Hikâye ve Görsel Dil</h4>
-              <p class="cert-meta">BTK Akademi ve ASBÜ · 26.06.2026</p>
-            </div>
-            <div class="cert-actions">
-              <button type="button" class="cert-open-btn">Önizle →</button>
-              <a class="card-action-link" href="belgeler/btk-icerik.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
-            </div>
-          </article>
-
-          <article class="cert-card"
-            data-title="Madde Bağımlılığı Farkındalık Eğitimi Katılım Belgesi"
-            data-org="MEB Hayat Boyu Öğrenme Genel Müdürlüğü"
-            data-date="06/08/2026"
-            data-note="Madde Bağımlılığı Farkındalık Eğitimi Kurs Programı katılım belgesi (kişisel veriler güvenlik gereği gizlenmiştir)."
-            data-file="">
-            <div>
-              <span class="cert-preview-tag">Katılım Belgesi</span>
-              <h4 class="cert-title">Madde Bağımlılığı Farkındalık Eğitimi</h4>
-              <p class="cert-meta">MEB · 06/08/2026</p>
-            </div>
-            <div class="cert-actions">
-              <button type="button" class="cert-open-btn">Detayı İncele →</button>
-            </div>
-          </article>
+      <article class="cert-card"
+        data-title="Dijital Üniversite Platformu — Yapay Zeka ve Sosyal Sürdürülebilirlik"
+        data-org="Dijital Üniversite Platformu · 2026–2027 (Devam Ediyor)"
+        data-note="Dijital Üniversite Platformu kapsamında aktif olarak alınan Yapay Zeka ve Sosyal Sürdürülebilirlik dersleri."
+        data-file="dup-hatira-karti-nihal-celik.png">
+        <div>
+          <div class="cert-badge">2026–2027 · Devam Ediyor</div>
+          <h2 class="cert-title">Dijital Üniversite Platformu</h2>
+          <p class="cert-org">Yapay Zeka · Sosyal Sürdürülebilirlik</p>
         </div>
-      </div>
-  </div>
+        <button type="button" class="cert-open-btn">Kartı Görüntüle →</button>
+      </article>
 
-  <div id="certModal">
-    <div id="certModalBox">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
-        <h2 id="mTitle" style="margin:0;font-size:1.15rem;"></h2>
-        <button type="button" id="mClose" style="background:transparent;color:#f4eee5;border:1px solid rgba(181,139,85,0.5);border-radius:6px;padding:6px 12px;cursor:pointer;">Kapat ✕</button>
+      <article class="cert-card" data-title="Borusan Eşitlik Okulu" data-org="Borusan · 03/02/2026" data-note="Başarı Sertifikası">
+        <div>
+          <div class="cert-badge">Başarı Sertifikası</div>
+          <h2 class="cert-title">Borusan Eşitlik Okulu</h2>
+          <p class="cert-org">Borusan · 03/02/2026</p>
+        </div>
+        <button type="button" class="cert-open-btn">Detayı İncele →</button>
+      </article>
+
+      <article class="cert-card" data-title="Zorlu Deneyimlere Duyarlı Destek" data-org="Türk Kızılay Akademi · 23 Kasım 2025" data-note="Teşekkür Belgesi">
+        <div>
+          <div class="cert-badge">Teşekkür Belgesi</div>
+          <h2 class="cert-title">Zorlu Deneyimlere Duyarlı Destek</h2>
+          <p class="cert-org">Türk Kızılay Akademi · 23 Kasım 2025</p>
+        </div>
+        <button type="button" class="cert-open-btn">Detayı İncele →</button>
+      </article>
+
+      <article class="cert-card" data-title="Davranışsal Bağımlılıkları Anlamak" data-org="İzü · 02 Aralık 2025" data-note="Katılım Belgesi">
+        <div>
+          <div class="cert-badge">Katılım Belgesi</div>
+          <h2 class="cert-title">Davranışsal Bağımlılıkları Anlamak</h2>
+          <p class="cert-org">İzü · 02 Aralık 2025</p>
+        </div>
+        <button type="button" class="cert-open-btn">Detayı İncele →</button>
+      </article>
+
+      <article class="cert-card" data-title="İş Kulübü: Özgeçmiş ve Mülakat" data-org="İŞKUR · 31 Ekim 2025" data-note="Katılım Belgesi">
+        <div>
+          <div class="cert-badge">Katılım Belgesi</div>
+          <h2 class="cert-title">İş Kulübü: Özgeçmiş ve Mülakat</h2>
+          <p class="cert-org">İŞKUR · 31 Ekim 2025</p>
+        </div>
+        <button type="button" class="cert-open-btn">Detayı İncele →</button>
+      </article>
+
+      <article class="cert-card" data-title="Akran Eğitimi" data-org="Genç Kızılay · Katılım Belgesi" data-note="Katılım Belgesi">
+        <div>
+          <div class="cert-badge">Katılım Belgesi</div>
+          <h2 class="cert-title">Akran Eğitimi</h2>
+          <p class="cert-org">Genç Kızılay · Katılım Belgesi</p>
+        </div>
+        <button type="button" class="cert-open-btn">Detayı İncele →</button>
+      </article>
+
+      <article class="cert-card" data-title="Tez Yazma Süreci Söyleşisi" data-org="Sosyal Hizmet Akademisi · 7 Ekim 2025" data-note="Katılım Belgesi">
+        <div>
+          <div class="cert-badge">Katılım Belgesi</div>
+          <h2 class="cert-title">Tez Yazma Süreci Söyleşisi</h2>
+          <p class="cert-org">Sosyal Hizmet Akademisi · 7 Ekim 2025</p>
+        </div>
+        <button type="button" class="cert-open-btn">Detayı İncele →</button>
+      </article>
+
+      <article class="cert-card" data-title="İçerik Üretimi, Hikâye ve Görsel Dil" data-org="BTK Akademi ve ASBÜ · 26.06.2026" data-note="Katılım Sertifikası">
+        <div>
+          <div class="cert-badge">Katılım Sertifikası</div>
+          <h2 class="cert-title">İçerik Üretimi, Hikâye ve Görsel Dil</h2>
+          <p class="cert-org">BTK Akademi ve ASBÜ · 26.06.2026</p>
+        </div>
+        <button type="button" class="cert-open-btn">Detayı İncele →</button>
+      </article>
+
+      <article class="cert-card" data-title="Madde Bağımlılığı Farkındalık Eğitimi" data-org="MEB · 06/08/2026" data-note="Katılım Belgesi">
+        <div>
+          <div class="cert-badge">Katılım Belgesi</div>
+          <h2 class="cert-title">Madde Bağımlılığı Farkındalık Eğitimi</h2>
+          <p class="cert-org">MEB · 06/08/2026</p>
+        </div>
+        <button type="button" class="cert-open-btn">Detayı İncele →</button>
+      </article>
+    </div>
+  </main>
+
+  <div id="modalBackdrop">
+    <div id="modalCard">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <h2 id="mTitle" style="margin:0 0 6px;font-size:1.3rem;"></h2>
+          <p id="mOrg" style="margin:0 0 12px;font-family:sans-serif;color:#5c5144;"></p>
+        </div>
+        <button id="mClose" type="button" style="border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;">Kapat ✕</button>
       </div>
-      <p id="mNote" style="margin:0 0 14px;opacity:0.9;"></p>
-      <div id="mBody"></div>
+      <p id="mNote" style="margin:0 0 16px;font-family:sans-serif;"></p>
+      <div id="mVisual"></div>
     </div>
   </div>
 
   <script>
     (function () {
-      const modal = document.getElementById("certModal");
+      const backdrop = document.getElementById("modalBackdrop");
       const mTitle = document.getElementById("mTitle");
+      const mOrg = document.getElementById("mOrg");
       const mNote = document.getElementById("mNote");
-      const mBody = document.getElementById("mBody");
+      const mVisual = document.getElementById("mVisual");
       const mClose = document.getElementById("mClose");
 
-      function closeM() {
-        modal.classList.remove("open");
-        mBody.innerHTML = "";
+      function closeModal() {
+        backdrop.classList.remove("open");
+        mVisual.innerHTML = "";
       }
-      mClose.addEventListener("click", closeM);
-      modal.addEventListener("click", function (e) { if (e.target === modal) closeM(); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeM(); });
 
-      document.addEventListener("click", function (e) {
-        const trigger = e.target.closest(".cert-open-btn, .cert-card");
-        if (!trigger || e.target.closest("a")) return;
-        const card = trigger.classList.contains("cert-card") ? trigger : trigger.closest(".cert-card");
-        const file = (trigger.getAttribute("data-file") || card.getAttribute("data-file") || "").trim();
-        const title = card.getAttribute("data-title") || card.querySelector("h3, h4")?.textContent?.trim() || "Belge";
-        const note = card.getAttribute("data-note") || card.querySelector("p")?.textContent?.trim() || "";
+      mClose.addEventListener("click", closeModal);
+      backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
-        mTitle.textContent = title;
-        mNote.textContent = note;
-        mBody.innerHTML = "";
+      document.querySelectorAll(".cert-open-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const card = btn.closest(".cert-card");
+          mTitle.textContent = card.dataset.title || "";
+          mOrg.textContent = card.dataset.org || "";
+          mNote.textContent = card.dataset.note || "";
+          mVisual.innerHTML = "";
 
-        if (file) {
-          if (file.toLowerCase().endsWith(".pdf")) {
-            const iframe = document.createElement("iframe");
-            iframe.src = encodeURI(file);
-            iframe.style.width = "100%";
-            iframe.style.height = "480px";
-            iframe.style.border = "0";
-            mBody.appendChild(iframe);
-          } else {
+          if (card.dataset.file) {
             const img = document.createElement("img");
-            img.src = encodeURI(file);
-            img.alt = title;
+            img.src = encodeURI(card.dataset.file);
+            img.alt = card.dataset.title || "Hatıra Kartı";
             img.style.maxWidth = "100%";
             img.style.height = "auto";
             img.style.display = "block";
             img.style.margin = "0 auto";
-            img.style.borderRadius = "8px";
+            img.style.borderRadius = "10px";
             img.onerror = function () {
-              mBody.innerHTML = '<p style="padding:12px;border:1px dashed rgba(181,139,85,0.5);border-radius:8px;">Görsel dosyası bulunamadı: <code>' + file + '</code>. Lütfen görselin <code>nihalcelikcv</code> klasöründe aynı adla bulunduğunu kontrol edin.</p>';
+              mVisual.innerHTML = '<div style="padding:16px;border:1px solid var(--border);border-radius:10px;background:#fff;font-family:sans-serif;"><strong>Dijital Üniversite Platformu · Katılımcı: Nihal Çelik</strong><br/>Yapay Zeka ve Sosyal Sürdürülebilirlik (2026–2027)<br/><small>Kart görselini açmak için <code>' + card.dataset.file + '</code> dosyasını <code>nihalcelikcv</code> klasörüne ekleyip GitHub\'a gönderin.</small></div>';
             };
-            mBody.appendChild(img);
+            mVisual.appendChild(img);
           }
-        }
-        modal.classList.add("open");
+          backdrop.classList.add("open");
+        });
       });
     })();
   </script>
