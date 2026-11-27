@@ -348,9 +348,9 @@
     }
 
     .hero-role {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 500;
-      color: var(--bronze);
+      color: var(--champagne);
       letter-spacing: 0.05em;
       margin-bottom: 14px;
       min-height: 1.65em;
@@ -363,7 +363,7 @@
       display: inline-block;
       width: 2px;
       height: 1.1em;
-      background-color: var(--champagne);
+      background-color: var(--bronze);
       animation: blinkCursor 0.9s steps(1) infinite;
     }
 
@@ -375,8 +375,8 @@
     .hero-quote {
       font-family: var(--font-script);
       font-style: italic;
-      font-size: 1.38rem;
-      color: var(--beige);
+      font-size: 1.4rem;
+      color: var(--ivory);
       margin-bottom: 30px;
       max-width: 540px;
       min-height: 1.8em;
@@ -481,7 +481,7 @@
       text-align: right;
     }
 
-    /* ==================== HAKKIMDA (SADE & KURUMSAL) ==================== */
+    /* ==================== HAKKIMDA ==================== */
     .about-section {
       background-color: var(--cream);
     }
@@ -563,7 +563,7 @@
       color: var(--espresso);
     }
 
-    /* ==================== YALNIZCA EĞİTİM & SERTİFİKALAR: SAYI SAYMA & ZAMAN ÇİZELGESİ ==================== */
+    /* ==================== EĞİTİM & SERTİFİKALAR: SAYI SAYMA & ZAMAN ÇİZELGESİ ==================== */
     .education-section {
       background-color: var(--dark-coffee);
       color: var(--ivory);
@@ -577,8 +577,8 @@
     }
 
     .stat-box {
-      background-color: rgba(244, 238, 229, 0.05);
-      border: 1px solid rgba(181, 139, 85, 0.35);
+      background-color: rgba(244, 238, 229, 0.06);
+      border: 1px solid rgba(181, 139, 85, 0.42);
       border-radius: var(--radius);
       padding: 20px 22px;
     }
@@ -594,9 +594,9 @@
     }
 
     .stat-label {
-      font-size: 0.82rem;
-      color: var(--beige);
-      letter-spacing: 0.05em;
+      font-size: 0.84rem;
+      color: var(--ivory);
+      letter-spacing: 0.04em;
     }
 
     .timeline {
@@ -612,7 +612,7 @@
       top: 6px;
       bottom: 6px;
       width: 2px;
-      background-color: rgba(181, 139, 85, 0.2);
+      background-color: rgba(181, 139, 85, 0.25);
     }
 
     .timeline-progress-line {
@@ -620,38 +620,23 @@
       left: 7px;
       top: 6px;
       width: 2px;
-      height: 0%;
-      max-height: calc(100% - 12px);
-      background: linear-gradient(to bottom, var(--champagne), var(--bronze));
-      transition: height 0.9s var(--anim-ease);
-    }
-
-    .education-section.edu-active .timeline-progress-line {
       height: calc(100% - 12px);
+      background: linear-gradient(to bottom, var(--champagne), var(--bronze));
     }
 
     .timeline-item {
       position: relative;
       margin-bottom: 28px;
-      background-color: rgba(89, 72, 59, 0.35);
-      border: 1px solid rgba(181, 139, 85, 0.3);
+      background-color: rgba(89, 72, 59, 0.42);
+      border: 1px solid rgba(181, 139, 85, 0.38);
       border-radius: var(--radius);
       padding: 22px 26px;
-      opacity: 0.35;
-      transform: translateX(-14px);
-      transition: opacity 0.55s var(--anim-ease),
-                  transform 0.55s var(--anim-ease),
+      opacity: 1;
+      transform: translateX(0);
+      transition: transform 0.35s var(--anim-ease),
                   border-color 0.35s var(--anim-ease),
                   box-shadow 0.35s var(--anim-ease);
     }
-
-    .education-section.edu-active .timeline-item {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .education-section.edu-active .timeline-item:nth-child(2) { transition-delay: 0.14s; }
-    .education-section.edu-active .timeline-item:nth-child(3) { transition-delay: 0.28s; }
 
     .timeline-item::before {
       content: "";
@@ -661,19 +646,14 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background-color: var(--bronze);
-      box-shadow: 0 0 0 5px rgba(181, 139, 85, 0.22);
-      transition: transform 0.4s var(--anim-ease), background-color 0.4s var(--anim-ease);
-    }
-
-    .education-section.edu-active .timeline-item::before {
       background-color: var(--champagne);
-      transform: scale(1.12);
+      box-shadow: 0 0 0 5px rgba(181, 139, 85, 0.24);
     }
 
     .timeline-item:hover {
-      border-color: var(--bronze);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+      transform: translateX(4px);
+      border-color: var(--champagne);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.26);
     }
 
     .timeline-date {
@@ -694,7 +674,7 @@
     }
 
     .timeline-sub {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--beige);
     }
 
@@ -711,15 +691,14 @@
     }
 
     .cert-card {
-      background-color: rgba(244, 238, 229, 0.05);
-      border: 1px solid rgba(181, 139, 85, 0.32);
+      background-color: rgba(244, 238, 229, 0.06);
+      border: 1px solid rgba(181, 139, 85, 0.38);
       border-radius: var(--radius);
       padding: 20px;
       cursor: pointer;
-      opacity: 0.45;
-      transform: translateY(12px);
-      transition: opacity 0.5s var(--anim-ease),
-                  transform 0.4s var(--anim-ease),
+      opacity: 1;
+      transform: translateY(0);
+      transition: transform 0.35s var(--anim-ease),
                   border-color 0.35s var(--anim-ease),
                   background-color 0.35s var(--anim-ease);
       display: flex;
@@ -728,15 +707,10 @@
       gap: 14px;
     }
 
-    .education-section.edu-active .cert-card {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     .cert-card:hover {
       transform: translateY(-4px);
-      border-color: var(--bronze);
-      background-color: rgba(244, 238, 229, 0.09);
+      border-color: var(--champagne);
+      background-color: rgba(244, 238, 229, 0.11);
     }
 
     .cert-preview-tag {
@@ -768,7 +742,7 @@
       font-weight: 500;
     }
 
-    /* ==================== DENEYİMLER, PROJELER, YETKİNLİKLER, İLETİŞİM (SADE & AĞIRBAŞLI) ==================== */
+    /* ==================== DENEYİMLER, PROJELER, YETKİNLİKLER, İLETİŞİM ==================== */
     .experience-section {
       background-color: var(--beige);
     }
@@ -1232,18 +1206,6 @@
         display: flex;
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-      .timeline-item, .cert-card {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
   </style>
 </head>
 <body>
@@ -1265,7 +1227,6 @@
     </div>
   </header>
 
-  <!-- ANA SAYFA: Parallax + Typing Effect + Fotoğraf Çerçevesi Animasyonu -->
   <section class="hero" id="anasayfa">
     <div class="parallax-glow glow-top" id="parallaxGlowTop"></div>
     <div class="parallax-glow glow-bottom" id="parallaxGlowBottom"></div>
@@ -1277,9 +1238,9 @@
         <span class="hero-kicker">KİŞİSEL PORTFÖYÜME HOŞ GELDİNİZ</span>
         <h1 class="hero-name">Nihal Çelik</h1>
         <p class="hero-role">
-          <span id="typedRole"></span><span class="typing-cursor" aria-hidden="true"></span>
+          <span id="typedRole">Sosyal Hizmet Öğrencisi</span><span class="typing-cursor" aria-hidden="true"></span>
         </p>
-        <p class="hero-quote" id="typedQuote"></p>
+        <p class="hero-quote" id="typedQuote">İnsan, toplum ve değişim odağında bir yolculuk.</p>
 
         <div class="hero-actions">
           <a href="#hakkimda" class="btn btn-bronze-fill">Hakkımda</a>
@@ -1300,7 +1261,6 @@
     </div>
   </section>
 
-  <!-- HAKKIMDA -->
   <section class="about-section" id="hakkimda">
     <div class="container">
       <div class="section-header">
@@ -1344,8 +1304,7 @@
     </div>
   </section>
 
-  <!-- EĞİTİM & SERTİFİKALAR: Sayı Sayma + Zaman Çizelgesi Animasyonu -->
-  <section class="education-section" id="egitim">
+  <section class="education-section edu-active" id="egitim">
     <div class="container">
       <div class="section-header">
         <span class="section-kicker">02 — Eğitim ve Sertifikalar</span>
@@ -1360,15 +1319,15 @@
 
       <div class="stats-strip" id="eduStats">
         <div class="stat-box">
-          <span class="stat-number" data-target="8">0</span>
+          <span class="stat-number" data-target="8">8</span>
           <span class="stat-label">Sertifika ve Katılım Belgesi</span>
         </div>
         <div class="stat-box">
-          <span class="stat-number" data-target="3">0</span>
+          <span class="stat-number" data-target="3">3</span>
           <span class="stat-label">Eğitim ve Gelişim Aşaması</span>
         </div>
         <div class="stat-box">
-          <span class="stat-number" data-target="2026">0</span>
+          <span class="stat-number" data-target="2026">2026</span>
           <span class="stat-label">Güncel Eğitim ve Gelişim Yılı</span>
         </div>
       </div>
@@ -1522,7 +1481,6 @@
     </div>
   </section>
 
-  <!-- DENEYİMLER -->
   <section class="experience-section" id="deneyimler">
     <div class="container">
       <div class="section-header">
@@ -1582,7 +1540,6 @@
     </div>
   </section>
 
-  <!-- PROJELER -->
   <section class="projects-section" id="projeler">
     <div class="container">
       <div class="section-header">
@@ -1664,7 +1621,6 @@
     </div>
   </section>
 
-  <!-- YETKİNLİKLER -->
   <section class="skills-section" id="yetenekler">
     <div class="container">
       <div class="section-header">
@@ -1700,7 +1656,6 @@
     </div>
   </section>
 
-  <!-- İLETİŞİM -->
   <section class="contact-section" id="iletisim">
     <div class="container">
       <div class="section-header">
@@ -1759,7 +1714,6 @@
     const scrollProgress = document.getElementById('scrollProgress');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
 
-    // Yalnızca Ana Sayfa: Parallax derinlik hareketi
     const glowTop = document.getElementById('parallaxGlowTop');
     const glowBottom = document.getElementById('parallaxGlowBottom');
     const cornerTL = document.getElementById('parallaxCornerTL');
@@ -1785,7 +1739,7 @@
     window.addEventListener('scroll', updateParallaxAndHeader, { passive: true });
     updateParallaxAndHeader();
 
-    // Yalnızca Ana Sayfa: Typing Effect
+    // Ana Sayfa Typing Effect (ilk metin görünür başlar, ardından akıcı değişir)
     const typedRoleEl = document.getElementById('typedRole');
     const typedQuoteEl = document.getElementById('typedQuote');
     const roles = [
@@ -1796,54 +1750,50 @@
     const quoteText = 'İnsan, toplum ve değişim odağında bir yolculuk.';
 
     let roleIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
+    let charIdx = roles[0].length;
+    let deleting = true;
 
     function tickRoleTyping() {
+      if (!typedRoleEl) return;
       const current = roles[roleIdx];
       if (!deleting) {
         charIdx++;
         typedRoleEl.textContent = current.slice(0, charIdx);
         if (charIdx === current.length) {
           deleting = true;
-          setTimeout(tickRoleTyping, 1600);
+          setTimeout(tickRoleTyping, 1900);
           return;
         }
         setTimeout(tickRoleTyping, 65);
       } else {
         charIdx--;
-        typedRoleEl.textContent = current.slice(0, charIdx);
-        if (charIdx === 0) {
+        typedRoleEl.textContent = current.slice(0, Math.max(charIdx, 1));
+        if (charIdx <= 1) {
           deleting = false;
           roleIdx = (roleIdx + 1) % roles.length;
-          setTimeout(tickRoleTyping, 320);
+          charIdx = 0;
+          setTimeout(tickRoleTyping, 220);
           return;
         }
-        setTimeout(tickRoleTyping, 38);
+        setTimeout(tickRoleTyping, 40);
       }
     }
 
-    let quoteIdx = 0;
-    function tickQuoteTyping() {
-      if (quoteIdx <= quoteText.length) {
-        typedQuoteEl.textContent = quoteText.slice(0, quoteIdx);
-        quoteIdx++;
-        setTimeout(tickQuoteTyping, 36);
-      }
+    if (typedQuoteEl) {
+      typedQuoteEl.textContent = quoteText;
     }
+    setTimeout(tickRoleTyping, 1800);
 
-    tickRoleTyping();
-    tickQuoteTyping();
-
-    // Yalnızca Eğitim & Sertifikalar: Zaman Çizelgesi ve Sayı Sayma Animasyonu
-    const eduSection = document.getElementById('egitim');
+    // Eğitim Bölümü Sayı Sayma Animasyonu (hedef değerler her zaman güvence altında)
     const statNumbers = document.querySelectorAll('.stat-number');
-    let eduAnimated = false;
+    let counterStarted = false;
 
     function runCounters() {
+      if (counterStarted) return;
+      counterStarted = true;
       statNumbers.forEach(el => {
-        const target = parseInt(el.getAttribute('data-target'), 10);
-        const duration = 1100;
+        const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+        const duration = 900;
         const startTime = performance.now();
 
         function step(now) {
@@ -1860,19 +1810,8 @@
       });
     }
 
-    function checkEducationAnimation() {
-      if (eduAnimated || !eduSection) return;
-      const rect = eduSection.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.85) {
-        eduAnimated = true;
-        eduSection.classList.add('edu-active');
-        runCounters();
-      }
-    }
-
-    window.addEventListener('scroll', checkEducationAnimation, { passive: true });
-    window.addEventListener('load', checkEducationAnimation);
-    checkEducationAnimation();
+    window.addEventListener('load', runCounters);
+    setTimeout(runCounters, 400);
 
     scrollTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
