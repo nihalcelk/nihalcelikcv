@@ -1923,30 +1923,167 @@
 
 
 
-<script id="nc-nav-scroll-hide">
-  (function () {
-    const header = document.querySelector("header, .navbar, .nav, nav");
-    if (!header) return;
-    header.style.transition = "transform 0.25s ease, opacity 0.25s ease";
 
-    function syncHeader() {
-      if (window.scrollY > 140) {
-        header.style.transform = "translateY(-110%)";
-        header.style.opacity = "0";
-        header.style.pointerEvents = "none";
-      } else {
-        header.style.transform = "translateY(0)";
-        header.style.opacity = "1";
-        header.style.pointerEvents = "auto";
-      }
+
+<div id="ncCleanController">
+  <div id="ncCleanModal" style="display:none;position:fixed;inset:0;background:rgba(12,9,7,0.88);z-index:99999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
+    <div style="background:#231c16;color:#f4eee5;border:1px solid rgba(181,139,85,0.65);border-radius:12px;max-width:860px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-sizing:border-box;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+        <h3 id="ncCleanTitle" style="margin:0;font-size:1.15rem;"></h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="ncCleanNewTab" href="#" target="_blank" rel="noopener" style="color:#f4eee5;border:1px solid rgba(181,139,85,0.45);border-radius:6px;padding:6px 10px;font-size:0.82rem;text-decoration:none;">Yeni Sekmede Aç ↗</a>
+          <button type="button" id="ncCleanClose" style="background:transparent;color:#f4eee5;border:1px solid rgba(181,139,85,0.5);border-radius:6px;padding:6px 12px;cursor:pointer;">Kapat ✕</button>
+        </div>
+      </div>
+      <p id="ncCleanMeta" style="margin:0 0 14px;font-size:0.9rem;opacity:0.85;"></p>
+      <div id="ncCleanBody"></div>
+    </div>
+  </div>
+
+  <button type="button" id="ncScrollTopBtn" aria-label="En üste çık" title="En üste çık"
+    style="display:none;position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;background:#2b221a;color:#f4eee5;border:1px solid rgba(181,139,85,0.75);font-size:1.25rem;cursor:pointer;z-index:9998;box-shadow:0 6px 18px rgba(0,0,0,0.45);align-items:center;justify-content:center;">
+    ↑
+  </button>
+</div>
+
+<script id="nc-clean-script">
+  (function () {
+    const modal = document.getElementById("ncCleanModal");
+    const titleEl = document.getElementById("ncCleanTitle");
+    const metaEl = document.getElementById("ncCleanMeta");
+    const bodyEl = document.getElementById("ncCleanBody");
+    const newTabEl = document.getElementById("ncCleanNewTab");
+    const closeBtn = document.getElementById("ncCleanClose");
+    const topBtn = document.getElementById("ncScrollTopBtn");
+
+    function closeModal() {
+      if (!modal) return;
+      modal.style.display = "none";
+      bodyEl.innerHTML = "";
     }
 
-    window.addEventListener("scroll", syncHeader, { passive: true });
-    syncHeader();
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeModal();
+    });
+
+    function openDocument(file, title, meta, directMode) {
+      if (!file) {
+        titleEl.textContent = title || "Belge Bilgisi";
+        metaEl.textContent = meta || "";
+        bodyEl.innerHTML = '<div style="padding:14px;border:1px solid rgba(181,139,85,0.4);border-radius:8px;">Bu eğitim için henüz yüklenmiş bir belge dosyası bağlı değil.</div>';
+        newTabEl.style.display = "none";
+        modal.style.display = "flex";
+        return;
+      }
+
+      const safeUrl = encodeURI(file);
+      if (directMode) {
+        window.open(safeUrl, "_blank", "noopener");
+        return;
+      }
+
+      titleEl.textContent = title || "Belge Önizleme";
+      metaEl.textContent = meta || "";
+      newTabEl.href = safeUrl;
+      newTabEl.style.display = "inline-block";
+      bodyEl.innerHTML = "";
+
+      if (file.toLowerCase().endsWith(".pdf")) {
+        const iframe = document.createElement("iframe");
+        iframe.src = safeUrl;
+        iframe.style.width = "100%";
+        iframe.style.height = "520px";
+        iframe.style.border = "0";
+        iframe.style.borderRadius = "8px";
+        iframe.style.background = "#fff";
+        bodyEl.appendChild(iframe);
+      } else {
+        const img = document.createElement("img");
+        img.src = safeUrl;
+        img.alt = title || "Belge";
+        img.style.maxWidth = "100%";
+        img.style.height = "auto";
+        img.style.display = "block";
+        img.style.margin = "0 auto";
+        img.style.borderRadius = "8px";
+        bodyEl.appendChild(img);
+      }
+
+      modal.style.display = "flex";
+    }
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest(".cert-open-btn, .cert-card");
+      if (!btn || e.target.closest("a")) return;
+
+      const card = btn.classList.contains("cert-card") ? btn : btn.closest(".cert-card");
+      if (!card) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const file = (btn.getAttribute("data-file") || card.getAttribute("data-file") || "").trim();
+      const title = card.getAttribute("data-title") || card.querySelector(".cert-title, h3, h4")?.textContent?.trim() || "Belge";
+      const org = card.getAttribute("data-org") || "";
+      const note = card.getAttribute("data-note") || card.querySelector(".cert-org, p")?.textContent?.trim() || "";
+      const meta = [org, note].filter(Boolean).join(" · ");
+      const directMode = btn.getAttribute("data-open-mode") === "direct";
+
+      openDocument(file, title, meta, directMode);
+    }, true);
+
+    // Asagi inince ust menuyu gizle, yukari cikinca goster + yukari ok butonu
+    const header = document.querySelector("header, .navbar, .nav, nav");
+    if (header) {
+      header.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+    }
+
+    let lastY = window.scrollY || 0;
+    function handleScroll() {
+      const currentY = window.scrollY || 0;
+
+      if (topBtn) {
+        topBtn.style.display = currentY > 260 ? "flex" : "none";
+      }
+
+      if (header) {
+        if (currentY <= 80) {
+          header.style.transform = "translateY(0)";
+          header.style.opacity = "1";
+          header.style.pointerEvents = "auto";
+        } else if (currentY > lastY + 4 && currentY > 140) {
+          header.style.transform = "translateY(-115%)";
+          header.style.opacity = "0";
+          header.style.pointerEvents = "none";
+        } else if (currentY < lastY - 4) {
+          header.style.transform = "translateY(0)";
+          header.style.opacity = "1";
+          header.style.pointerEvents = "auto";
+        }
+      }
+
+      lastY = currentY;
+    }
+
+    if (topBtn) {
+      topBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
   })();
 </script>
 </body>
 </html>
+
 
 
 
