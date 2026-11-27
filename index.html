@@ -328,14 +328,28 @@
       will-change: transform;
     }
 
-    .hero-kicker {
-      font-size: 0.75rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--champagne);
-      margin-bottom: 16px;
-      display: block;
-    }
+            @keyframes kickerFloatPulse {
+          0%, 100% {
+            opacity: 0.85;
+            transform: translateY(0px) letter-spacing;
+            letter-spacing: 0.24em;
+          }
+          50% {
+            opacity: 1;
+            transform: translateY(-3px);
+            letter-spacing: 0.28em;
+          }
+        }
+
+        .hero-kicker {
+          font-size: 0.75rem;
+          letter-spacing: 0.24em;
+          text-transform: uppercase;
+          color: var(--champagne);
+          margin-bottom: 16px;
+          display: inline-block;
+          animation: kickerFloatPulse 3.6s ease-in-out infinite;
+        }
 
     .hero-name {
       font-family: var(--font-display);
@@ -1345,8 +1359,7 @@
           <p class="timeline-sub">Sosyal Hizmet Bölümü — Lisans</p>
         </div>
 
-        <div class="timeline-item">
-          <span class="timeline-date">Önceki Eğitim</span>
+        $12020 – 2024</span>
           <h3 class="timeline-title">Lise Eğitimi</h3>
           <p class="timeline-sub">Lise eğitimi sürecinde edinilen temel akademik ve sosyal birikim.</p>
         </div>
@@ -1735,9 +1748,10 @@
     const typedRoleEl = document.getElementById('typedRole');
     const typedQuoteEl = document.getElementById('typedQuote');
     const roles = [
-      'Sosyal Hizmet Öğrencisi',
-      'İletişim ve Koordinasyon Odaklı'
-    ];
+          'Sosyal Hizmet Öğrencisi',
+          'İletişim ve Koordinasyon Odaklı',
+          'Sosyal Çalışmacı'
+        ];
     const quoteText = 'İnsan, toplum ve değişim odağında bir yolculuk.';
 
     let roleIdx = 0;
@@ -1922,4 +1936,5 @@
 </script>
 </body>
 </html>
+
 
