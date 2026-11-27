@@ -1925,13 +1925,36 @@
 
 
 
+
+
+<style id="nc-fix-style">
+  .nc-preview-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid rgba(181, 139, 85, 0.65);
+    background: rgba(181, 139, 85, 0.14);
+    color: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .nc-preview-btn:hover {
+    background: rgba(181, 139, 85, 0.28);
+  }
+</style>
+
 <div id="ncCleanController">
-  <div id="ncCleanModal" style="display:none;position:fixed;inset:0;background:rgba(12,9,7,0.88);z-index:99999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
-    <div style="background:#231c16;color:#f4eee5;border:1px solid rgba(181,139,85,0.65);border-radius:12px;max-width:860px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-sizing:border-box;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+  <div id="ncCleanModal" style="display:none;position:fixed;inset:0;background:rgba(10,8,6,0.9);z-index:2147483647;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
+    <div style="background:#231c16;color:#f4eee5;border:1px solid rgba(181,139,85,0.7);border-radius:12px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-sizing:border-box;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
         <h3 id="ncCleanTitle" style="margin:0;font-size:1.15rem;"></h3>
         <div style="display:flex;gap:8px;align-items:center;">
-          <a id="ncCleanNewTab" href="#" target="_blank" rel="noopener" style="color:#f4eee5;border:1px solid rgba(181,139,85,0.45);border-radius:6px;padding:6px 10px;font-size:0.82rem;text-decoration:none;">Yeni Sekmede Aç ↗</a>
+          <a id="ncCleanNewTab" href="#" target="_blank" rel="noopener" style="color:#f4eee5;border:1px solid rgba(181,139,85,0.5);border-radius:6px;padding:6px 10px;font-size:0.82rem;text-decoration:none;">Yeni Sekmede Aç ↗</a>
           <button type="button" id="ncCleanClose" style="background:transparent;color:#f4eee5;border:1px solid rgba(181,139,85,0.5);border-radius:6px;padding:6px 12px;cursor:pointer;">Kapat ✕</button>
         </div>
       </div>
@@ -1941,7 +1964,7 @@
   </div>
 
   <button type="button" id="ncScrollTopBtn" aria-label="En üste çık" title="En üste çık"
-    style="display:none;position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;background:#2b221a;color:#f4eee5;border:1px solid rgba(181,139,85,0.75);font-size:1.25rem;cursor:pointer;z-index:9998;box-shadow:0 6px 18px rgba(0,0,0,0.45);align-items:center;justify-content:center;">
+    style="display:none;position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;background:#2b221a;color:#f4eee5;border:1px solid rgba(181,139,85,0.8);font-size:1.25rem;cursor:pointer;z-index:2147483640;box-shadow:0 6px 18px rgba(0,0,0,0.45);align-items:center;justify-content:center;">
     ↑
   </button>
 </div>
@@ -1955,6 +1978,45 @@
     const newTabEl = document.getElementById("ncCleanNewTab");
     const closeBtn = document.getElementById("ncCleanClose");
     const topBtn = document.getElementById("ncScrollTopBtn");
+
+    const docMap = {
+      "dijital üniversite": "belgeler/dup-hatira-karti-nihal-celik.png",
+      "borusan": "belgeler/borusan.pdf",
+      "kızılay": "belgeler/kizilay-destek.pdf",
+      "bağımlılık": "belgeler/izu-bagimlilik.pdf",
+      "i̇ş kulübü": "belgeler/iskur.pdf",
+      "iskur": "belgeler/iskur.pdf",
+      "akran": "belgeler/genckizilay-akran.png",
+      "tez": "belgeler/shf-tez.pdf",
+      "i̇çerik üretimi": "belgeler/btk-icerik.pdf",
+      "btk": "belgeler/btk-icerik.pdf"
+    };
+
+    function resolveFile(card, trigger) {
+      const explicit = (trigger?.getAttribute("data-file") || card?.getAttribute("data-file") || "").trim();
+      if (explicit) return explicit;
+      const link = card?.querySelector("a[href*='belgeler/'], a[href$='.pdf'], a[href$='.png'], a[href$='.jpg']");
+      if (link) return link.getAttribute("href").trim();
+      const text = ((card?.getAttribute("data-title") || "") + " " + (card?.textContent || "")).toLowerCase();
+      for (const key of Object.keys(docMap)) {
+        if (text.includes(key)) return docMap[key];
+      }
+      return "";
+    }
+
+    function ensurePreviewButtons() {
+      const cards = document.querySelectorAll(".cert-card, [class*='cert'] article, [class*='belge'] article, .certificate-card, .belge-card");
+      cards.forEach(function (card) {
+        if (card.querySelector(".nc-preview-btn")) return;
+        const file = resolveFile(card, null);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nc-preview-btn";
+        btn.textContent = "Önizle →";
+        if (file) btn.setAttribute("data-file", file);
+        card.appendChild(btn);
+      });
+    }
 
     function closeModal() {
       if (!modal) return;
@@ -1972,33 +2034,27 @@
       if (e.key === "Escape") closeModal();
     });
 
-    function openDocument(file, title, meta, directMode) {
+    function openModal(file, title, meta) {
+      titleEl.textContent = title || "Belge Önizleme";
+      metaEl.textContent = meta || "";
+      bodyEl.innerHTML = "";
+
       if (!file) {
-        titleEl.textContent = title || "Belge Bilgisi";
-        metaEl.textContent = meta || "";
-        bodyEl.innerHTML = '<div style="padding:14px;border:1px solid rgba(181,139,85,0.4);border-radius:8px;">Bu eğitim için henüz yüklenmiş bir belge dosyası bağlı değil.</div>';
         newTabEl.style.display = "none";
+        bodyEl.innerHTML = '<div style="padding:14px;border:1px solid rgba(181,139,85,0.45);border-radius:8px;">Bu belge için henüz yüklenmiş bir dosya bulunmuyor.</div>';
         modal.style.display = "flex";
         return;
       }
 
       const safeUrl = encodeURI(file);
-      if (directMode) {
-        window.open(safeUrl, "_blank", "noopener");
-        return;
-      }
-
-      titleEl.textContent = title || "Belge Önizleme";
-      metaEl.textContent = meta || "";
       newTabEl.href = safeUrl;
       newTabEl.style.display = "inline-block";
-      bodyEl.innerHTML = "";
 
       if (file.toLowerCase().endsWith(".pdf")) {
         const iframe = document.createElement("iframe");
         iframe.src = safeUrl;
         iframe.style.width = "100%";
-        iframe.style.height = "520px";
+        iframe.style.height = "540px";
         iframe.style.border = "0";
         iframe.style.borderRadius = "8px";
         iframe.style.background = "#fff";
@@ -2019,56 +2075,61 @@
     }
 
     document.addEventListener("click", function (e) {
-      const btn = e.target.closest(".cert-open-btn, .cert-card");
-      if (!btn || e.target.closest("a")) return;
+      const btn = e.target.closest(".nc-preview-btn, .cert-open-btn, .cert-card, .belge-card, .certificate-card");
+      if (!btn || e.target.closest("#ncCleanModal")) return;
 
-      const card = btn.classList.contains("cert-card") ? btn : btn.closest(".cert-card");
-      if (!card) return;
+      const card = btn.matches(".cert-card, .belge-card, .certificate-card")
+        ? btn
+        : btn.closest(".cert-card, .belge-card, .certificate-card") || btn;
+
+      const isPreviewButton = !!e.target.closest(".nc-preview-btn, .cert-open-btn");
+      const file = resolveFile(card, btn);
+      if (!isPreviewButton && !file) return;
 
       e.preventDefault();
       e.stopImmediatePropagation();
 
-      const file = (btn.getAttribute("data-file") || card.getAttribute("data-file") || "").trim();
-      const title = card.getAttribute("data-title") || card.querySelector(".cert-title, h3, h4")?.textContent?.trim() || "Belge";
+      const title = card.getAttribute("data-title")
+        || card.querySelector("h3, h4, .cert-title")?.textContent?.trim()
+        || "Belge Önizleme";
       const org = card.getAttribute("data-org") || "";
       const note = card.getAttribute("data-note") || card.querySelector(".cert-org, p")?.textContent?.trim() || "";
       const meta = [org, note].filter(Boolean).join(" · ");
-      const directMode = btn.getAttribute("data-open-mode") === "direct";
 
-      openDocument(file, title, meta, directMode);
+      openModal(file, title, meta);
     }, true);
 
-    // Asagi inince ust menuyu gizle, yukari cikinca goster + yukari ok butonu
-    const header = document.querySelector("header, .navbar, .nav, nav");
-    if (header) {
-      header.style.transition = "transform 0.25s ease, opacity 0.25s ease";
+    // Azicik asagi kaydirinca menuyu gizle, yukari kaydirinca geri getir
+    const navEl = document.querySelector("header, .navbar, .nav, nav");
+    if (navEl) {
+      navEl.style.transition = "transform 0.2s ease, opacity 0.2s ease";
     }
 
-    let lastY = window.scrollY || 0;
-    function handleScroll() {
-      const currentY = window.scrollY || 0;
+    let prevY = window.scrollY || 0;
+    function onScroll() {
+      const y = window.scrollY || 0;
 
       if (topBtn) {
-        topBtn.style.display = currentY > 260 ? "flex" : "none";
+        topBtn.style.display = y > 220 ? "flex" : "none";
       }
 
-      if (header) {
-        if (currentY <= 80) {
-          header.style.transform = "translateY(0)";
-          header.style.opacity = "1";
-          header.style.pointerEvents = "auto";
-        } else if (currentY > lastY + 4 && currentY > 140) {
-          header.style.transform = "translateY(-115%)";
-          header.style.opacity = "0";
-          header.style.pointerEvents = "none";
-        } else if (currentY < lastY - 4) {
-          header.style.transform = "translateY(0)";
-          header.style.opacity = "1";
-          header.style.pointerEvents = "auto";
+      if (navEl) {
+        if (y <= 15) {
+          navEl.style.transform = "translateY(0)";
+          navEl.style.opacity = "1";
+          navEl.style.pointerEvents = "auto";
+        } else if (y > prevY && y > 20) {
+          navEl.style.transform = "translateY(-120%)";
+          navEl.style.opacity = "0";
+          navEl.style.pointerEvents = "none";
+        } else if (y < prevY) {
+          navEl.style.transform = "translateY(0)";
+          navEl.style.opacity = "1";
+          navEl.style.pointerEvents = "auto";
         }
       }
 
-      lastY = currentY;
+      prevY = y;
     }
 
     if (topBtn) {
@@ -2077,12 +2138,14 @@
       });
     }
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    ensurePreviewButtons();
+    onScroll();
   })();
 </script>
 </body>
 </html>
+
 
 
 
