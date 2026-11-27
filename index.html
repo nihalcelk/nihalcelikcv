@@ -681,11 +681,7 @@
       margin-bottom: 22px;
     }
 
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-    }
+    .cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } @media (max-width: 1050px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 600px) { .cert-grid { grid-template-columns: 1fr; } }
 
     .cert-card {
       background-color: rgba(244, 238, 229, 0.06);
@@ -1745,45 +1741,14 @@
 
     const typedRoleEl = document.getElementById('typedRole');
     const typedQuoteEl = document.getElementById('typedQuote');
-    const roles = [
-          'Sosyal Hizmet Öğrencisi',
-          'İletişim ve Koordinasyon Odaklı',
-          'Sosyal Çalışmacı'
-        ];
+    const roles = ['Sosyal Çalışmacı'];
     const quoteText = 'İnsan, toplum ve değişim odağında bir yolculuk.';
 
     let roleIdx = 0;
     let charIdx = roles[0].length;
     let deleting = true;
 
-    function tickRoleTyping() {
-      if (!typedRoleEl) return;
-      const current = roles[roleIdx];
-      if (!deleting) {
-        charIdx++;
-        typedRoleEl.textContent = current.slice(0, charIdx);
-        if (charIdx === current.length) {
-          deleting = true;
-          setTimeout(tickRoleTyping, 1900);
-          return;
-        }
-        setTimeout(tickRoleTyping, 65);
-      } else {
-        charIdx--;
-        typedRoleEl.textContent = current.slice(0, Math.max(charIdx, 1));
-        if (charIdx <= 1) {
-          deleting = false;
-          roleIdx = (roleIdx + 1) % roles.length;
-          charIdx = 0;
-          setTimeout(tickRoleTyping, 220);
-          return;
-        }
-        setTimeout(tickRoleTyping, 40);
-      }
-    }
-
-    if (typedQuoteEl) typedQuoteEl.textContent = quoteText;
-    setTimeout(tickRoleTyping, 1800);
+    function tickRoleTyping() { if (typedRoleEl) typedRoleEl.textContent = "Sosyal Çalışmacı"; } if (typedRoleEl) typedRoleEl.textContent = "Sosyal Çalışmacı";
 
     const statNumbers = document.querySelectorAll('.stat-number');
     let counterStarted = false;
@@ -1934,6 +1899,7 @@
 </script>
 </body>
 </html>
+
 
 
 
