@@ -23,7 +23,7 @@
       --font-script: 'Cormorant Garamond', Georgia, serif;
 
       --radius: 8px;
-      --anim-speed: 0.35s;
+      --anim-speed: 0.45s;
       --anim-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -55,7 +55,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--bronze), var(--champagne));
       z-index: 1200;
-      transition: width var(--anim-speed) var(--anim-ease);
+      transition: width 0.15s linear;
     }
 
     .container {
@@ -274,7 +274,7 @@
     @keyframes fadeUpSmooth {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(18px);
       }
       to {
         opacity: 1;
@@ -283,13 +283,13 @@
     }
 
     .hero-stagger {
-      animation: fadeUpSmooth var(--anim-speed) var(--anim-ease) both;
+      animation: fadeUpSmooth 0.65s var(--anim-ease) both;
     }
-    .delay-1 { animation-delay: 0.05s; }
-    .delay-2 { animation-delay: 0.12s; }
-    .delay-3 { animation-delay: 0.18s; }
-    .delay-4 { animation-delay: 0.24s; }
-    .delay-5 { animation-delay: 0.30s; }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+    .delay-4 { animation-delay: 0.30s; }
+    .delay-5 { animation-delay: 0.38s; }
 
     .hero {
       min-height: 100vh;
@@ -399,7 +399,7 @@
     }
 
     .portrait-frame:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--champagne);
       box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
     }
@@ -454,7 +454,7 @@
     }
 
     .about-note-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--bronze);
       box-shadow: 0 14px 28px rgba(41, 39, 37, 0.1);
     }
@@ -513,6 +513,13 @@
       border: 1px solid var(--taupe);
       font-size: 0.8rem;
       color: var(--espresso);
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--bronze);
     }
 
     .education-section {
@@ -561,7 +568,7 @@
     }
 
     .timeline-item:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--bronze);
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
     }
@@ -617,7 +624,7 @@
     }
 
     .cert-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--bronze);
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
       background-color: rgba(244, 238, 229, 0.09);
@@ -678,7 +685,7 @@
     }
 
     .info-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--bronze);
       box-shadow: 0 14px 28px rgba(41, 39, 37, 0.14);
     }
@@ -753,7 +760,8 @@
       cursor: pointer;
       transition: background-color var(--anim-speed) var(--anim-ease),
                   color var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+                  border-color var(--anim-speed) var(--anim-ease),
+                  transform var(--anim-speed) var(--anim-ease);
     }
 
     .filter-btn.active,
@@ -761,6 +769,7 @@
       background-color: var(--bronze);
       border-color: var(--bronze);
       color: var(--ivory);
+      transform: translateY(-2px);
     }
 
     .project-card {
@@ -783,7 +792,7 @@
     }
 
     .project-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--bronze);
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
     }
@@ -844,7 +853,7 @@
     }
 
     .skill-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--bronze);
       box-shadow: 0 12px 24px rgba(41, 39, 37, 0.12);
     }
@@ -895,7 +904,7 @@
 
     .contact-card:hover {
       border-color: var(--bronze);
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
     }
 
@@ -1003,8 +1012,7 @@
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
-      transition: opacity var(--anim-speed) var(--anim-ease),
-                  transform var(--anim-speed) var(--anim-ease);
+      animation: fadeUpSmooth 0.28s var(--anim-ease) both;
     }
 
     .modal-close {
@@ -1064,10 +1072,14 @@
     }
 
     .reveal {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: opacity var(--anim-speed) var(--anim-ease),
-                  transform var(--anim-speed) var(--anim-ease);
+      opacity: 1;
+      transform: translateY(18px);
+      transition: transform 0.65s var(--anim-ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @media (max-width: 900px) {
@@ -1594,7 +1606,7 @@
     const scrollProgress = document.getElementById('scrollProgress');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
 
-    window.addEventListener('scroll', () => {
+    function updateScrollUI() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
@@ -1602,7 +1614,18 @@
       scrollProgress.style.width = ${progress}%;
       siteHeader.classList.toggle('scrolled', scrollTop > 40);
       scrollTopBtn.classList.toggle('visible', scrollTop > 450);
-    }, { passive: true });
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    window.addEventListener('resize', updateScrollUI);
+    updateScrollUI();
 
     scrollTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1618,8 +1641,6 @@
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
-
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
 
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
