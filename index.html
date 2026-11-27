@@ -684,7 +684,16 @@
     .cert-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
+  align-items: stretch;
+}
+.cert-card {
+  min-height: 220px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
 }
 @media (max-width: 1050px) {
   .cert-grid {
@@ -1913,6 +1922,7 @@
 </script>
 </body>
 </html>
+
 
 
 
