@@ -681,13 +681,27 @@
       margin-bottom: 22px;
     }
 
-    .cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } @media (max-width: 1050px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 600px) { .cert-grid { grid-template-columns: 1fr; } }
+    .cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 1050px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
     .cert-card {
       background-color: rgba(244, 238, 229, 0.06);
       border: 1px solid rgba(181, 139, 85, 0.38);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       opacity: 1;
       transform: translateY(0);
       transition: transform 0.35s var(--anim-ease),
@@ -1899,6 +1913,7 @@
 </script>
 </body>
 </html>
+
 
 
 
