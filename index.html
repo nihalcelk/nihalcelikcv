@@ -1701,10 +1701,10 @@
   </div>
 
   <script>
+  (function () {
     const siteHeader = document.getElementById('siteHeader');
     const scrollProgress = document.getElementById('scrollProgress');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
-
     const glowTop = document.getElementById('parallaxGlowTop');
     const glowBottom = document.getElementById('parallaxGlowBottom');
     const cornerTL = document.getElementById('parallaxCornerTL');
@@ -1714,16 +1714,18 @@
     function updateParallaxAndHeader() {
       const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      scrollProgress.style.width = ${docHeight > 0 ? (y / docHeight) * 100 : 0}%;
-      siteHeader.classList.toggle('scrolled', y > 40);
-      scrollTopBtn.classList.toggle('visible', y > 450);
+      if (scrollProgress) {
+        scrollProgress.style.width = (docHeight > 0 ? (y / docHeight) * 100 : 0) + '%';
+      }
+      if (siteHeader) siteHeader.classList.toggle('scrolled', y > 40);
+      if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', y > 450);
 
       if (y < window.innerHeight * 1.2) {
-        if (glowTop) glowTop.style.transform = 	ranslate3d(px, px, 0);
-        if (glowBottom) glowBottom.style.transform = 	ranslate3d(px, px, 0);
-        if (cornerTL) cornerTL.style.transform = 	ranslate3d(0, px, 0);
-        if (cornerBR) cornerBR.style.transform = 	ranslate3d(0, px, 0);
-        if (heroGrid) heroGrid.style.transform = 	ranslate3d(0, px, 0);
+        if (glowTop) glowTop.style.transform = 'translate3d(' + (y * -0.06) + 'px, ' + (y * 0.14) + 'px, 0)';
+        if (glowBottom) glowBottom.style.transform = 'translate3d(' + (y * 0.05) + 'px, ' + (y * -0.1) + 'px, 0)';
+        if (cornerTL) cornerTL.style.transform = 'translate3d(0, ' + (y * 0.12) + 'px, 0)';
+        if (cornerBR) cornerBR.style.transform = 'translate3d(0, ' + (y * -0.1) + 'px, 0)';
+        if (heroGrid) heroGrid.style.transform = 'translate3d(0, ' + (y * 0.06) + 'px, 0)';
       }
     }
 
@@ -1769,9 +1771,7 @@
       }
     }
 
-    if (typedQuoteEl) {
-      typedQuoteEl.textContent = quoteText;
-    }
+    if (typedQuoteEl) typedQuoteEl.textContent = quoteText;
     setTimeout(tickRoleTyping, 1800);
 
     const statNumbers = document.querySelectorAll('.stat-number');
@@ -1780,7 +1780,7 @@
     function runCounters() {
       if (counterStarted) return;
       counterStarted = true;
-      statNumbers.forEach(el => {
+      statNumbers.forEach(function (el) {
         const target = parseInt(el.getAttribute('data-target'), 10) || 0;
         const duration = 900;
         const startTime = performance.now();
@@ -1802,31 +1802,33 @@
     window.addEventListener('load', runCounters);
     setTimeout(runCounters, 400);
 
-    scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', function () {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+        });
+      });
+    }
 
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterButtons.forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
-
         const filter = btn.getAttribute('data-filter');
-        projectCards.forEach(card => {
+        projectCards.forEach(function (card) {
           const category = card.getAttribute('data-category');
           const show = filter === 'all' || category === filter;
           card.classList.toggle('hidden', !show);
@@ -1840,93 +1842,84 @@
     const modalBody = document.getElementById('modalBody');
     const modalClose = document.getElementById('modalClose');
 
-    function openDetailModal(kicker, title, description) {
-      modalKicker.textContent = kicker;
-      modalTitle.textContent = title;
-      modalBody.innerHTML = <p></p>;
+    function showModal(kicker, title, htmlContent) {
+      if (!detailModal) return;
+      if (modalKicker) modalKicker.textContent = kicker;
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalBody) modalBody.innerHTML = htmlContent;
+      detailModal.style.display = 'flex';
       detailModal.classList.add('open');
     }
 
-    function openCertFromCard(card) {
-      const title = card.getAttribute('data-title') || '';
-      const org = card.getAttribute('data-org') || '';
-      const date = card.getAttribute('data-date') || '';
-      const note = card.getAttribute('data-note') || '';
-      const filePath = card.getAttribute('data-file') || '';
+    function hideModal() {
+      if (!detailModal) return;
+      detailModal.classList.remove('open');
+      detailModal.style.display = 'none';
+    }
 
-      modalKicker.textContent = 'Sertifika ve Katılım Belgesi';
-      modalTitle.textContent = title;
+    document.querySelectorAll('.cert-card').forEach(function (card) {
+      function openCert() {
+        const title = card.getAttribute('data-title') || '';
+        const org = card.getAttribute('data-org') || '';
+        const date = card.getAttribute('data-date') || '';
+        const note = card.getAttribute('data-note') || '';
+        const filePath = card.getAttribute('data-file') || '';
 
-      let previewHtml = '';
-      let actionsHtml = '';
-
-      if (filePath) {
-        const isImage = /\.(png|jpg|jpeg|webp)$/i.test(filePath);
-        if (isImage) {
-          previewHtml = 
-            <div class="doc-preview-box">
-              <img src="" alt="" onerror="this.parentElement.innerHTML='<p style=&quot;margin:0;&quot;>Görsel dosyası yüklenemedi (). Lütfen aşağıdaki bağlantıdan açın.</p>';" />
-            </div>
-          ;
-        } else {
-          previewHtml = 
-            <div class="doc-preview-box">
-              <p style="margin:0;">PDF belgeyi yeni sekmede tam ekran görüntüleyebilirsiniz.</p>
-            </div>
-          ;
+        let mediaHtml = '';
+        if (filePath) {
+          const isImg = /\.(png|jpg|jpeg|webp)$/i.test(filePath);
+          if (isImg) {
+            mediaHtml = '<div class="doc-preview-box"><img src="' + filePath + '" alt="' + title + '" /></div>';
+          } else {
+            mediaHtml = '<div class="doc-preview-box"><iframe src="' + filePath + '" title="' + title + '" style="width:100%;height:340px;border:0;"></iframe></div>';
+          }
+          mediaHtml += '<div class="doc-actions-row"><a class="modal-doc-link" href="' + filePath + '" target="_blank" rel="noopener">Belgeyi Yeni Sekmede Aç →</a></div>';
         }
-        actionsHtml = 
-          <div class="doc-actions-row">
-            <a class="modal-doc-link" href="" target="_blank" rel="noopener">Belgeyi Yeni Sekmede Aç →</a>
-          </div>
-        ;
+
+        const bodyHtml =
+          '<p><strong>Kurum:</strong> ' + org + '</p>' +
+          '<p><strong>Tarih:</strong> ' + date + '</p>' +
+          '<p>' + note + '</p>' +
+          mediaHtml;
+
+        showModal('Sertifika ve Katılım Belgesi', title, bodyHtml);
       }
 
-      modalBody.innerHTML = 
-        <p><strong>Kurum:</strong> </p>
-        <p><strong>Tarih:</strong> </p>
-        <p></p>
-        
-        
-      ;
-      detailModal.classList.add('open');
-    }
-
-    document.querySelectorAll('.cert-card').forEach(card => {
       const openBtn = card.querySelector('.cert-open-btn');
       if (openBtn) {
-        openBtn.addEventListener('click', (e) => {
+        openBtn.addEventListener('click', function (e) {
+          e.preventDefault();
           e.stopPropagation();
-          openCertFromCard(card);
+          openCert();
         });
       }
-      card.addEventListener('click', (e) => {
+
+      card.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
-        openCertFromCard(card);
+        openCert();
       });
     });
 
-    document.querySelectorAll('.info-card, .project-card').forEach(card => {
-      card.addEventListener('click', () => {
-        openDetailModal(
+    document.querySelectorAll('.info-card, .project-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        showModal(
           card.getAttribute('data-kicker') || 'Detay',
           card.getAttribute('data-title') || '',
-          card.getAttribute('data-desc') || ''
+          '<p>' + (card.getAttribute('data-desc') || '') + '</p>'
         );
       });
     });
 
-    function closeModal() {
-      detailModal.classList.remove('open');
+    if (modalClose) modalClose.addEventListener('click', hideModal);
+    if (detailModal) {
+      detailModal.addEventListener('click', function (e) {
+        if (e.target === detailModal) hideModal();
+      });
     }
-
-    modalClose.addEventListener('click', closeModal);
-    detailModal.addEventListener('click', (e) => {
-      if (e.target === detailModal) closeModal();
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') hideModal();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-  </script>
+  })();
+</script>
 </body>
 </html>
