@@ -23,7 +23,8 @@
       --font-script: 'Cormorant Garamond', Georgia, serif;
 
       --radius: 8px;
-      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --anim-speed: 0.35s;
+      --anim-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -46,7 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sayfa Kaydırma İlerleme Çizgisi */
+    /* Üst Altın Sayfa İlerleme Çizgisi */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -55,24 +56,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--bronze), var(--champagne));
       z-index: 1200;
-      transition: width 0.12s linear;
-    }
-
-    /* Fareyi Takip Eden Yumuşak Işık */
-    .cursor-glow {
-      position: fixed;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(181, 139, 85, 0.12) 0%, rgba(181, 139, 85, 0) 70%);
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 900;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    body:hover .cursor-glow {
-      opacity: 1;
+      transition: width var(--anim-speed) var(--anim-ease);
     }
 
     .container {
@@ -86,7 +70,18 @@
       position: relative;
     }
 
-    /* Bölüm Başlıkları ve Numaralandırma */
+    /* Bölümler arası sade fade geçişi */
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(41, 39, 37, 0.06), transparent);
+      pointer-events: none;
+    }
+
     .section-kicker {
       font-size: 0.75rem;
       letter-spacing: 0.22em;
@@ -154,7 +149,11 @@
       text-decoration: none;
       cursor: pointer;
       border: 1px solid var(--bronze);
-      transition: var(--transition);
+      transition: background-color var(--anim-speed) var(--anim-ease),
+                  color var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease),
+                  transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease);
     }
 
     .btn-bronze-fill {
@@ -166,7 +165,8 @@
       background-color: var(--champagne);
       border-color: var(--champagne);
       color: var(--dark-coffee);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
     }
 
     .btn-outline-ivory {
@@ -178,19 +178,8 @@
     .btn-outline-ivory:hover {
       background-color: var(--bronze);
       color: var(--ivory);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline-dark {
-      background-color: transparent;
-      color: var(--dark-coffee);
-      border-color: var(--bronze);
-    }
-
-    .btn-outline-dark:hover {
-      background-color: var(--bronze);
-      color: var(--ivory);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
     }
 
     /* Üst Menü */
@@ -201,15 +190,17 @@
       width: 100%;
       z-index: 1000;
       padding: 20px 0;
-      transition: background-color 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+      transition: background-color var(--anim-speed) var(--anim-ease),
+                  padding var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
       border-bottom: 1px solid transparent;
     }
 
     .site-header.scrolled {
-      background-color: rgba(41, 39, 37, 0.88);
+      background-color: rgba(41, 39, 37, 0.92);
       backdrop-filter: blur(10px);
       padding: 14px 0;
-      border-bottom-color: rgba(181, 139, 85, 0.25);
+      border-bottom-color: rgba(181, 139, 85, 0.28);
     }
 
     .nav-inner {
@@ -251,7 +242,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding-bottom: 5px;
-      transition: color 0.25s ease;
+      transition: color var(--anim-speed) var(--anim-ease);
     }
 
     .nav-links a::after {
@@ -262,7 +253,7 @@
       width: 0%;
       height: 1.5px;
       background-color: var(--bronze);
-      transition: width 0.3s ease;
+      transition: width var(--anim-speed) var(--anim-ease);
     }
 
     .nav-links a:hover {
@@ -284,12 +275,25 @@
       cursor: pointer;
     }
 
+    /* Açılış Sıralı Belirme Animasyonu */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--anim-speed) var(--anim-ease),
+                  transform var(--anim-speed) var(--anim-ease);
+    }
+
+    .hero-stagger.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* 2. AÇILIŞ EKRANI — ANA SAYFA */
     .hero {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 82% 20%, rgba(181, 139, 85, 0.18), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(210, 185, 143, 0.1), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(181, 139, 85, 0.16), transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(210, 185, 143, 0.08), transparent 45%),
         linear-gradient(155deg, var(--espresso) 0%, var(--dark-coffee) 68%, #1e1c1a 100%);
       color: var(--ivory);
       display: flex;
@@ -299,7 +303,6 @@
       overflow: hidden;
     }
 
-    /* Köşe Geometrik Çizgiler */
     .hero-corner {
       position: absolute;
       width: 64px;
@@ -309,28 +312,6 @@
     }
     .hero-corner.tl { top: 84px; left: 24px; border-top: 1px solid; border-left: 1px solid; }
     .hero-corner.br { bottom: 24px; right: 24px; border-bottom: 1px solid; border-right: 1px solid; }
-
-    /* Hafif Işık Parçacıkları */
-    .particles {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .particle {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(210, 185, 143, 0.35);
-      animation: floatParticle linear infinite;
-    }
-
-    @keyframes floatParticle {
-      0% { transform: translateY(0) translateX(0); opacity: 0; }
-      20% { opacity: 0.7; }
-      80% { opacity: 0.5; }
-      100% { transform: translateY(-120px) translateX(24px); opacity: 0; }
-    }
 
     .hero-grid {
       display: grid;
@@ -392,7 +373,8 @@
       font-size: 0.76rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      transition: transform 0.3s ease, color 0.3s ease;
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  color var(--anim-speed) var(--anim-ease);
     }
 
     .discover-link:hover {
@@ -400,47 +382,41 @@
       transform: translateY(3px);
     }
 
-    /* Dikey Profil Çerçevesi (Taslak Yer Tutucu) */
+    /* Dikey Profil Çerçevesi — Fotoğraf Bozulmadan Tam Uyum */
     .portrait-frame {
       position: relative;
-      max-width: 390px;
+      max-width: 380px;
       margin: 0 auto;
       border: 1.5px solid var(--bronze);
       border-radius: var(--radius);
       padding: 12px;
       background: rgba(244, 238, 229, 0.04);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
-      transition: transform 0.45s ease, box-shadow 0.45s ease;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
     }
 
     .portrait-frame:hover {
-      transform: translateY(-4px) scale(1.015);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+      transform: translateY(-3px);
+      border-color: var(--champagne);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
     }
 
-    .portrait-placeholder {
+    .portrait-media {
+      width: 100%;
       aspect-ratio: 3 / 4;
+      overflow: hidden;
       border-radius: calc(var(--radius) - 2px);
-      background: linear-gradient(160deg, rgba(169, 154, 136, 0.24), rgba(89, 72, 59, 0.55));
-      border: 1px dashed rgba(210, 185, 143, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      color: var(--ivory);
-      gap: 10px;
+      background-color: var(--espresso);
     }
 
-    .portrait-placeholder .tag {
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--champagne);
-      border: 1px solid rgba(210, 185, 143, 0.4);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .portrait-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 18%;
     }
 
     .portrait-note {
@@ -452,7 +428,7 @@
       text-align: right;
     }
 
-    /* 3. HAKKIMDA — ABOUT ME (Krem Zemin) */
+    /* 3. HAKKIMDA — ABOUT ME */
     .about-section {
       background-color: var(--cream);
     }
@@ -470,6 +446,15 @@
       border-radius: var(--radius);
       padding: 24px;
       position: relative;
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
+    }
+
+    .about-visual:hover {
+      transform: translateY(-3px);
+      border-color: var(--bronze);
+      box-shadow: 0 14px 28px rgba(41, 39, 37, 0.1);
     }
 
     .about-visual::before {
@@ -485,20 +470,16 @@
     .about-photo-box {
       aspect-ratio: 4 / 3;
       border-radius: var(--radius);
+      overflow: hidden;
       background-color: var(--beige);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      color: var(--espresso);
-      font-size: 0.88rem;
-      transition: transform 0.35s ease;
     }
 
-    .about-photo-box:hover {
-      transform: scale(1.015);
+    .about-photo-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 20%;
     }
 
     .signature-block {
@@ -538,7 +519,7 @@
       color: var(--espresso);
     }
 
-    /* 4. EĞİTİM YOLCULUĞUM & SERTİFİKALAR (Koyu Kahve Zemin) */
+    /* 4. EĞİTİM YOLCULUĞUM & SERTİFİKALAR / KATILIM BELGELERİM */
     .education-section {
       background-color: var(--dark-coffee);
       color: var(--ivory);
@@ -567,7 +548,9 @@
       border: 1px solid rgba(181, 139, 85, 0.3);
       border-radius: var(--radius);
       padding: 22px 26px;
-      transition: var(--transition);
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
     }
 
     .timeline-item::before {
@@ -583,8 +566,9 @@
     }
 
     .timeline-item:hover {
-      transform: translateY(-4px);
-      border-color: var(--champagne);
+      transform: translateY(-3px);
+      border-color: var(--bronze);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
     }
 
     .timeline-date {
@@ -609,7 +593,6 @@
       color: var(--beige);
     }
 
-    /* Sertifika Galerisi */
     .subsection-heading {
       font-family: var(--font-display);
       font-size: 1.65rem;
@@ -624,11 +607,14 @@
 
     .cert-card {
       background-color: rgba(244, 238, 229, 0.05);
-      border: 1px solid rgba(181, 139, 85, 0.35);
+      border: 1px solid rgba(181, 139, 85, 0.32);
       border-radius: var(--radius);
       padding: 20px;
       cursor: pointer;
-      transition: var(--transition);
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease),
+                  background-color var(--anim-speed) var(--anim-ease);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -636,8 +622,9 @@
     }
 
     .cert-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: var(--bronze);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
       background-color: rgba(244, 238, 229, 0.09);
     }
 
@@ -652,7 +639,7 @@
 
     .cert-title {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--ivory);
       margin-bottom: 6px;
     }
@@ -670,7 +657,7 @@
       font-weight: 500;
     }
 
-    /* 5. DENEYİMLERİM — EXPERIENCE (Açık Bej Zemin) */
+    /* 5. DENEYİMLERİM — EXPERIENCE */
     .experience-section {
       background-color: var(--beige);
     }
@@ -687,7 +674,9 @@
       border-radius: var(--radius);
       padding: 24px;
       cursor: pointer;
-      transition: var(--transition);
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -695,13 +684,13 @@
     }
 
     .info-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-3px);
       border-color: var(--bronze);
-      box-shadow: 0 16px 34px rgba(41, 39, 37, 0.12);
+      box-shadow: 0 14px 28px rgba(41, 39, 37, 0.14);
     }
 
     .card-thumb {
-      height: 110px;
+      height: 104px;
       border-radius: calc(var(--radius) - 2px);
       background: linear-gradient(135deg, var(--cream), rgba(169, 154, 136, 0.35));
       border: 1px solid rgba(181, 139, 85, 0.3);
@@ -714,11 +703,6 @@
       color: var(--espresso);
       font-weight: 600;
       margin-bottom: 14px;
-      transition: transform 0.35s ease;
-    }
-
-    .info-card:hover .card-thumb {
-      transform: scale(1.02);
     }
 
     .card-date {
@@ -750,7 +734,7 @@
       align-self: flex-start;
     }
 
-    /* 6. PROJELERİM — MY PROJECTS (Koyu Espresso Zemin) */
+    /* 6. PROJELERİM — MY PROJECTS */
     .projects-section {
       background-color: var(--espresso);
       color: var(--ivory);
@@ -774,7 +758,9 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: var(--transition);
+      transition: background-color var(--anim-speed) var(--anim-ease),
+                  color var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
     }
 
     .filter-btn.active,
@@ -786,11 +772,13 @@
 
     .project-card {
       background-color: var(--dark-coffee);
-      border: 1px solid rgba(181, 139, 85, 0.32);
+      border: 1px solid rgba(181, 139, 85, 0.3);
       border-radius: var(--radius);
       padding: 24px;
       cursor: pointer;
-      transition: var(--transition);
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -802,13 +790,13 @@
     }
 
     .project-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--champagne);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+      transform: translateY(-3px);
+      border-color: var(--bronze);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
     }
 
     .project-cover {
-      height: 132px;
+      height: 124px;
       border-radius: calc(var(--radius) - 2px);
       background: linear-gradient(135deg, rgba(181, 139, 85, 0.22), rgba(89, 72, 59, 0.6));
       border: 1px solid rgba(181, 139, 85, 0.3);
@@ -830,7 +818,7 @@
       color: var(--beige);
     }
 
-    /* 7. YETKİNLİKLERİM — SKILLS (Açık Bej Zemin) */
+    /* 7. YETKİNLİKLERİM — SKILLS */
     .skills-section {
       background-color: var(--beige);
     }
@@ -858,12 +846,15 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      transition: var(--transition);
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
     }
 
     .skill-card:hover {
       transform: translateY(-3px);
       border-color: var(--bronze);
+      box-shadow: 0 12px 24px rgba(41, 39, 37, 0.12);
     }
 
     .skill-icon {
@@ -879,11 +870,6 @@
       font-weight: 600;
       font-size: 0.85rem;
       flex-shrink: 0;
-      transition: transform 0.3s ease;
-    }
-
-    .skill-card:hover .skill-icon {
-      transform: scale(1.08);
     }
 
     .skill-name {
@@ -892,7 +878,7 @@
       color: var(--dark-coffee);
     }
 
-    /* 8. İLETİŞİM & KAPANIŞ (Koyu Espresso Zemin) */
+    /* 8. İLETİŞİM & KAPANIŞ */
     .contact-section {
       background: linear-gradient(180deg, var(--espresso) 0%, var(--dark-coffee) 100%);
       color: var(--ivory);
@@ -908,15 +894,18 @@
 
     .contact-card {
       background-color: rgba(244, 238, 229, 0.05);
-      border: 1px solid rgba(181, 139, 85, 0.35);
+      border: 1px solid rgba(181, 139, 85, 0.32);
       border-radius: var(--radius);
       padding: 22px;
-      transition: var(--transition);
+      transition: transform var(--anim-speed) var(--anim-ease),
+                  box-shadow var(--anim-speed) var(--anim-ease),
+                  border-color var(--anim-speed) var(--anim-ease);
     }
 
     .contact-card:hover {
-      border-color: var(--champagne);
+      border-color: var(--bronze);
       transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
     }
 
     .contact-label {
@@ -965,7 +954,6 @@
       color: var(--beige);
     }
 
-    /* Yukarı Çık Butonu */
     .scroll-top-btn {
       position: fixed;
       right: 24px;
@@ -980,7 +968,9 @@
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transition: var(--transition);
+      transition: opacity var(--anim-speed) var(--anim-ease),
+                  transform var(--anim-speed) var(--anim-ease),
+                  background-color var(--anim-speed) var(--anim-ease);
       z-index: 950;
     }
 
@@ -995,7 +985,7 @@
       transform: translateY(-3px);
     }
 
-    /* Detay & Belge Penceresi (Modal) */
+    /* Detay & Belge Penceresi */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1023,12 +1013,8 @@
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
-      animation: modalFadeIn 0.28s ease;
-    }
-
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      transition: opacity var(--anim-speed) var(--anim-ease),
+                  transform var(--anim-speed) var(--anim-ease);
     }
 
     .modal-close {
@@ -1072,11 +1058,27 @@
       color: var(--espresso);
     }
 
-    /* Kaydırma Animasyonları */
+    .modal-doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      background-color: var(--bronze);
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Scroll Reveal Animasyonu */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: translateY(16px);
+      transition: opacity var(--anim-speed) var(--anim-ease),
+                  transform var(--anim-speed) var(--anim-ease);
     }
 
     .reveal.visible {
@@ -1084,7 +1086,6 @@
       transform: translateY(0);
     }
 
-    /* Mobil Uyum */
     @media (max-width: 900px) {
       .hero-grid,
       .about-grid {
@@ -1111,14 +1112,8 @@
       .nav-links.open {
         display: flex;
       }
-
-      .cursor-glow,
-      .particles {
-        display: none;
-      }
     }
 
-    /* Hareket Azaltma Tercihi */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -1126,22 +1121,17 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .reveal {
+      .reveal,
+      .hero-stagger {
         opacity: 1;
         transform: none;
-      }
-      .cursor-glow,
-      .particles {
-        display: none;
       }
     }
   </style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- ÜST MENÜ -->
   <header class="site-header" id="siteHeader">
     <div class="nav-inner">
       <a href="#anasayfa" class="brand-logo">N<span>.</span>C<span>.</span></a>
@@ -1162,31 +1152,26 @@
   <section class="hero" id="anasayfa">
     <div class="hero-corner tl"></div>
     <div class="hero-corner br"></div>
-    <div class="particles" id="particles"></div>
 
     <div class="container hero-grid">
       <div>
-        <span class="hero-kicker">Welcome to my portfolio</span>
-        <h1 class="hero-name">Nihal Çelik</h1>
-        <p class="hero-role">Sosyal Hizmet Öğrencisi · Social Work Student</p>
-        <p class="hero-quote">İnsan, toplum ve değişim odağında bir yolculuk.</p>
+        <span class="hero-kicker hero-stagger" data-delay="60">KİŞİSEL PORTFÖYÜME HOŞ GELDİNİZ</span>
+        <h1 class="hero-name hero-stagger" data-delay="180">Nihal Çelik</h1>
+        <p class="hero-role hero-stagger" data-delay="300">Sosyal Hizmet Öğrencisi</p>
+        <p class="hero-quote hero-stagger" data-delay="420">İnsan, toplum ve değişim odağında bir yolculuk.</p>
 
-        <div class="hero-actions">
+        <div class="hero-actions hero-stagger" data-delay="540">
           <a href="#hakkimda" class="btn btn-bronze-fill">Hakkımda</a>
           <button type="button" class="btn btn-outline-ivory" onclick="window.print()">CV İndir</button>
         </div>
 
-        <a href="#hakkimda" class="discover-link">Beni Keşfet ↓</a>
+        <a href="#hakkimda" class="discover-link hero-stagger" data-delay="620">Beni Keşfet ↓</a>
       </div>
 
-      <div>
+      <div class="hero-stagger" data-delay="340">
         <div class="portrait-frame">
-          <div class="portrait-placeholder">
-            <span class="tag">Profil Fotoğrafı Alanı</span>
-            <strong>Dikey Portre Kadrajı</strong>
-            <p style="font-size: 0.85rem; color: var(--beige);">
-              İkinci aşamada kişisel portre fotoğrafını buraya ekleyeceğiz.
-            </p>
+          <div class="portrait-media">
+            <img src="profil.jpg" alt="Nihal Çelik profil fotoğrafı" />
           </div>
         </div>
         <p class="portrait-note">İnsan odaklı üretim &amp; iletişim</p>
@@ -1208,8 +1193,7 @@
       <div class="about-grid">
         <div class="about-visual reveal">
           <div class="about-photo-box">
-            <strong style="margin-bottom: 6px;">İkincil Görsel / Portre Alanı</strong>
-            <span>İkinci aşamada seçeceğin fotoğraf veya görsel burada yer alacak.</span>
+            <img src="profil.jpg" alt="Nihal Çelik portre görünümü" />
           </div>
           <div class="signature-block">
             <span class="signature-script">Nihal Çelik</span>
@@ -1239,7 +1223,7 @@
     </div>
   </section>
 
-  <!-- 4. EĞİTİM YOLCULUĞUM & SERTİFİKALAR -->
+  <!-- 4. EĞİTİM YOLCULUĞUM & SERTİFİKALARIM / KATILIM BELGELERİM -->
   <section class="education-section" id="egitim">
     <div class="container">
       <div class="section-header reveal">
@@ -1268,30 +1252,132 @@
 
         <div class="timeline-item">
           <span class="timeline-date">Ek Eğitimler</span>
-          <h3 class="timeline-title">Eğitim Programları ve Katılım Belgeleri</h3>
-          <p class="timeline-sub">Katıldığın doğrulanmış eğitim ve seminer belgelerini aşağıda galeri halinde sunacağız.</p>
+          <h3 class="timeline-title">Sertifikalarım ve Katılım Belgelerim</h3>
+          <p class="timeline-sub">Katıldığım eğitim, atölye ve farkındalık programlarına ait belgeler aşağıda yer alıyor.</p>
         </div>
       </div>
 
       <div class="reveal">
-        <h3 class="subsection-heading on-dark">Katılım Belgeleri &amp; Sertifikalar (Taslak)</h3>
+        <h3 class="subsection-heading on-dark">Sertifikalarım &amp; Katılım Belgelerim</h3>
         <div class="cert-grid">
-          <article class="cert-card" onclick="openCertModal('Katılım Belgesi #1 (Taslak)', 'Kurum Bilgisi Eklenecek', 'Tarih Eklenecek', 'İkinci aşamada elindeki gerçek katılım belgelerinin adını, kurumunu, tarihini ve görselini buraya ekleyeceğiz.')">
+          <article class="cert-card" onclick="openCertModal(
+            'Borusan Eşitlik Okulu Başarı Sertifikası',
+            'Borusan &amp; toptalent School',
+            '03/02/2026',
+            'Borusan Eşitlik Okulu modüllerinin tamamlanması üzerine verilen başarı sertifikası.',
+            'belgeler/borusan.pdf'
+          )">
             <div>
-              <span class="cert-preview-tag">Belge Önizleme</span>
-              <h4 class="cert-title">Katılım Belgesi #1</h4>
-              <p class="cert-meta">Kurum · Tarih bilgisi eklenecek</p>
+              <span class="cert-preview-tag">Başarı Sertifikası</span>
+              <h4 class="cert-title">Borusan Eşitlik Okulu</h4>
+              <p class="cert-meta">Borusan · 03/02/2026</p>
             </div>
-            <span class="card-action-link">Büyük Görüntüle →</span>
+            <span class="card-action-link">Belgeyi İncele →</span>
           </article>
 
-          <article class="cert-card" onclick="openCertModal('Katılım Belgesi #2 (Taslak)', 'Kurum Bilgisi Eklenecek', 'Tarih Eklenecek', 'İkinci aşamada elindeki gerçek katılım belgelerinin adını, kurumunu, tarihini ve görselini buraya ekleyeceğiz.')">
+          <article class="cert-card" onclick="openCertModal(
+            'Zorlu Deneyimlere Duyarlı Destek Teşekkür Belgesi',
+            'Türk Kızılay — Kızılay Akademi',
+            '23 Kasım 2025',
+            'Kızılay Akademi tarafından çevrim içi düzenlenen Zorlu Deneyimlere Duyarlı Destek programı katılım/teşekkür belgesi.',
+            'belgeler/kizilay-destek.pdf'
+          )">
             <div>
-              <span class="cert-preview-tag">Belge Önizleme</span>
-              <h4 class="cert-title">Katılım Belgesi #2</h4>
-              <p class="cert-meta">Kurum · Tarih bilgisi eklenecek</p>
+              <span class="cert-preview-tag">Teşekkür Belgesi</span>
+              <h4 class="cert-title">Zorlu Deneyimlere Duyarlı Destek</h4>
+              <p class="cert-meta">Türk Kızılay Akademi · 23 Kasım 2025</p>
             </div>
-            <span class="card-action-link">Büyük Görüntüle →</span>
+            <span class="card-action-link">Belgeyi İncele →</span>
+          </article>
+
+          <article class="cert-card" onclick="openCertModal(
+            'Davranışsal Bağımlılıkları Anlamak Katılım Belgesi',
+            'İstanbul Sabahattin Zaim Üniversitesi Bağımlılıkla Mücadele Komisyonu',
+            '02 Aralık 2025',
+            'Davranışsal Bağımlılıkları Anlamak etkinliğine katılım belgesi.',
+            'belgeler/izu-bagimlilik.pdf'
+          )">
+            <div>
+              <span class="cert-preview-tag">Katılım Belgesi</span>
+              <h4 class="cert-title">Davranışsal Bağımlılıkları Anlamak</h4>
+              <p class="cert-meta">İzü · 02 Aralık 2025</p>
+            </div>
+            <span class="card-action-link">Belgeyi İncele →</span>
+          </article>
+
+          <article class="cert-card" onclick="openCertModal(
+            'İş Kulübü Eğitimi Katılım Belgesi',
+            'Türkiye İş Kurumu (İŞKUR) — Beyoğlu Hizmet Merkezi',
+            '31 Ekim 2025',
+            'Özgeçmiş hazırlama ve mülakat teknikleri konulu İş Kulübü eğitimine katılım belgesi.',
+            'belgeler/iskur.pdf'
+          )">
+            <div>
+              <span class="cert-preview-tag">Katılım Belgesi</span>
+              <h4 class="cert-title">İş Kulübü: Özgeçmiş ve Mülakat</h4>
+              <p class="cert-meta">İŞKUR · 31 Ekim 2025</p>
+            </div>
+            <span class="card-action-link">Belgeyi İncele →</span>
+          </article>
+
+          <article class="cert-card" onclick="openCertModal(
+            'Akran Eğitimi Katılım Belgesi',
+            'Genç Kızılay — İÜÜ Genç Kızılay Eğitim Birimi',
+            'Katılım Belgesi',
+            'Genç Kızılay tarafından düzenlenen Akran Eğitimi katılım belgesi.',
+            'belgeler/genckizilay-akran.png'
+          )">
+            <div>
+              <span class="cert-preview-tag">Katılım Belgesi</span>
+              <h4 class="cert-title">Akran Eğitimi</h4>
+              <p class="cert-meta">Genç Kızılay · Katılım Belgesi</p>
+            </div>
+            <span class="card-action-link">Belgeyi İncele →</span>
+          </article>
+
+          <article class="cert-card" onclick="openCertModal(
+            'Tez Yazma Süreci Söyleşisi Katılım Belgesi',
+            'Sosyal Hizmet Federasyonu — Sosyal Hizmet Akademisi',
+            '7 Ekim 2025',
+            'Tez Yazma Süreci: Kaynak, Yöntem ve Motivasyon söyleşisi katılım belgesi.',
+            'belgeler/shf-tez.pdf'
+          )">
+            <div>
+              <span class="cert-preview-tag">Katılım Belgesi</span>
+              <h4 class="cert-title">Tez Yazma Süreci Söyleşisi</h4>
+              <p class="cert-meta">Sosyal Hizmet Akademisi · 7 Ekim 2025</p>
+            </div>
+            <span class="card-action-link">Belgeyi İncele →</span>
+          </article>
+
+          <article class="cert-card" onclick="openCertModal(
+            'Sosyal Medyada İçerik Üretim Süreci Sertifikası',
+            'BTK Akademi &amp; Ankara Sosyal Bilimler Üniversitesi',
+            '26.06.2026',
+            'Sosyal Medyada İçerik Üretim Süreci, Hikâye Anlatıcılığı ve Görsel Dil eğitimi katılım sertifikası.',
+            'belgeler/btk-icerik.pdf'
+          )">
+            <div>
+              <span class="cert-preview-tag">Katılım Sertifikası</span>
+              <h4 class="cert-title">İçerik Üretimi, Hikâye ve Görsel Dil</h4>
+              <p class="cert-meta">BTK Akademi &amp; ASBÜ · 26.06.2026</p>
+            </div>
+            <span class="card-action-link">Belgeyi İncele →</span>
+          </article>
+
+          <article class="cert-card" onclick="openCertModal(
+            'Madde Bağımlılığı Farkındalık Eğitimi Katılım Belgesi',
+            'MEB Hayat Boyu Öğrenme Genel Müdürlüğü',
+            '06/08/2026',
+            'Madde Bağımlılığı Farkındalık Eğitimi Kurs Programı katılım belgesi (kişisel veriler güvenlik gereği gizlenmiştir).',
+            ''
+          )">
+            <div>
+              <span class="cert-preview-tag">Katılım Belgesi</span>
+              <h4 class="cert-title">Madde Bağımlılığı Farkındalık Eğitimi</h4>
+              <p class="cert-meta">MEB · 06/08/2026</p>
+            </div>
+            <span class="card-action-link">Detayı İncele →</span>
           </article>
         </div>
       </div>
@@ -1316,7 +1402,7 @@
         <article class="info-card reveal" onclick="openDetailModal(
           'Kulüp & İletişim Koordinatörlüğü',
           'İZÜ Sosyal Hizmet Kulübü — İletişim Birimi Koordinatörü',
-          'Kulüp iletişim akışı, duyurular, ekip koordinasyonu ve etkinlik süreçlerine katkı (gerçek görev detaylarını birlikte netleştireceğiz).'
+          'Kulüp iletişim süreçleri, duyuru akışı, koordinasyon ve organizasyon çalışmaları.'
         )">
           <div>
             <div class="card-thumb">Kulüp &amp; İletişim</div>
@@ -1330,7 +1416,7 @@
         <article class="info-card reveal" onclick="openDetailModal(
           'Gönüllülük & Sosyal Sorumluluk',
           'Gönüllülük Çalışmaları',
-          'Toplumsal farkındalık, saha gönüllülüğü ve birlikte üretim süreçlerine dair detayları ikinci aşamada ekleyeceğiz.'
+          'Toplumsal farkındalık, eğitim ve gönüllü katılım süreçlerine ilişkin deneyimler.'
         )">
           <div>
             <div class="card-thumb">Gönüllülük</div>
@@ -1344,7 +1430,7 @@
         <article class="info-card reveal" onclick="openDetailModal(
           'Etkinlik & Ekip Çalışmaları',
           'Organizasyon & Grup Çalışmaları',
-          'Üniversite içi etkinlikler, sunumlar ve ortak ekip çalışmalarındaki rol ve katkılar bu alanda detaylandırılacak.'
+          'Üniversite içi etkinlikler, sunumlar ve ortak ekip çalışmalarındaki rol ve katkılar.'
         )">
           <div>
             <div class="card-thumb">Organizasyon</div>
@@ -1382,9 +1468,9 @@
 
       <div class="cards-grid" id="projectsGrid">
         <article class="project-card reveal" data-category="dijital" onclick="openDetailModal(
-          'Dijital Projeler · Portfolyo & Web',
+          'Dijital Projeler',
           'Kişisel CV & Portfolyo Web Sitesi',
-          'Amaç: Sosyal hizmet ve iletişim birikimini sade ve estetik bir web arayüzünde sunmak. Süreç: Git + GitHub Pages altyapısı ile aşamalı geliştirme.'
+          'Sosyal hizmet ve iletişim birikimini krem, kahve ve bronz-altın estetiğiyle sunan kişisel web sayfası.'
         )">
           <div>
             <div class="project-cover">Dijital Proje</div>
@@ -1397,36 +1483,36 @@
 
         <article class="project-card reveal" data-category="akademik" onclick="openDetailModal(
           'Akademik Çalışmalar',
-          'Akademik Araştırma & Sunum Taslağı',
-          'Sosyal hizmet ve insan davranışı ekseninde hazırlanan akademik okuma, analiz ve sunum çalışmalarının detayları buraya eklenecek.'
+          'Sosyal Hizmet & İnsan Davranışı Çalışmaları',
+          'Ders ve araştırma kapsamında hazırlanan okuma, analiz ve sunum çalışmaları.'
         )">
           <div>
             <div class="project-cover">Akademik Çalışma</div>
             <span class="card-date">Akademik Çalışmalar</span>
             <h3 class="card-title">Araştırma &amp; Sunum Çalışması</h3>
-            <p class="card-desc">Ders ve araştırma kapsamında hazırlanan çalışmalara ayrılan alan.</p>
+            <p class="card-desc">Ders ve araştırma kapsamında hazırlanan çalışmalar.</p>
           </div>
           <span class="card-action-link">Detayları İncele →</span>
         </article>
 
         <article class="project-card reveal" data-category="sosyal" onclick="openDetailModal(
           'Sosyal Sorumluluk Projeleri',
-          'Farkındalık & Toplumsal Katkı Çalışması',
-          'Toplumsal farkındalık ve bilgilendirme odaklı projelerin amacı, adımları ve çıktıları bu pencereden sunulacak.'
+          'Toplumsal Farkındalık Çalışmaları',
+          'Bağımlılıkla mücadele, akran desteği ve toplumsal bilinçlendirme odağındaki çalışmalar.'
         )">
           <div>
             <div class="project-cover">Sosyal Sorumluluk</div>
             <span class="card-date">Sosyal Sorumluluk</span>
             <h3 class="card-title">Toplumsal Farkındalık Projesi</h3>
-            <p class="card-desc">Toplum odaklı bilinçlendirme ve destek fikirlerinin özeti.</p>
+            <p class="card-desc">Toplum odaklı bilinçlendirme ve destek çalışmaları.</p>
           </div>
           <span class="card-action-link">Detayları İncele →</span>
         </article>
 
         <article class="project-card reveal" data-category="organizasyon" onclick="openDetailModal(
           'Organizasyon & Etkinlik Çalışmaları',
-          'Etkinlik Planlama & İletişim Süreci',
-          'Etkinlik duyurusu, ekip içi koordinasyon ve katılımcı deneyimine yönelik organizasyon çalışmalarının ayrıntıları.'
+          'İletişim & Etkinlik Koordinasyonu',
+          'Duyuru planlaması, ekip içi koordinasyon ve katılımcı iletişimi süreçleri.'
         )">
           <div>
             <div class="project-cover">Organizasyon</div>
@@ -1471,7 +1557,7 @@
         <div class="skill-card"><span class="skill-icon">P</span><span class="skill-name">PowerPoint</span></div>
         <div class="skill-card"><span class="skill-icon">C</span><span class="skill-name">Canva</span></div>
         <div class="skill-card"><span class="skill-icon">GH</span><span class="skill-name">GitHub</span></div>
-        <div class="skill-card"><span class="skill-icon">WEB</span><span class="skill-name">HTML &amp; CSS (Temel / Gelişen)</span></div>
+        <div class="skill-card"><span class="skill-icon">WEB</span><span class="skill-name">HTML &amp; CSS</span></div>
       </div>
     </div>
   </section>
@@ -1505,13 +1591,13 @@
         </div>
       </div>
 
-      <div>
+      <div class="reveal">
         <button type="button" class="btn btn-outline-ivory" onclick="window.print()">
           CV İndir / Yazdır
         </button>
       </div>
 
-      <div class="footer-signoff">
+      <div class="footer-signoff reveal">
         <p class="thanks-kicker">Thank you for visiting</p>
         <div class="final-signature">Nihal Çelik</div>
         <p class="footer-meta">Personal Portfolio · 2026 · © All Rights Reserved</p>
@@ -1521,7 +1607,6 @@
 
   <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Yukarı çık">↑</button>
 
-  <!-- DETAY VE SERTİFİKA PENCERESİ -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel">
       <button type="button" class="modal-close" id="modalClose" aria-label="Pencereyi kapat">✕</button>
@@ -1532,7 +1617,15 @@
   </div>
 
   <script>
-    // Üst menü kaydırma durumu ve ilerleme çizgisi
+    // Açılışta sıralı yumuşak belirme (0.35s ortak geçiş)
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.hero-stagger').forEach(el => {
+        const delay = Number(el.getAttribute('data-delay') || 0);
+        setTimeout(() => el.classList.add('show'), delay);
+      });
+    });
+
+    // Üst menü ve altın ilerleme çizgisi
     const siteHeader = document.getElementById('siteHeader');
     const scrollProgress = document.getElementById('scrollProgress');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
@@ -1551,7 +1644,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Mobil menü aç/kapat
+    // Mobil menü
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
 
@@ -1563,42 +1656,16 @@
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
-    // Fare ışığı
-    const cursorGlow = document.getElementById('cursorGlow');
-    window.addEventListener('pointermove', (e) => {
-      cursorGlow.style.left = ${e.clientX}px;
-      cursorGlow.style.top = ${e.clientY}px;
-    }, { passive: true });
-
-    // Açılışta hafif ışık parçacıkları
-    const particlesContainer = document.getElementById('particles');
-    if (particlesContainer && window.innerWidth > 900) {
-      for (let i = 0; i < 14; i++) {
-        const dot = document.createElement('span');
-        dot.className = 'particle';
-        const size = 3 + (i % 4);
-        dot.style.width = ${size}px;
-        dot.style.height = ${size}px;
-        dot.style.left = ${(i * 7 + 5) % 95}%;
-        dot.style.top = ${(i * 11 + 15) % 85}%;
-        dot.style.animationDuration = ${7 + (i % 5) * 2}s;
-        dot.style.animationDelay = ${i * 0.45}s;
-        particlesContainer.appendChild(dot);
-      }
-    }
-
-    // Sayfa kaydırma ile görünürlük animasyonu
+    // Scroll Reveal (tek seferlik, tutarlı geçiş)
     const revealElements = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, idx) => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, Math.min(idx * 50, 200));
+          entry.target.classList.add('visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     revealElements.forEach(el => observer.observe(el));
 
@@ -1620,7 +1687,7 @@
       });
     });
 
-    // Modal pencere yönetimi
+    // Modal pencere
     const detailModal = document.getElementById('detailModal');
     const modalKicker = document.getElementById('modalKicker');
     const modalTitle = document.getElementById('modalTitle');
@@ -1634,13 +1701,17 @@
       detailModal.classList.add('open');
     }
 
-    function openCertModal(title, org, date, note) {
+    function openCertModal(title, org, date, note, filePath) {
       modalKicker.textContent = 'Sertifika & Katılım Belgesi';
       modalTitle.textContent = title;
+      const linkHtml = filePath
+        ? <a class="modal-doc-link" href="" target="_blank" rel="noopener">Belge Dosyasını Aç →</a>
+        : '';
       modalBody.innerHTML = 
         <p><strong>Kurum:</strong> </p>
         <p><strong>Tarih:</strong> </p>
         <p></p>
+        
       ;
       detailModal.classList.add('open');
     }
