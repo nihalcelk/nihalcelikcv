@@ -47,7 +47,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Üst Altın Sayfa İlerleme Çizgisi */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -70,7 +69,6 @@
       position: relative;
     }
 
-    /* Bölümler arası sade fade geçişi */
     section::before {
       content: "";
       position: absolute;
@@ -134,7 +132,6 @@
       color: var(--champagne);
     }
 
-    /* Butonlar */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -182,7 +179,6 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
     }
 
-    /* Üst Menü */
     .site-header {
       position: fixed;
       top: 0;
@@ -275,20 +271,26 @@
       cursor: pointer;
     }
 
-    /* Açılış Sıralı Belirme Animasyonu */
+    @keyframes fadeUpSmooth {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .hero-stagger {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity var(--anim-speed) var(--anim-ease),
-                  transform var(--anim-speed) var(--anim-ease);
+      animation: fadeUpSmooth var(--anim-speed) var(--anim-ease) both;
     }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.24s; }
+    .delay-5 { animation-delay: 0.30s; }
 
-    .hero-stagger.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 2. AÇILIŞ EKRANI — ANA SAYFA */
     .hero {
       min-height: 100vh;
       background:
@@ -382,7 +384,6 @@
       transform: translateY(3px);
     }
 
-    /* Dikey Profil Çerçevesi — Fotoğraf Bozulmadan Tam Uyum */
     .portrait-frame {
       position: relative;
       max-width: 380px;
@@ -428,7 +429,6 @@
       text-align: right;
     }
 
-    /* 3. HAKKIMDA — ABOUT ME */
     .about-section {
       background-color: var(--cream);
     }
@@ -519,7 +519,6 @@
       color: var(--espresso);
     }
 
-    /* 4. EĞİTİM YOLCULUĞUM & SERTİFİKALAR / KATILIM BELGELERİM */
     .education-section {
       background-color: var(--dark-coffee);
       color: var(--ivory);
@@ -657,7 +656,6 @@
       font-weight: 500;
     }
 
-    /* 5. DENEYİMLERİM — EXPERIENCE */
     .experience-section {
       background-color: var(--beige);
     }
@@ -734,7 +732,6 @@
       align-self: flex-start;
     }
 
-    /* 6. PROJELERİM — MY PROJECTS */
     .projects-section {
       background-color: var(--espresso);
       color: var(--ivory);
@@ -818,7 +815,6 @@
       color: var(--beige);
     }
 
-    /* 7. YETKİNLİKLERİM — SKILLS */
     .skills-section {
       background-color: var(--beige);
     }
@@ -878,7 +874,6 @@
       color: var(--dark-coffee);
     }
 
-    /* 8. İLETİŞİM & KAPANIŞ */
     .contact-section {
       background: linear-gradient(180deg, var(--espresso) 0%, var(--dark-coffee) 100%);
       color: var(--ivory);
@@ -985,7 +980,6 @@
       transform: translateY(-3px);
     }
 
-    /* Detay & Belge Penceresi */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1073,7 +1067,6 @@
       text-transform: uppercase;
     }
 
-    /* Scroll Reveal Animasyonu */
     .reveal {
       opacity: 0;
       transform: translateY(16px);
@@ -1121,8 +1114,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .reveal,
-      .hero-stagger {
+      .reveal {
         opacity: 1;
         transform: none;
       }
@@ -1148,27 +1140,26 @@
     </div>
   </header>
 
-  <!-- 2. AÇILIŞ EKRANI — ANA SAYFA -->
   <section class="hero" id="anasayfa">
     <div class="hero-corner tl"></div>
     <div class="hero-corner br"></div>
 
     <div class="container hero-grid">
       <div>
-        <span class="hero-kicker hero-stagger" data-delay="60">KİŞİSEL PORTFÖYÜME HOŞ GELDİNİZ</span>
-        <h1 class="hero-name hero-stagger" data-delay="180">Nihal Çelik</h1>
-        <p class="hero-role hero-stagger" data-delay="300">Sosyal Hizmet Öğrencisi</p>
-        <p class="hero-quote hero-stagger" data-delay="420">İnsan, toplum ve değişim odağında bir yolculuk.</p>
+        <span class="hero-kicker hero-stagger delay-1">KİŞİSEL PORTFÖYÜME HOŞ GELDİNİZ</span>
+        <h1 class="hero-name hero-stagger delay-2">Nihal Çelik</h1>
+        <p class="hero-role hero-stagger delay-3">Sosyal Hizmet Öğrencisi</p>
+        <p class="hero-quote hero-stagger delay-4">İnsan, toplum ve değişim odağında bir yolculuk.</p>
 
-        <div class="hero-actions hero-stagger" data-delay="540">
+        <div class="hero-actions hero-stagger delay-5">
           <a href="#hakkimda" class="btn btn-bronze-fill">Hakkımda</a>
           <button type="button" class="btn btn-outline-ivory" onclick="window.print()">CV İndir</button>
         </div>
 
-        <a href="#hakkimda" class="discover-link hero-stagger" data-delay="620">Beni Keşfet ↓</a>
+        <a href="#hakkimda" class="discover-link hero-stagger delay-5">Beni Keşfet ↓</a>
       </div>
 
-      <div class="hero-stagger" data-delay="340">
+      <div class="hero-stagger delay-3">
         <div class="portrait-frame">
           <div class="portrait-media">
             <img src="profil.jpg" alt="Nihal Çelik profil fotoğrafı" />
@@ -1179,7 +1170,6 @@
     </div>
   </section>
 
-  <!-- 3. HAKKIMDA — ABOUT ME -->
   <section class="about-section" id="hakkimda">
     <div class="container">
       <div class="section-header reveal">
@@ -1223,7 +1213,6 @@
     </div>
   </section>
 
-  <!-- 4. EĞİTİM YOLCULUĞUM & SERTİFİKALARIM / KATILIM BELGELERİM -->
   <section class="education-section" id="egitim">
     <div class="container">
       <div class="section-header reveal">
@@ -1384,7 +1373,6 @@
     </div>
   </section>
 
-  <!-- 5. DENEYİMLERİM — EXPERIENCE -->
   <section class="experience-section" id="deneyimler">
     <div class="container">
       <div class="section-header reveal">
@@ -1444,7 +1432,6 @@
     </div>
   </section>
 
-  <!-- 6. PROJELERİM — MY PROJECTS -->
   <section class="projects-section" id="projeler">
     <div class="container">
       <div class="section-header reveal">
@@ -1526,7 +1513,6 @@
     </div>
   </section>
 
-  <!-- 7. YETKİNLİKLERİM — SKILLS -->
   <section class="skills-section" id="yetenekler">
     <div class="container">
       <div class="section-header reveal">
@@ -1562,7 +1548,6 @@
     </div>
   </section>
 
-  <!-- 8. İLETİŞİM & KAPANIŞ -->
   <section class="contact-section" id="iletisim">
     <div class="container">
       <div class="section-header reveal">
@@ -1617,15 +1602,6 @@
   </div>
 
   <script>
-    // Açılışta sıralı yumuşak belirme (0.35s ortak geçiş)
-    window.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.hero-stagger').forEach(el => {
-        const delay = Number(el.getAttribute('data-delay') || 0);
-        setTimeout(() => el.classList.add('show'), delay);
-      });
-    });
-
-    // Üst menü ve altın ilerleme çizgisi
     const siteHeader = document.getElementById('siteHeader');
     const scrollProgress = document.getElementById('scrollProgress');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
@@ -1644,7 +1620,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Mobil menü
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
 
@@ -1656,20 +1631,19 @@
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
-    // Scroll Reveal (tek seferlik, tutarlı geçiş)
     const revealElements = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+    function showVisibleReveals() {
+      revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add('visible');
         }
       });
-    }, { threshold: 0.1 });
+    }
+    window.addEventListener('scroll', showVisibleReveals, { passive: true });
+    window.addEventListener('resize', showVisibleReveals);
+    showVisibleReveals();
 
-    revealElements.forEach(el => observer.observe(el));
-
-    // Proje kategori filtreleme
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
@@ -1687,7 +1661,6 @@
       });
     });
 
-    // Modal pencere
     const detailModal = document.getElementById('detailModal');
     const modalKicker = document.getElementById('modalKicker');
     const modalTitle = document.getElementById('modalTitle');
