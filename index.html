@@ -1064,15 +1064,10 @@
     }
 
     .reveal {
-      opacity: 0;
-      transform: translateY(16px);
+      opacity: 1 !important;
+      transform: none !important;
       transition: opacity var(--anim-speed) var(--anim-ease),
                   transform var(--anim-speed) var(--anim-ease);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     @media (max-width: 900px) {
@@ -1109,10 +1104,6 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
       }
     }
   </style>
@@ -1628,18 +1619,7 @@
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
-    const revealElements = document.querySelectorAll('.reveal');
-    function showVisibleReveals() {
-      revealElements.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
-          el.classList.add('visible');
-        }
-      });
-    }
-    window.addEventListener('scroll', showVisibleReveals, { passive: true });
-    window.addEventListener('resize', showVisibleReveals);
-    showVisibleReveals();
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
 
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
