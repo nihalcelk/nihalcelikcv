@@ -678,7 +678,6 @@
       border: 1px solid rgba(181, 139, 85, 0.38);
       border-radius: var(--radius);
       padding: 20px;
-      cursor: pointer;
       opacity: 1;
       transform: translateY(0);
       transition: transform 0.35s var(--anim-ease),
@@ -717,12 +716,33 @@
       color: var(--beige);
     }
 
-    .card-action-link {
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .card-action-link,
+    .cert-open-btn {
       font-size: 0.78rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--champagne);
       font-weight: 500;
+      text-decoration: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+
+    .card-action-link:hover,
+    .cert-open-btn:hover {
+      color: var(--ivory);
+      text-decoration: underline;
     }
 
     .experience-section {
@@ -1054,13 +1074,13 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(20, 18, 16, 0.82);
+      background-color: rgba(20, 18, 16, 0.85);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 1500;
+      z-index: 2500;
     }
 
     .modal-backdrop.open {
@@ -1341,124 +1361,139 @@
       <div>
         <h3 class="subsection-heading on-dark">Sertifikalarım ve Katılım Belgelerim</h3>
         <div class="cert-grid">
-          <article class="cert-card" onclick="openCertModal(
-            'Borusan Eşitlik Okulu Başarı Sertifikası',
-            'Borusan ve toptalent School',
-            '03/02/2026',
-            'Borusan Eşitlik Okulu modüllerinin tamamlanması üzerine verilen başarı sertifikası.',
-            'belgeler/borusan.pdf'
-          )">
+          <article class="cert-card"
+            data-title="Borusan Eşitlik Okulu Başarı Sertifikası"
+            data-org="Borusan ve toptalent School"
+            data-date="03/02/2026"
+            data-note="Borusan Eşitlik Okulu modüllerinin tamamlanması üzerine verilen başarı sertifikası."
+            data-file="belgeler/borusan.pdf">
             <div>
               <span class="cert-preview-tag">Başarı Sertifikası</span>
               <h4 class="cert-title">Borusan Eşitlik Okulu</h4>
               <p class="cert-meta">Borusan · 03/02/2026</p>
             </div>
-            <span class="card-action-link">Belgeyi Görüntüle →</span>
+            <div class="cert-actions">
+              <button type="button" class="cert-open-btn">Önizle →</button>
+              <a class="card-action-link" href="belgeler/borusan.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+            </div>
           </article>
 
-          <article class="cert-card" onclick="openCertModal(
-            'Zorlu Deneyimlere Duyarlı Destek Teşekkür Belgesi',
-            'Türk Kızılay — Kızılay Akademi',
-            '23 Kasım 2025',
-            'Kızılay Akademi tarafından çevrim içi düzenlenen Zorlu Deneyimlere Duyarlı Destek programı katılım ve teşekkür belgesi.',
-            'belgeler/kız-destek.pdf'
-          )">
+          <article class="cert-card"
+            data-title="Zorlu Deneyimlere Duyarlı Destek Teşekkür Belgesi"
+            data-org="Türk Kızılay — Kızılay Akademi"
+            data-date="23 Kasım 2025"
+            data-note="Kızılay Akademi tarafından çevrim içi düzenlenen Zorlu Deneyimlere Duyarlı Destek programı katılım ve teşekkür belgesi."
+            data-file="belgeler/kız-destek.pdf">
             <div>
               <span class="cert-preview-tag">Teşekkür Belgesi</span>
               <h4 class="cert-title">Zorlu Deneyimlere Duyarlı Destek</h4>
               <p class="cert-meta">Türk Kızılay Akademi · 23 Kasım 2025</p>
             </div>
-            <span class="card-action-link">Belgeyi Görüntüle →</span>
+            <div class="cert-actions">
+              <button type="button" class="cert-open-btn">Önizle →</button>
+              <a class="card-action-link" href="belgeler/kız-destek.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+            </div>
           </article>
 
-          <article class="cert-card" onclick="openCertModal(
-            'Davranışsal Bağımlılıkları Anlamak Katılım Belgesi',
-            'İstanbul Sabahattin Zaim Üniversitesi Bağımlılıkla Mücadele Komisyonu',
-            '02 Aralık 2025',
-            'Davranışsal Bağımlılıkları Anlamak etkinliğine katılım belgesi.',
-            'belgeler/izu-bagimlilik.pdf'
-          )">
+          <article class="cert-card"
+            data-title="Davranışsal Bağımlılıkları Anlamak Katılım Belgesi"
+            data-org="İstanbul Sabahattin Zaim Üniversitesi Bağımlılıkla Mücadele Komisyonu"
+            data-date="02 Aralık 2025"
+            data-note="Davranışsal Bağımlılıkları Anlamak etkinliğine katılım belgesi."
+            data-file="belgeler/izu-bagimlilik.pdf">
             <div>
               <span class="cert-preview-tag">Katılım Belgesi</span>
               <h4 class="cert-title">Davranışsal Bağımlılıkları Anlamak</h4>
               <p class="cert-meta">İzü · 02 Aralık 2025</p>
             </div>
-            <span class="card-action-link">Belgeyi Görüntüle →</span>
+            <div class="cert-actions">
+              <button type="button" class="cert-open-btn">Önizle →</button>
+              <a class="card-action-link" href="belgeler/izu-bagimlilik.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+            </div>
           </article>
 
-          <article class="cert-card" onclick="openCertModal(
-            'İş Kulübü Eğitimi Katılım Belgesi',
-            'Türkiye İş Kurumu (İŞKUR) — Beyoğlu Hizmet Merkezi',
-            '31 Ekim 2025',
-            'Özgeçmiş hazırlama ve mülakat teknikleri konulu İş Kulübü eğitimine katılım belgesi.',
-            'belgeler/iskur.pdf'
-          )">
+          <article class="cert-card"
+            data-title="İş Kulübü Eğitimi Katılım Belgesi"
+            data-org="Türkiye İş Kurumu (İŞKUR) — Beyoğlu Hizmet Merkezi"
+            data-date="31 Ekim 2025"
+            data-note="Özgeçmiş hazırlama ve mülakat teknikleri konulu İş Kulübü eğitimine katılım belgesi."
+            data-file="belgeler/iskur.pdf">
             <div>
               <span class="cert-preview-tag">Katılım Belgesi</span>
               <h4 class="cert-title">İş Kulübü: Özgeçmiş ve Mülakat</h4>
               <p class="cert-meta">İŞKUR · 31 Ekim 2025</p>
             </div>
-            <span class="card-action-link">Belgeyi Görüntüle →</span>
+            <div class="cert-actions">
+              <button type="button" class="cert-open-btn">Önizle →</button>
+              <a class="card-action-link" href="belgeler/iskur.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+            </div>
           </article>
 
-          <article class="cert-card" onclick="openCertModal(
-            'Akran Eğitimi Katılım Belgesi',
-            'Genç Kızılay — İÜÜ Genç Kızılay Eğitim Birimi',
-            'Katılım Belgesi',
-            'Genç Kızılay tarafından düzenlenen Akran Eğitimi katılım belgesi.',
-            'belgeler/genckizilay-akran.png'
-          )">
+          <article class="cert-card"
+            data-title="Akran Eğitimi Katılım Belgesi"
+            data-org="Genç Kızılay — İÜÜ Genç Kızılay Eğitim Birimi"
+            data-date="Katılım Belgesi"
+            data-note="Genç Kızılay tarafından düzenlenen Akran Eğitimi katılım belgesi."
+            data-file="belgeler/genckizilay-akran.png">
             <div>
               <span class="cert-preview-tag">Katılım Belgesi</span>
               <h4 class="cert-title">Akran Eğitimi</h4>
               <p class="cert-meta">Genç Kızılay · Katılım Belgesi</p>
             </div>
-            <span class="card-action-link">Belgeyi Görüntüle →</span>
+            <div class="cert-actions">
+              <button type="button" class="cert-open-btn">Önizle →</button>
+              <a class="card-action-link" href="belgeler/genckizilay-akran.png" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+            </div>
           </article>
 
-          <article class="cert-card" onclick="openCertModal(
-            'Tez Yazma Süreci Söyleşisi Katılım Belgesi',
-            'Sosyal Hizmet Federasyonu — Sosyal Hizmet Akademisi',
-            '7 Ekim 2025',
-            'Tez Yazma Süreci: Kaynak, Yöntem ve Motivasyon söyleşisi katılım belgesi.',
-            'belgeler/shf-tez.pdf'
-          )">
+          <article class="cert-card"
+            data-title="Tez Yazma Süreci Söyleşisi Katılım Belgesi"
+            data-org="Sosyal Hizmet Federasyonu — Sosyal Hizmet Akademisi"
+            data-date="7 Ekim 2025"
+            data-note="Tez Yazma Süreci: Kaynak, Yöntem ve Motivasyon söyleşisi katılım belgesi."
+            data-file="belgeler/shf-tez.pdf">
             <div>
               <span class="cert-preview-tag">Katılım Belgesi</span>
               <h4 class="cert-title">Tez Yazma Süreci Söyleşisi</h4>
               <p class="cert-meta">Sosyal Hizmet Akademisi · 7 Ekim 2025</p>
             </div>
-            <span class="card-action-link">Belgeyi Görüntüle →</span>
+            <div class="cert-actions">
+              <button type="button" class="cert-open-btn">Önizle →</button>
+              <a class="card-action-link" href="belgeler/shf-tez.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+            </div>
           </article>
 
-          <article class="cert-card" onclick="openCertModal(
-            'Sosyal Medyada İçerik Üretim Süreci Sertifikası',
-            'BTK Akademi ve Ankara Sosyal Bilimler Üniversitesi',
-            '26.06.2026',
-            'Sosyal Medyada İçerik Üretim Süreci, Hikâye Anlatıcılığı ve Görsel Dil eğitimi katılım sertifikası.',
-            'belgeler/btk-icerik.pdf'
-          )">
+          <article class="cert-card"
+            data-title="Sosyal Medyada İçerik Üretim Süreci Sertifikası"
+            data-org="BTK Akademi ve Ankara Sosyal Bilimler Üniversitesi"
+            data-date="26.06.2026"
+            data-note="Sosyal Medyada İçerik Üretim Süreci, Hikâye Anlatıcılığı ve Görsel Dil eğitimi katılım sertifikası."
+            data-file="belgeler/btk-icerik.pdf">
             <div>
               <span class="cert-preview-tag">Katılım Sertifikası</span>
               <h4 class="cert-title">İçerik Üretimi, Hikâye ve Görsel Dil</h4>
               <p class="cert-meta">BTK Akademi ve ASBÜ · 26.06.2026</p>
             </div>
-            <span class="card-action-link">Belgeyi Görüntüle →</span>
+            <div class="cert-actions">
+              <button type="button" class="cert-open-btn">Önizle →</button>
+              <a class="card-action-link" href="belgeler/btk-icerik.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+            </div>
           </article>
 
-          <article class="cert-card" onclick="openCertModal(
-            'Madde Bağımlılığı Farkındalık Eğitimi Katılım Belgesi',
-            'MEB Hayat Boyu Öğrenme Genel Müdürlüğü',
-            '06/08/2026',
-            'Madde Bağımlılığı Farkındalık Eğitimi Kurs Programı katılım belgesi (kişisel veriler güvenlik gereği gizlenmiştir).',
-            ''
-          )">
+          <article class="cert-card"
+            data-title="Madde Bağımlılığı Farkındalık Eğitimi Katılım Belgesi"
+            data-org="MEB Hayat Boyu Öğrenme Genel Müdürlüğü"
+            data-date="06/08/2026"
+            data-note="Madde Bağımlılığı Farkındalık Eğitimi Kurs Programı katılım belgesi (kişisel veriler güvenlik gereği gizlenmiştir)."
+            data-file="">
             <div>
               <span class="cert-preview-tag">Katılım Belgesi</span>
               <h4 class="cert-title">Madde Bağımlılığı Farkındalık Eğitimi</h4>
               <p class="cert-meta">MEB · 06/08/2026</p>
             </div>
-            <span class="card-action-link">Detayı İncele →</span>
+            <div class="cert-actions">
+              <button type="button" class="cert-open-btn">Detayı İncele →</button>
+            </div>
           </article>
         </div>
       </div>
@@ -1479,11 +1514,7 @@
       </div>
 
       <div class="cards-grid">
-        <article class="info-card" onclick="openDetailModal(
-          'Gönüllülük ve Sosyal Sorumluluk',
-          'Yeşilay Gönüllülüğü',
-          'Toplumsal farkındalık, bağımlılıkla mücadele ve gönüllü saha/atölye çalışmalarında aktif gönüllülük deneyimi.'
-        )">
+        <article class="info-card" data-kicker="Gönüllülük ve Sosyal Sorumluluk" data-title="Yeşilay Gönüllülüğü" data-desc="Toplumsal farkındalık, bağımlılıkla mücadele ve gönüllü saha/atölye çalışmalarında aktif gönüllülük deneyimi.">
           <div>
             <div class="card-thumb">Yeşilay Gönüllülüğü</div>
             <span class="card-date">Gönüllülük · Saha ve Farkındalık</span>
@@ -1493,11 +1524,7 @@
           <span class="card-action-link">Ayrıntıları Görüntüle</span>
         </article>
 
-        <article class="info-card" onclick="openDetailModal(
-          'Kulüp ve İletişim Koordinatörlüğü',
-          'İZÜ Sosyal Hizmet Kulübü — İletişim Birimi Koordinatörü',
-          'Kulüp iletişim süreçleri, duyuru akışı, koordinasyon ve organizasyon çalışmaları.'
-        )">
+        <article class="info-card" data-kicker="Kulüp ve İletişim Koordinatörlüğü" data-title="İZÜ Sosyal Hizmet Kulübü — İletişim Birimi Koordinatörü" data-desc="Kulüp iletişim süreçleri, duyuru akışı, koordinasyon ve organizasyon çalışmaları.">
           <div>
             <div class="card-thumb">Kulüp ve İletişim</div>
             <span class="card-date">Üniversite Kulübü</span>
@@ -1507,11 +1534,7 @@
           <span class="card-action-link">Ayrıntıları Görüntüle</span>
         </article>
 
-        <article class="info-card" onclick="openDetailModal(
-          'Etkinlik ve Ekip Çalışmaları',
-          'Organizasyon ve Grup Çalışmaları',
-          'Üniversite içi etkinlikler, sunumlar ve ortak ekip çalışmalarındaki rol ve katkılar.'
-        )">
+        <article class="info-card" data-kicker="Etkinlik ve Ekip Çalışmaları" data-title="Organizasyon ve Grup Çalışmaları" data-desc="Üniversite içi etkinlikler, sunumlar ve ortak ekip çalışmalarındaki rol ve katkılar.">
           <div>
             <div class="card-thumb">Organizasyon</div>
             <span class="card-date">Ekip ve Etkinlik</span>
@@ -1546,11 +1569,7 @@
       </div>
 
       <div class="cards-grid" id="projectsGrid">
-        <article class="project-card" data-category="dijital" onclick="openDetailModal(
-          'Dijital Projeler',
-          'Kişisel CV ve Portfolyo Web Sitesi',
-          'Sosyal hizmet ve iletişim birikimini krem, kahve ve bronz-altın estetiğiyle sunan kişisel web sayfası.'
-        )">
+        <article class="project-card" data-category="dijital" data-kicker="Dijital Projeler" data-title="Kişisel CV ve Portfolyo Web Sitesi" data-desc="Sosyal hizmet ve iletişim birikimini krem, kahve ve bronz-altın estetiğiyle sunan kişisel web sayfası.">
           <div>
             <div class="project-cover">Dijital Proje</div>
             <span class="card-date">Dijital Projeler</span>
@@ -1560,11 +1579,7 @@
           <span class="card-action-link">Detayları İncele →</span>
         </article>
 
-        <article class="project-card" data-category="akademik" onclick="openDetailModal(
-          'Akademik Çalışmalar',
-          'Sosyal Hizmet ve İnsan Davranışı Çalışmaları',
-          'Ders ve araştırma kapsamında hazırlanan okuma, analiz ve sunum çalışmaları.'
-        )">
+        <article class="project-card" data-category="akademik" data-kicker="Akademik Çalışmalar" data-title="Sosyal Hizmet ve İnsan Davranışı Çalışmaları" data-desc="Ders ve araştırma kapsamında hazırlanan okuma, analiz ve sunum çalışmaları.">
           <div>
             <div class="project-cover">Akademik Çalışma</div>
             <span class="card-date">Akademik Çalışmalar</span>
@@ -1574,11 +1589,7 @@
           <span class="card-action-link">Detayları İncele →</span>
         </article>
 
-        <article class="project-card" data-category="sosyal" onclick="openDetailModal(
-          'Sosyal Sorumluluk Projeleri',
-          'Yeşilay ve Toplumsal Farkındalık Çalışmaları',
-          'Bağımlılıkla mücadele, gönüllü farkındalık etkinlikleri ve toplumsal bilinçlendirme odağındaki çalışmalar.'
-        )">
+        <article class="project-card" data-category="sosyal" data-kicker="Sosyal Sorumluluk Projeleri" data-title="Yeşilay ve Toplumsal Farkındalık Çalışmaları" data-desc="Bağımlılıkla mücadele, gönüllü farkındalık etkinlikleri ve toplumsal bilinçlendirme odağındaki çalışmalar.">
           <div>
             <div class="project-cover">Sosyal Sorumluluk</div>
             <span class="card-date">Sosyal Sorumluluk</span>
@@ -1588,11 +1599,7 @@
           <span class="card-action-link">Detayları İncele →</span>
         </article>
 
-        <article class="project-card" data-category="organizasyon" onclick="openDetailModal(
-          'Organizasyon ve Etkinlik Çalışmaları',
-          'İletişim ve Etkinlik Koordinasyonu',
-          'Duyuru planlaması, ekip içi koordinasyon ve katılımcı iletişimi süreçleri.'
-        )">
+        <article class="project-card" data-category="organizasyon" data-kicker="Organizasyon ve Etkinlik Çalışmaları" data-title="İletişim ve Etkinlik Koordinasyonu" data-desc="Duyuru planlaması, ekip içi koordinasyon ve katılımcı iletişimi süreçleri.">
           <div>
             <div class="project-cover">Organizasyon</div>
             <span class="card-date">Organizasyon ve Etkinlik</span>
@@ -1840,7 +1847,13 @@
       detailModal.classList.add('open');
     }
 
-    function openCertModal(title, org, date, note, filePath) {
+    function openCertFromCard(card) {
+      const title = card.getAttribute('data-title') || '';
+      const org = card.getAttribute('data-org') || '';
+      const date = card.getAttribute('data-date') || '';
+      const note = card.getAttribute('data-note') || '';
+      const filePath = card.getAttribute('data-file') || '';
+
       modalKicker.textContent = 'Sertifika ve Katılım Belgesi';
       modalTitle.textContent = title;
 
@@ -1852,13 +1865,13 @@
         if (isImage) {
           previewHtml = 
             <div class="doc-preview-box">
-              <img src="" alt="" onerror="this.parentElement.innerHTML='<p style=&quot;margin:0;&quot;>Görsel dosyası bulunamadı (). Lütfen aşağıdaki bağlantıdan kontrol edin.</p>';" />
+              <img src="" alt="" onerror="this.parentElement.innerHTML='<p style=&quot;margin:0;&quot;>Görsel dosyası yüklenemedi (). Lütfen aşağıdaki bağlantıdan açın.</p>';" />
             </div>
           ;
         } else {
           previewHtml = 
             <div class="doc-preview-box">
-              <p style="margin:0;">PDF belgesini tam ekran veya ayrı sekmede görüntüleyebilirsiniz.</p>
+              <p style="margin:0;">PDF belgeyi yeni sekmede tam ekran görüntüleyebilirsiniz.</p>
             </div>
           ;
         }
@@ -1879,6 +1892,30 @@
       detailModal.classList.add('open');
     }
 
+    document.querySelectorAll('.cert-card').forEach(card => {
+      const openBtn = card.querySelector('.cert-open-btn');
+      if (openBtn) {
+        openBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openCertFromCard(card);
+        });
+      }
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        openCertFromCard(card);
+      });
+    });
+
+    document.querySelectorAll('.info-card, .project-card').forEach(card => {
+      card.addEventListener('click', () => {
+        openDetailModal(
+          card.getAttribute('data-kicker') || 'Detay',
+          card.getAttribute('data-title') || '',
+          card.getAttribute('data-desc') || ''
+        );
+      });
+    });
+
     function closeModal() {
       detailModal.classList.remove('open');
     }
@@ -1893,4 +1930,3 @@
   </script>
 </body>
 </html>
-
