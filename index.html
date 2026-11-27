@@ -1919,145 +1919,35 @@
     });
   })();
 </script>
-      <div id="ncPreviewModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:99999;align-items:center;justify-content:center;padding:20px;">
-        <div style="background:#1e1813;color:#f4eee5;border:1px solid rgba(181,139,85,0.6);border-radius:12px;max-width:780px;width:100%;max-height:88vh;overflow:auto;padding:20px;box-sizing:border-box;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
-            <strong id="ncPreviewTitle" style="font-size:1.1rem;"></strong>
-            <button type="button" id="ncPreviewClose" style="background:transparent;color:#f4eee5;border:1px solid rgba(181,139,85,0.5);border-radius:6px;padding:6px 12px;cursor:pointer;">Kapat ✕</button>
-          </div>
-          <p id="ncPreviewDesc" style="margin:0 0 14px;font-size:0.95rem;opacity:0.9;"></p>
-          <div id="ncPreviewMedia"></div>
-        </div>
-      </div>
-      <script>
-        (function () {
-          const modal = document.getElementById("ncPreviewModal");
-          const titleEl = document.getElementById("ncPreviewTitle");
-          const descEl = document.getElementById("ncPreviewDesc");
-          const mediaEl = document.getElementById("ncPreviewMedia");
-          const closeBtn = document.getElementById("ncPreviewClose");
-          if (!modal || !closeBtn) return;
+      
 
-          function hideModal() {
-            modal.style.display = "none";
-            mediaEl.innerHTML = "";
-          }
 
-          closeBtn.addEventListener("click", hideModal);
-          modal.addEventListener("click", function (e) {
-            if (e.target === modal) hideModal();
-          });
-          document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") hideModal();
-          });
 
-          document.addEventListener("click", function (e) {
-            const btn = e.target.closest(".cert-open-btn, [data-cert], [data-file]");
-            if (!btn || e.target.closest("a")) return;
-
-            const card = btn.closest(".cert-card") || btn;
-            const file = (btn.getAttribute("data-file") || card.getAttribute("data-file") || "").trim();
-            const title = card.getAttribute("data-title") || card.querySelector(".cert-title, h3, h4")?.textContent?.trim() || "Belge Önizleme";
-            const note = card.getAttribute("data-note") || card.querySelector(".cert-org, p")?.textContent?.trim() || "";
-
-            titleEl.textContent = title;
-            descEl.textContent = note;
-            mediaEl.innerHTML = "";
-
-            if (file) {
-              if (file.toLowerCase().endsWith(".pdf")) {
-                const frame = document.createElement("iframe");
-                frame.src = encodeURI(file);
-                frame.style.width = "100%";
-                frame.style.height = "460px";
-                frame.style.border = "0";
-                mediaEl.appendChild(frame);
-              } else {
-                const img = document.createElement("img");
-                img.src = encodeURI(file);
-                img.alt = title;
-                img.style.maxWidth = "100%";
-                img.style.height = "auto";
-                img.style.display = "block";
-                img.style.margin = "0 auto";
-                img.style.borderRadius = "8px";
-                img.onerror = function () {
-                  mediaEl.innerHTML = '<p style="padding:10px;border:1px dashed rgba(181,139,85,0.5);border-radius:8px;">Dosya bulunamadı: <code>' + file + '</code></p>';
-                };
-                mediaEl.appendChild(img);
-              }
-            }
-
-            modal.style.display = "flex";
-          });
-        })();
-      </script>
-
-<div id="ncDocModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:99999;align-items:center;justify-content:center;padding:20px;">
-  <div style="background:#231c16;color:#f4eee5;border:1px solid rgba(181,139,85,0.65);border-radius:12px;max-width:780px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-sizing:border-box;">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
-      <h3 id="ncDocTitle" style="margin:0;font-size:1.15rem;"></h3>
-      <button type="button" id="ncDocClose" style="background:transparent;color:#f4eee5;border:1px solid rgba(181,139,85,0.5);border-radius:6px;padding:6px 12px;cursor:pointer;">Kapat ✕</button>
-    </div>
-    <p id="ncDocOrg" style="margin:0 0 8px;font-size:0.9rem;opacity:0.85;"></p>
-    <p id="ncDocNote" style="margin:0 0 14px;font-size:0.95rem;"></p>
-    <div id="ncDocBody"></div>
-  </div>
-</div>
-<script id="nc-doc-modal-script">
+<script id="nc-nav-scroll-hide">
   (function () {
-    const modal = document.getElementById("ncDocModal");
-    const titleEl = document.getElementById("ncDocTitle");
-    const orgEl = document.getElementById("ncDocOrg");
-    const noteEl = document.getElementById("ncDocNote");
-    const bodyEl = document.getElementById("ncDocBody");
-    const closeBtn = document.getElementById("ncDocClose");
-    if (!modal || !closeBtn) return;
+    const header = document.querySelector("header, .navbar, .nav, nav");
+    if (!header) return;
+    header.style.transition = "transform 0.25s ease, opacity 0.25s ease";
 
-    function hideDocModal() {
-      modal.style.display = "none";
-      bodyEl.innerHTML = "";
+    function syncHeader() {
+      if (window.scrollY > 140) {
+        header.style.transform = "translateY(-110%)";
+        header.style.opacity = "0";
+        header.style.pointerEvents = "none";
+      } else {
+        header.style.transform = "translateY(0)";
+        header.style.opacity = "1";
+        header.style.pointerEvents = "auto";
+      }
     }
 
-    closeBtn.addEventListener("click", hideDocModal);
-    modal.addEventListener("click", function (e) { if (e.target === modal) hideDocModal(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideDocModal(); });
-
-    document.addEventListener("click", function (e) {
-      const btn = e.target.closest("#sertifikalar-grid-wrap .cert-open-btn, #sertifikalar-grid-wrap .cert-card");
-      if (!btn || e.target.closest("a")) return;
-      const card = btn.classList.contains("cert-card") ? btn : btn.closest(".cert-card");
-      if (!card) return;
-
-      const file = (btn.getAttribute("data-file") || card.getAttribute("data-file") || "").trim();
-      titleEl.textContent = card.getAttribute("data-title") || card.querySelector(".cert-title")?.textContent?.trim() || "Belge";
-      orgEl.textContent = card.getAttribute("data-org") || "";
-      noteEl.textContent = card.getAttribute("data-note") || "";
-      bodyEl.innerHTML = "";
-
-      if (file) {
-        const img = document.createElement("img");
-        img.src = encodeURI(file);
-        img.alt = titleEl.textContent;
-        img.style.maxWidth = "100%";
-        img.style.height = "auto";
-        img.style.display = "block";
-        img.style.margin = "0 auto";
-        img.style.borderRadius = "8px";
-        img.onerror = function () {
-          bodyEl.innerHTML = '<div style="padding:14px;border:1px dashed rgba(181,139,85,0.55);border-radius:8px;"><strong>Dijital Üniversite Platformu · Nihal Çelik</strong><br/>Yapay Zeka ve Sosyal Sürdürülebilirlik (2026–2027 · Devam Ediyor)<br/><small>Görseli göstermek için <code>' + file + '</code> dosyasını <code>nihalcelikcv</code> klasörüne ekleyip GitHub\'a gönderin.</small></div>';
-        };
-        bodyEl.appendChild(img);
-      } else {
-        bodyEl.innerHTML = '<div style="padding:14px;border:1px solid rgba(181,139,85,0.35);border-radius:8px;">' + (card.getAttribute("data-note") || "Belge detayı") + ' — ' + (card.getAttribute("data-org") || "") + '</div>';
-      }
-
-      modal.style.display = "flex";
-    });
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    syncHeader();
   })();
 </script>
 </body>
 </html>
+
 
 
 
