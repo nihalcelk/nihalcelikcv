@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nihal Çelik | Kişisel CV & Portfolyo</title>
+  <title>Nihal Çelik | Kişisel CV ve Portfolyo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
       --font-script: 'Cormorant Garamond', Georgia, serif;
 
       --radius: 8px;
-      --anim-speed: 0.45s;
+      --anim-speed: 0.4s;
       --anim-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -55,7 +55,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--bronze), var(--champagne));
       z-index: 1200;
-      transition: width 0.15s linear;
+      transition: width 0.14s linear;
     }
 
     .container {
@@ -82,7 +82,7 @@
 
     .section-kicker {
       font-size: 0.75rem;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--bronze);
       font-weight: 600;
@@ -146,11 +146,11 @@
       text-decoration: none;
       cursor: pointer;
       border: 1px solid var(--bronze);
-      transition: background-color var(--anim-speed) var(--anim-ease),
-                  color var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease),
-                  transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease);
+      transition: background-color 0.35s var(--anim-ease),
+                  color 0.35s var(--anim-ease),
+                  border-color 0.35s var(--anim-ease),
+                  transform 0.35s var(--anim-ease),
+                  box-shadow 0.35s var(--anim-ease);
     }
 
     .btn-bronze-fill {
@@ -162,7 +162,7 @@
       background-color: var(--champagne);
       border-color: var(--champagne);
       color: var(--dark-coffee);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
     }
 
@@ -175,7 +175,7 @@
     .btn-outline-ivory:hover {
       background-color: var(--bronze);
       color: var(--ivory);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
     }
 
@@ -186,14 +186,14 @@
       width: 100%;
       z-index: 1000;
       padding: 20px 0;
-      transition: background-color var(--anim-speed) var(--anim-ease),
-                  padding var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+      transition: background-color 0.35s var(--anim-ease),
+                  padding 0.35s var(--anim-ease),
+                  border-color 0.35s var(--anim-ease);
       border-bottom: 1px solid transparent;
     }
 
     .site-header.scrolled {
-      background-color: rgba(41, 39, 37, 0.92);
+      background-color: rgba(41, 39, 37, 0.94);
       backdrop-filter: blur(10px);
       padding: 14px 0;
       border-bottom-color: rgba(181, 139, 85, 0.28);
@@ -238,7 +238,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding-bottom: 5px;
-      transition: color var(--anim-speed) var(--anim-ease);
+      transition: color 0.3s var(--anim-ease);
     }
 
     .nav-links a::after {
@@ -249,7 +249,7 @@
       width: 0%;
       height: 1.5px;
       background-color: var(--bronze);
-      transition: width var(--anim-speed) var(--anim-ease);
+      transition: width 0.35s var(--anim-ease);
     }
 
     .nav-links a:hover {
@@ -271,32 +271,10 @@
       cursor: pointer;
     }
 
-    @keyframes fadeUpSmooth {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero-stagger {
-      animation: fadeUpSmooth 0.65s var(--anim-ease) both;
-    }
-    .delay-1 { animation-delay: 0.06s; }
-    .delay-2 { animation-delay: 0.14s; }
-    .delay-3 { animation-delay: 0.22s; }
-    .delay-4 { animation-delay: 0.30s; }
-    .delay-5 { animation-delay: 0.38s; }
-
+    /* ==================== YALNIZCA ANA SAYFA: PARALLAX, TYPING EFFECT, FOTOĞRAF ÇERÇEVESİ ==================== */
     .hero {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 82% 20%, rgba(181, 139, 85, 0.16), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(210, 185, 143, 0.08), transparent 45%),
-        linear-gradient(155deg, var(--espresso) 0%, var(--dark-coffee) 68%, #1e1c1a 100%);
+      background: linear-gradient(155deg, var(--espresso) 0%, var(--dark-coffee) 68%, #1e1c1a 100%);
       color: var(--ivory);
       display: flex;
       align-items: center;
@@ -305,15 +283,41 @@
       overflow: hidden;
     }
 
+    .parallax-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+
+    .parallax-glow.glow-top {
+      width: 520px;
+      height: 520px;
+      top: -120px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(181, 139, 85, 0.2), transparent 68%);
+    }
+
+    .parallax-glow.glow-bottom {
+      width: 440px;
+      height: 440px;
+      bottom: -140px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(210, 185, 143, 0.1), transparent 70%);
+    }
+
     .hero-corner {
       position: absolute;
       width: 64px;
       height: 64px;
-      border-color: rgba(181, 139, 85, 0.28);
+      border-color: rgba(181, 139, 85, 0.34);
       pointer-events: none;
+      will-change: transform;
+      transition: transform 0.14s linear;
     }
-    .hero-corner.tl { top: 84px; left: 24px; border-top: 1px solid; border-left: 1px solid; }
-    .hero-corner.br { bottom: 24px; right: 24px; border-bottom: 1px solid; border-right: 1px solid; }
+    .hero-corner.tl { top: 88px; left: 26px; border-top: 1px solid; border-left: 1px solid; }
+    .hero-corner.br { bottom: 28px; right: 26px; border-bottom: 1px solid; border-right: 1px solid; }
 
     .hero-grid {
       display: grid;
@@ -322,6 +326,7 @@
       align-items: center;
       position: relative;
       z-index: 2;
+      will-change: transform;
     }
 
     .hero-kicker {
@@ -343,20 +348,38 @@
     }
 
     .hero-role {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 500;
       color: var(--bronze);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       margin-bottom: 14px;
+      min-height: 1.65em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: var(--champagne);
+      animation: blinkCursor 0.9s steps(1) infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
     .hero-quote {
       font-family: var(--font-script);
       font-style: italic;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       color: var(--beige);
       margin-bottom: 30px;
       max-width: 540px;
+      min-height: 1.8em;
     }
 
     .hero-actions {
@@ -375,13 +398,23 @@
       font-size: 0.76rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  color var(--anim-speed) var(--anim-ease);
+      transition: transform 0.3s var(--anim-ease), color 0.3s var(--anim-ease);
     }
 
     .discover-link:hover {
       color: var(--ivory);
       transform: translateY(3px);
+    }
+
+    @keyframes frameBorderPulse {
+      0%, 100% {
+        border-color: rgba(181, 139, 85, 0.85);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), 0 0 0 0 rgba(210, 185, 143, 0);
+      }
+      50% {
+        border-color: var(--champagne);
+        box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42), 0 0 24px rgba(181, 139, 85, 0.22);
+      }
     }
 
     .portrait-frame {
@@ -391,17 +424,29 @@
       border: 1.5px solid var(--bronze);
       border-radius: var(--radius);
       padding: 10px;
-      background: rgba(244, 238, 229, 0.05);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+      background: rgba(244, 238, 229, 0.06);
+      animation: frameBorderPulse 4.5s ease-in-out infinite;
+      transition: transform 0.45s var(--anim-ease), border-color 0.35s var(--anim-ease);
+    }
+
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px solid rgba(210, 185, 143, 0.25);
+      border-radius: calc(var(--radius) + 4px);
+      pointer-events: none;
+      transition: transform 0.45s var(--anim-ease), border-color 0.45s var(--anim-ease);
     }
 
     .portrait-frame:hover {
-      transform: translateY(-4px);
+      transform: translateY(-4px) scale(1.015);
       border-color: var(--champagne);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+    }
+
+    .portrait-frame:hover::before {
+      transform: scale(1.02);
+      border-color: rgba(210, 185, 143, 0.55);
     }
 
     .portrait-media {
@@ -417,9 +462,14 @@
       height: 100%;
       display: block;
       object-fit: cover;
-      object-position: 50% 15%;
+      object-position: 50% 13%;
       image-rendering: -webkit-optimize-contrast;
-      filter: contrast(1.04) saturate(1.03);
+      filter: contrast(1.07) brightness(1.03) saturate(1.04);
+      transition: transform 0.55s var(--anim-ease);
+    }
+
+    .portrait-frame:hover .portrait-media img {
+      transform: scale(1.035);
     }
 
     .portrait-note {
@@ -431,6 +481,7 @@
       text-align: right;
     }
 
+    /* ==================== HAKKIMDA (SADE & KURUMSAL) ==================== */
     .about-section {
       background-color: var(--cream);
     }
@@ -448,15 +499,12 @@
       border-radius: var(--radius);
       padding: 28px;
       position: relative;
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+      transition: border-color 0.3s var(--anim-ease), box-shadow 0.3s var(--anim-ease);
     }
 
     .about-note-card:hover {
-      transform: translateY(-4px);
       border-color: var(--bronze);
-      box-shadow: 0 14px 28px rgba(41, 39, 37, 0.1);
+      box-shadow: 0 10px 24px rgba(41, 39, 37, 0.08);
     }
 
     .about-note-card::before {
@@ -513,23 +561,47 @@
       border: 1px solid var(--taupe);
       font-size: 0.8rem;
       color: var(--espresso);
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
     }
 
-    .pill:hover {
-      transform: translateY(-2px);
-      border-color: var(--bronze);
-    }
-
+    /* ==================== YALNIZCA EĞİTİM & SERTİFİKALAR: SAYI SAYMA & ZAMAN ÇİZELGESİ ==================== */
     .education-section {
       background-color: var(--dark-coffee);
       color: var(--ivory);
     }
 
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+
+    .stat-box {
+      background-color: rgba(244, 238, 229, 0.05);
+      border: 1px solid rgba(181, 139, 85, 0.35);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--champagne);
+      line-height: 1.1;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--beige);
+      letter-spacing: 0.05em;
+    }
+
     .timeline {
       position: relative;
-      padding-left: 36px;
+      padding-left: 38px;
       margin-bottom: 64px;
     }
 
@@ -540,7 +612,22 @@
       top: 6px;
       bottom: 6px;
       width: 2px;
-      background: linear-gradient(to bottom, var(--bronze), rgba(181, 139, 85, 0.25));
+      background-color: rgba(181, 139, 85, 0.2);
+    }
+
+    .timeline-progress-line {
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      width: 2px;
+      height: 0%;
+      max-height: calc(100% - 12px);
+      background: linear-gradient(to bottom, var(--champagne), var(--bronze));
+      transition: height 0.9s var(--anim-ease);
+    }
+
+    .education-section.edu-active .timeline-progress-line {
+      height: calc(100% - 12px);
     }
 
     .timeline-item {
@@ -550,27 +637,43 @@
       border: 1px solid rgba(181, 139, 85, 0.3);
       border-radius: var(--radius);
       padding: 22px 26px;
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+      opacity: 0.35;
+      transform: translateX(-14px);
+      transition: opacity 0.55s var(--anim-ease),
+                  transform 0.55s var(--anim-ease),
+                  border-color 0.35s var(--anim-ease),
+                  box-shadow 0.35s var(--anim-ease);
     }
+
+    .education-section.edu-active .timeline-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .education-section.edu-active .timeline-item:nth-child(2) { transition-delay: 0.14s; }
+    .education-section.edu-active .timeline-item:nth-child(3) { transition-delay: 0.28s; }
 
     .timeline-item::before {
       content: "";
       position: absolute;
-      left: -34px;
+      left: -35px;
       top: 26px;
       width: 12px;
       height: 12px;
       border-radius: 50%;
       background-color: var(--bronze);
       box-shadow: 0 0 0 5px rgba(181, 139, 85, 0.22);
+      transition: transform 0.4s var(--anim-ease), background-color 0.4s var(--anim-ease);
+    }
+
+    .education-section.edu-active .timeline-item::before {
+      background-color: var(--champagne);
+      transform: scale(1.12);
     }
 
     .timeline-item:hover {
-      transform: translateY(-4px);
       border-color: var(--bronze);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
     }
 
     .timeline-date {
@@ -613,20 +716,26 @@
       border-radius: var(--radius);
       padding: 20px;
       cursor: pointer;
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease),
-                  background-color var(--anim-speed) var(--anim-ease);
+      opacity: 0.45;
+      transform: translateY(12px);
+      transition: opacity 0.5s var(--anim-ease),
+                  transform 0.4s var(--anim-ease),
+                  border-color 0.35s var(--anim-ease),
+                  background-color 0.35s var(--anim-ease);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
     }
 
+    .education-section.edu-active .cert-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .cert-card:hover {
       transform: translateY(-4px);
       border-color: var(--bronze);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
       background-color: rgba(244, 238, 229, 0.09);
     }
 
@@ -659,6 +768,7 @@
       font-weight: 500;
     }
 
+    /* ==================== DENEYİMLER, PROJELER, YETKİNLİKLER, İLETİŞİM (SADE & AĞIRBAŞLI) ==================== */
     .experience-section {
       background-color: var(--beige);
     }
@@ -675,9 +785,9 @@
       border-radius: var(--radius);
       padding: 24px;
       cursor: pointer;
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+      transition: transform 0.3s var(--anim-ease),
+                  box-shadow 0.3s var(--anim-ease),
+                  border-color 0.3s var(--anim-ease);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -685,9 +795,9 @@
     }
 
     .info-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: var(--bronze);
-      box-shadow: 0 14px 28px rgba(41, 39, 37, 0.14);
+      box-shadow: 0 12px 24px rgba(41, 39, 37, 0.12);
     }
 
     .card-thumb {
@@ -758,10 +868,9 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background-color var(--anim-speed) var(--anim-ease),
-                  color var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease),
-                  transform var(--anim-speed) var(--anim-ease);
+      transition: background-color 0.25s var(--anim-ease),
+                  color 0.25s var(--anim-ease),
+                  border-color 0.25s var(--anim-ease);
     }
 
     .filter-btn.active,
@@ -769,7 +878,6 @@
       background-color: var(--bronze);
       border-color: var(--bronze);
       color: var(--ivory);
-      transform: translateY(-2px);
     }
 
     .project-card {
@@ -778,9 +886,9 @@
       border-radius: var(--radius);
       padding: 24px;
       cursor: pointer;
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+      transition: transform 0.3s var(--anim-ease),
+                  box-shadow 0.3s var(--anim-ease),
+                  border-color 0.3s var(--anim-ease);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -792,9 +900,9 @@
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: var(--bronze);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
     }
 
     .project-cover {
@@ -847,15 +955,11 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+      transition: border-color 0.25s var(--anim-ease);
     }
 
     .skill-card:hover {
-      transform: translateY(-4px);
       border-color: var(--bronze);
-      box-shadow: 0 12px 24px rgba(41, 39, 37, 0.12);
     }
 
     .skill-icon {
@@ -897,15 +1001,11 @@
       border: 1px solid rgba(181, 139, 85, 0.32);
       border-radius: var(--radius);
       padding: 22px;
-      transition: transform var(--anim-speed) var(--anim-ease),
-                  box-shadow var(--anim-speed) var(--anim-ease),
-                  border-color var(--anim-speed) var(--anim-ease);
+      transition: border-color 0.25s var(--anim-ease);
     }
 
     .contact-card:hover {
       border-color: var(--bronze);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
     }
 
     .contact-label {
@@ -923,6 +1023,16 @@
       word-break: break-word;
     }
 
+    .contact-value a {
+      color: var(--ivory);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(210, 185, 143, 0.45);
+    }
+
+    .contact-value a:hover {
+      color: var(--champagne);
+    }
+
     .footer-signoff {
       margin-top: 56px;
       padding-top: 44px;
@@ -932,7 +1042,7 @@
 
     .thanks-kicker {
       font-size: 0.74rem;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--champagne);
       margin-bottom: 8px;
@@ -949,7 +1059,7 @@
 
     .footer-meta {
       font-size: 0.76rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--beige);
     }
@@ -968,9 +1078,9 @@
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--anim-speed) var(--anim-ease),
-                  transform var(--anim-speed) var(--anim-ease),
-                  background-color var(--anim-speed) var(--anim-ease);
+      transition: opacity 0.3s var(--anim-ease),
+                  transform 0.3s var(--anim-ease),
+                  background-color 0.3s var(--anim-ease);
       z-index: 950;
     }
 
@@ -982,14 +1092,14 @@
     .scroll-top-btn:hover {
       background-color: var(--champagne);
       color: var(--dark-coffee);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(20, 18, 16, 0.78);
-      backdrop-filter: blur(4px);
+      background-color: rgba(20, 18, 16, 0.82);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1006,13 +1116,12 @@
       color: var(--dark-coffee);
       border: 1.5px solid var(--bronze);
       border-radius: var(--radius);
-      max-width: 640px;
+      max-width: 720px;
       width: 100%;
       padding: 30px;
       position: relative;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
-      animation: fadeUpSmooth 0.28s var(--anim-ease) both;
     }
 
     .modal-close {
@@ -1056,12 +1165,36 @@
       color: var(--espresso);
     }
 
+    .doc-preview-box {
+      margin: 16px 0;
+      border: 1px solid rgba(89, 72, 59, 0.25);
+      border-radius: var(--radius);
+      background-color: #fff;
+      overflow: hidden;
+    }
+
+    .doc-preview-box img {
+      display: block;
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .doc-preview-box iframe {
+      display: block;
+      width: 100%;
+      height: 380px;
+      border: 0;
+    }
+
     .modal-doc-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       margin-top: 8px;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: var(--radius);
       background-color: var(--bronze);
       color: var(--ivory);
@@ -1071,20 +1204,10 @@
       text-transform: uppercase;
     }
 
-    .reveal {
-      opacity: 1;
-      transform: translateY(18px);
-      transition: transform 0.65s var(--anim-ease);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     @media (max-width: 900px) {
       .hero-grid,
-      .about-grid {
+      .about-grid,
+      .stats-strip {
         grid-template-columns: 1fr;
       }
 
@@ -1113,9 +1236,12 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .timeline-item, .cert-card {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
@@ -1139,40 +1265,46 @@
     </div>
   </header>
 
+  <!-- ANA SAYFA: Parallax + Typing Effect + Fotoğraf Çerçevesi Animasyonu -->
   <section class="hero" id="anasayfa">
-    <div class="hero-corner tl"></div>
-    <div class="hero-corner br"></div>
+    <div class="parallax-glow glow-top" id="parallaxGlowTop"></div>
+    <div class="parallax-glow glow-bottom" id="parallaxGlowBottom"></div>
+    <div class="hero-corner tl" id="parallaxCornerTL"></div>
+    <div class="hero-corner br" id="parallaxCornerBR"></div>
 
-    <div class="container hero-grid">
+    <div class="container hero-grid" id="parallaxHeroGrid">
       <div>
-        <span class="hero-kicker hero-stagger delay-1">KİŞİSEL PORTFÖYÜME HOŞ GELDİNİZ</span>
-        <h1 class="hero-name hero-stagger delay-2">Nihal Çelik</h1>
-        <p class="hero-role hero-stagger delay-3">Sosyal Hizmet Öğrencisi</p>
-        <p class="hero-quote hero-stagger delay-4">İnsan, toplum ve değişim odağında bir yolculuk.</p>
+        <span class="hero-kicker">KİŞİSEL PORTFÖYÜME HOŞ GELDİNİZ</span>
+        <h1 class="hero-name">Nihal Çelik</h1>
+        <p class="hero-role">
+          <span id="typedRole"></span><span class="typing-cursor" aria-hidden="true"></span>
+        </p>
+        <p class="hero-quote" id="typedQuote"></p>
 
-        <div class="hero-actions hero-stagger delay-5">
+        <div class="hero-actions">
           <a href="#hakkimda" class="btn btn-bronze-fill">Hakkımda</a>
           <button type="button" class="btn btn-outline-ivory" onclick="window.print()">CV İndir</button>
         </div>
 
-        <a href="#hakkimda" class="discover-link hero-stagger delay-5">Beni Keşfet ↓</a>
+        <a href="#hakkimda" class="discover-link">Beni Keşfet ↓</a>
       </div>
 
-      <div class="hero-stagger delay-3">
-        <div class="portrait-frame">
+      <div>
+        <div class="portrait-frame" id="portraitFrame">
           <div class="portrait-media">
             <img src="profil.jpg" alt="Nihal Çelik profil fotoğrafı" />
           </div>
         </div>
-        <p class="portrait-note">İnsan odaklı üretim &amp; iletişim</p>
+        <p class="portrait-note">İnsan odaklı üretim ve iletişim</p>
       </div>
     </div>
   </section>
 
+  <!-- HAKKIMDA -->
   <section class="about-section" id="hakkimda">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-kicker">01 — About Me</span>
+      <div class="section-header">
+        <span class="section-kicker">01 — Hakkımda</span>
         <div class="section-title-row">
           <h2 class="section-title">Hakkımda</h2>
           <span class="bronze-rule"></span>
@@ -1180,10 +1312,10 @@
       </div>
 
       <div class="about-grid">
-        <div class="about-note-card reveal">
+        <div class="about-note-card">
           <p class="about-quote">“İletişim, empati ve planlı üretim birlikte güçlenir.”</p>
           <p class="card-desc">
-            Akademik öğrenimi kulüp iletişimi, gönüllülük çalışmaları ve toplumsal farkındalık etkinlikleriyle destekliyorum.
+            Akademik öğrenimi kulüp iletişimi, Yeşilay gönüllülüğü ve toplumsal farkındalık etkinlikleriyle destekliyorum.
           </p>
           <div class="signature-block">
             <span class="signature-script">Nihal Çelik</span>
@@ -1191,32 +1323,32 @@
           </div>
         </div>
 
-        <div class="about-text reveal">
+        <div class="about-text">
           <p>
             Merhaba, ben Nihal Çelik. İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisiyim.
             İnsanları, toplumsal yapıyı ve sosyal değişim süreçlerini anlamaya yönelik bir öğrenme yolculuğu içerisindeyim.
           </p>
           <p>
             Eğitim hayatım boyunca iletişim, ekip çalışması, organizasyon ve toplumsal farkındalık alanlarında kendimi
-            geliştirmeyi önemsiyorum. Akademik bilgiyle saha deneyimini bir araya getirerek sosyal hizmet alanında
-            kendime sağlam bir mesleki temel oluşturmayı hedefliyorum.
+            geliştirmeyi önemsiyorum. Yeşilay gönüllülüğü, kulüp iletişimi ve akademik çalışmalarla saha bilincini güçlendiriyorum.
           </p>
 
           <div class="focus-pills">
             <span class="pill">Sosyal Hizmet</span>
-            <span class="pill">İletişim &amp; Koordinasyon</span>
+            <span class="pill">Yeşilay Gönüllülüğü</span>
+            <span class="pill">İletişim ve Koordinasyon</span>
             <span class="pill">Toplumsal Farkındalık</span>
-            <span class="pill">Gönüllülük &amp; Saha</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- EĞİTİM & SERTİFİKALAR: Sayı Sayma + Zaman Çizelgesi Animasyonu -->
   <section class="education-section" id="egitim">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-kicker">02 — Education</span>
+      <div class="section-header">
+        <span class="section-kicker">02 — Eğitim ve Sertifikalar</span>
         <div class="section-title-row">
           <h2 class="section-title on-dark">Eğitim Yolculuğum</h2>
           <span class="bronze-rule"></span>
@@ -1226,7 +1358,24 @@
         </p>
       </div>
 
-      <div class="timeline reveal">
+      <div class="stats-strip" id="eduStats">
+        <div class="stat-box">
+          <span class="stat-number" data-target="8">0</span>
+          <span class="stat-label">Sertifika ve Katılım Belgesi</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" data-target="3">0</span>
+          <span class="stat-label">Eğitim ve Gelişim Aşaması</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" data-target="2026">0</span>
+          <span class="stat-label">Güncel Eğitim ve Gelişim Yılı</span>
+        </div>
+      </div>
+
+      <div class="timeline" id="eduTimeline">
+        <div class="timeline-progress-line" aria-hidden="true"></div>
+
         <div class="timeline-item">
           <span class="timeline-date">Lisans · Devam Ediyor</span>
           <h3 class="timeline-title">İstanbul Sabahattin Zaim Üniversitesi</h3>
@@ -1236,7 +1385,7 @@
         <div class="timeline-item">
           <span class="timeline-date">Önceki Eğitim</span>
           <h3 class="timeline-title">Lise Eğitimi</h3>
-          <p class="timeline-sub">Lise adı ve mezuniyet yılı bilgisi bu aşamada taslak olarak yer alıyor.</p>
+          <p class="timeline-sub">Lise eğitimi sürecinde edinilen temel akademik ve sosyal birikim.</p>
         </div>
 
         <div class="timeline-item">
@@ -1246,12 +1395,12 @@
         </div>
       </div>
 
-      <div class="reveal">
-        <h3 class="subsection-heading on-dark">Sertifikalarım &amp; Katılım Belgelerim</h3>
+      <div>
+        <h3 class="subsection-heading on-dark">Sertifikalarım ve Katılım Belgelerim</h3>
         <div class="cert-grid">
           <article class="cert-card" onclick="openCertModal(
             'Borusan Eşitlik Okulu Başarı Sertifikası',
-            'Borusan &amp; toptalent School',
+            'Borusan ve toptalent School',
             '03/02/2026',
             'Borusan Eşitlik Okulu modüllerinin tamamlanması üzerine verilen başarı sertifikası.',
             'belgeler/borusan.pdf'
@@ -1261,22 +1410,22 @@
               <h4 class="cert-title">Borusan Eşitlik Okulu</h4>
               <p class="cert-meta">Borusan · 03/02/2026</p>
             </div>
-            <span class="card-action-link">Belgeyi İncele →</span>
+            <span class="card-action-link">Belgeyi Görüntüle →</span>
           </article>
 
           <article class="cert-card" onclick="openCertModal(
             'Zorlu Deneyimlere Duyarlı Destek Teşekkür Belgesi',
             'Türk Kızılay — Kızılay Akademi',
             '23 Kasım 2025',
-            'Kızılay Akademi tarafından çevrim içi düzenlenen Zorlu Deneyimlere Duyarlı Destek programı katılım/teşekkür belgesi.',
-            'belgeler/kizilay-destek.pdf'
+            'Kızılay Akademi tarafından çevrim içi düzenlenen Zorlu Deneyimlere Duyarlı Destek programı katılım ve teşekkür belgesi.',
+            'belgeler/kiz-destek.pdf'
           )">
             <div>
               <span class="cert-preview-tag">Teşekkür Belgesi</span>
               <h4 class="cert-title">Zorlu Deneyimlere Duyarlı Destek</h4>
               <p class="cert-meta">Türk Kızılay Akademi · 23 Kasım 2025</p>
             </div>
-            <span class="card-action-link">Belgeyi İncele →</span>
+            <span class="card-action-link">Belgeyi Görüntüle →</span>
           </article>
 
           <article class="cert-card" onclick="openCertModal(
@@ -1291,7 +1440,7 @@
               <h4 class="cert-title">Davranışsal Bağımlılıkları Anlamak</h4>
               <p class="cert-meta">İzü · 02 Aralık 2025</p>
             </div>
-            <span class="card-action-link">Belgeyi İncele →</span>
+            <span class="card-action-link">Belgeyi Görüntüle →</span>
           </article>
 
           <article class="cert-card" onclick="openCertModal(
@@ -1306,7 +1455,7 @@
               <h4 class="cert-title">İş Kulübü: Özgeçmiş ve Mülakat</h4>
               <p class="cert-meta">İŞKUR · 31 Ekim 2025</p>
             </div>
-            <span class="card-action-link">Belgeyi İncele →</span>
+            <span class="card-action-link">Belgeyi Görüntüle →</span>
           </article>
 
           <article class="cert-card" onclick="openCertModal(
@@ -1321,7 +1470,7 @@
               <h4 class="cert-title">Akran Eğitimi</h4>
               <p class="cert-meta">Genç Kızılay · Katılım Belgesi</p>
             </div>
-            <span class="card-action-link">Belgeyi İncele →</span>
+            <span class="card-action-link">Belgeyi Görüntüle →</span>
           </article>
 
           <article class="cert-card" onclick="openCertModal(
@@ -1336,12 +1485,12 @@
               <h4 class="cert-title">Tez Yazma Süreci Söyleşisi</h4>
               <p class="cert-meta">Sosyal Hizmet Akademisi · 7 Ekim 2025</p>
             </div>
-            <span class="card-action-link">Belgeyi İncele →</span>
+            <span class="card-action-link">Belgeyi Görüntüle →</span>
           </article>
 
           <article class="cert-card" onclick="openCertModal(
             'Sosyal Medyada İçerik Üretim Süreci Sertifikası',
-            'BTK Akademi &amp; Ankara Sosyal Bilimler Üniversitesi',
+            'BTK Akademi ve Ankara Sosyal Bilimler Üniversitesi',
             '26.06.2026',
             'Sosyal Medyada İçerik Üretim Süreci, Hikâye Anlatıcılığı ve Görsel Dil eğitimi katılım sertifikası.',
             'belgeler/btk-icerik.pdf'
@@ -1349,9 +1498,9 @@
             <div>
               <span class="cert-preview-tag">Katılım Sertifikası</span>
               <h4 class="cert-title">İçerik Üretimi, Hikâye ve Görsel Dil</h4>
-              <p class="cert-meta">BTK Akademi &amp; ASBÜ · 26.06.2026</p>
+              <p class="cert-meta">BTK Akademi ve ASBÜ · 26.06.2026</p>
             </div>
-            <span class="card-action-link">Belgeyi İncele →</span>
+            <span class="card-action-link">Belgeyi Görüntüle →</span>
           </article>
 
           <article class="cert-card" onclick="openCertModal(
@@ -1373,10 +1522,11 @@
     </div>
   </section>
 
+  <!-- DENEYİMLER -->
   <section class="experience-section" id="deneyimler">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-kicker">03 — Experience</span>
+      <div class="section-header">
+        <span class="section-kicker">03 — Deneyimler</span>
         <div class="section-title-row">
           <h2 class="section-title">Deneyimlerim</h2>
           <span class="bronze-rule"></span>
@@ -1387,13 +1537,27 @@
       </div>
 
       <div class="cards-grid">
-        <article class="info-card reveal" onclick="openDetailModal(
-          'Kulüp & İletişim Koordinatörlüğü',
+        <article class="info-card" onclick="openDetailModal(
+          'Gönüllülük ve Sosyal Sorumluluk',
+          'Yeşilay Gönüllülüğü',
+          'Toplumsal farkındalık, bağımlılıkla mücadele ve gönüllü saha/atölye çalışmalarında aktif gönüllülük deneyimi.'
+        )">
+          <div>
+            <div class="card-thumb">Yeşilay Gönüllülüğü</div>
+            <span class="card-date">Gönüllülük · Saha ve Farkındalık</span>
+            <h3 class="card-title">Yeşilay Gönüllülüğü</h3>
+            <p class="card-desc">Bağımlılıkla mücadele, farkındalık çalışmaları ve gönüllü etkinlik süreçlerinde katkı.</p>
+          </div>
+          <span class="card-action-link">Ayrıntıları Görüntüle</span>
+        </article>
+
+        <article class="info-card" onclick="openDetailModal(
+          'Kulüp ve İletişim Koordinatörlüğü',
           'İZÜ Sosyal Hizmet Kulübü — İletişim Birimi Koordinatörü',
           'Kulüp iletişim süreçleri, duyuru akışı, koordinasyon ve organizasyon çalışmaları.'
         )">
           <div>
-            <div class="card-thumb">Kulüp &amp; İletişim</div>
+            <div class="card-thumb">Kulüp ve İletişim</div>
             <span class="card-date">Üniversite Kulübü</span>
             <h3 class="card-title">İletişim Birimi Koordinatörlüğü</h3>
             <p class="card-desc">Kulüp iletişim süreçleri, duyurular ve organizasyon koordinasyonu.</p>
@@ -1401,28 +1565,14 @@
           <span class="card-action-link">Ayrıntıları Görüntüle</span>
         </article>
 
-        <article class="info-card reveal" onclick="openDetailModal(
-          'Gönüllülük & Sosyal Sorumluluk',
-          'Gönüllülük Çalışmaları',
-          'Toplumsal farkındalık, eğitim ve gönüllü katılım süreçlerine ilişkin deneyimler.'
-        )">
-          <div>
-            <div class="card-thumb">Gönüllülük</div>
-            <span class="card-date">Saha &amp; Topluluk</span>
-            <h3 class="card-title">Gönüllülük Faaliyetleri</h3>
-            <p class="card-desc">Toplumsal duyarlılık ve gönüllü katılım süreçlerine ilişkin deneyimler.</p>
-          </div>
-          <span class="card-action-link">Ayrıntıları Görüntüle</span>
-        </article>
-
-        <article class="info-card reveal" onclick="openDetailModal(
-          'Etkinlik & Ekip Çalışmaları',
-          'Organizasyon & Grup Çalışmaları',
+        <article class="info-card" onclick="openDetailModal(
+          'Etkinlik ve Ekip Çalışmaları',
+          'Organizasyon ve Grup Çalışmaları',
           'Üniversite içi etkinlikler, sunumlar ve ortak ekip çalışmalarındaki rol ve katkılar.'
         )">
           <div>
             <div class="card-thumb">Organizasyon</div>
-            <span class="card-date">Ekip &amp; Etkinlik</span>
+            <span class="card-date">Ekip ve Etkinlik</span>
             <h3 class="card-title">Etkinlik ve Proje Katkıları</h3>
             <p class="card-desc">Ortak üretim, planlama ve sunum süreçlerinden öne çıkan çalışmalar.</p>
           </div>
@@ -1432,10 +1582,11 @@
     </div>
   </section>
 
+  <!-- PROJELER -->
   <section class="projects-section" id="projeler">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-kicker">04 — Selected Works</span>
+      <div class="section-header">
+        <span class="section-kicker">04 — Seçili Çalışmalar</span>
         <div class="section-title-row">
           <h2 class="section-title on-dark">Projelerim</h2>
           <span class="bronze-rule"></span>
@@ -1445,47 +1596,47 @@
         </p>
       </div>
 
-      <div class="filter-bar reveal" id="filterBar">
+      <div class="filter-bar" id="filterBar">
         <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
         <button type="button" class="filter-btn" data-filter="akademik">Akademik Çalışmalar</button>
         <button type="button" class="filter-btn" data-filter="sosyal">Sosyal Sorumluluk</button>
         <button type="button" class="filter-btn" data-filter="dijital">Dijital Projeler</button>
-        <button type="button" class="filter-btn" data-filter="organizasyon">Organizasyon &amp; Etkinlik</button>
+        <button type="button" class="filter-btn" data-filter="organizasyon">Organizasyon ve Etkinlik</button>
       </div>
 
       <div class="cards-grid" id="projectsGrid">
-        <article class="project-card reveal" data-category="dijital" onclick="openDetailModal(
+        <article class="project-card" data-category="dijital" onclick="openDetailModal(
           'Dijital Projeler',
-          'Kişisel CV & Portfolyo Web Sitesi',
+          'Kişisel CV ve Portfolyo Web Sitesi',
           'Sosyal hizmet ve iletişim birikimini krem, kahve ve bronz-altın estetiğiyle sunan kişisel web sayfası.'
         )">
           <div>
             <div class="project-cover">Dijital Proje</div>
             <span class="card-date">Dijital Projeler</span>
             <h3 class="card-title">Kişisel Portfolyo Sitesi</h3>
-            <p class="card-desc">Git ve GitHub Pages üzerinde yayına alınan kişisel web vitrini.</p>
+            <p class="card-desc">Git ve GitHub sayfaları üzerinde yayına alınan kişisel web vitrini.</p>
           </div>
           <span class="card-action-link">Detayları İncele →</span>
         </article>
 
-        <article class="project-card reveal" data-category="akademik" onclick="openDetailModal(
+        <article class="project-card" data-category="akademik" onclick="openDetailModal(
           'Akademik Çalışmalar',
-          'Sosyal Hizmet & İnsan Davranışı Çalışmaları',
+          'Sosyal Hizmet ve İnsan Davranışı Çalışmaları',
           'Ders ve araştırma kapsamında hazırlanan okuma, analiz ve sunum çalışmaları.'
         )">
           <div>
             <div class="project-cover">Akademik Çalışma</div>
             <span class="card-date">Akademik Çalışmalar</span>
-            <h3 class="card-title">Araştırma &amp; Sunum Çalışması</h3>
+            <h3 class="card-title">Araştırma ve Sunum Çalışması</h3>
             <p class="card-desc">Ders ve araştırma kapsamında hazırlanan çalışmalar.</p>
           </div>
           <span class="card-action-link">Detayları İncele →</span>
         </article>
 
-        <article class="project-card reveal" data-category="sosyal" onclick="openDetailModal(
+        <article class="project-card" data-category="sosyal" onclick="openDetailModal(
           'Sosyal Sorumluluk Projeleri',
-          'Toplumsal Farkındalık Çalışmaları',
-          'Bağımlılıkla mücadele, akran desteği ve toplumsal bilinçlendirme odağındaki çalışmalar.'
+          'Yeşilay ve Toplumsal Farkındalık Çalışmaları',
+          'Bağımlılıkla mücadele, gönüllü farkındalık etkinlikleri ve toplumsal bilinçlendirme odağındaki çalışmalar.'
         )">
           <div>
             <div class="project-cover">Sosyal Sorumluluk</div>
@@ -1496,14 +1647,14 @@
           <span class="card-action-link">Detayları İncele →</span>
         </article>
 
-        <article class="project-card reveal" data-category="organizasyon" onclick="openDetailModal(
-          'Organizasyon & Etkinlik Çalışmaları',
-          'İletişim & Etkinlik Koordinasyonu',
+        <article class="project-card" data-category="organizasyon" onclick="openDetailModal(
+          'Organizasyon ve Etkinlik Çalışmaları',
+          'İletişim ve Etkinlik Koordinasyonu',
           'Duyuru planlaması, ekip içi koordinasyon ve katılımcı iletişimi süreçleri.'
         )">
           <div>
             <div class="project-cover">Organizasyon</div>
-            <span class="card-date">Organizasyon &amp; Etkinlik</span>
+            <span class="card-date">Organizasyon ve Etkinlik</span>
             <h3 class="card-title">Etkinlik Koordinasyon Çalışması</h3>
             <p class="card-desc">Program akışı, iletişim ve ekip iş birliği süreçleri.</p>
           </div>
@@ -1513,10 +1664,11 @@
     </div>
   </section>
 
+  <!-- YETKİNLİKLER -->
   <section class="skills-section" id="yetenekler">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-kicker">05 — Skills</span>
+      <div class="section-header">
+        <span class="section-kicker">05 — Yetkinlikler</span>
         <div class="section-title-row">
           <h2 class="section-title">Yetkinliklerim</h2>
           <span class="bronze-rule"></span>
@@ -1526,32 +1678,33 @@
         </p>
       </div>
 
-      <h3 class="skills-group-title reveal">Temel &amp; Kişisel Yetkinlikler</h3>
-      <div class="skills-grid reveal">
+      <h3 class="skills-group-title">Temel ve Kişisel Yetkinlikler</h3>
+      <div class="skills-grid">
         <div class="skill-card"><span class="skill-icon">İL</span><span class="skill-name">İletişim Becerileri</span></div>
         <div class="skill-card"><span class="skill-icon">EK</span><span class="skill-name">Ekip Çalışması</span></div>
         <div class="skill-card"><span class="skill-icon">OR</span><span class="skill-name">Organizasyon</span></div>
         <div class="skill-card"><span class="skill-icon">ZM</span><span class="skill-name">Zaman Yönetimi</span></div>
         <div class="skill-card"><span class="skill-icon">SR</span><span class="skill-name">Sorumluluk Bilinci</span></div>
-        <div class="skill-card"><span class="skill-icon">AR</span><span class="skill-name">Araştırma &amp; Öğrenme</span></div>
+        <div class="skill-card"><span class="skill-icon">AR</span><span class="skill-name">Araştırma ve Öğrenme</span></div>
         <div class="skill-card"><span class="skill-icon">ÇZ</span><span class="skill-name">Problem Çözme</span></div>
       </div>
 
-      <h3 class="skills-group-title reveal">Dijital Araçlar &amp; Teknolojiler</h3>
-      <div class="skills-grid reveal">
+      <h3 class="skills-group-title">Dijital Araçlar ve Teknolojiler</h3>
+      <div class="skills-grid">
         <div class="skill-card"><span class="skill-icon">W</span><span class="skill-name">Microsoft Word</span></div>
         <div class="skill-card"><span class="skill-icon">P</span><span class="skill-name">PowerPoint</span></div>
         <div class="skill-card"><span class="skill-icon">C</span><span class="skill-name">Canva</span></div>
         <div class="skill-card"><span class="skill-icon">GH</span><span class="skill-name">GitHub</span></div>
-        <div class="skill-card"><span class="skill-icon">WEB</span><span class="skill-name">HTML &amp; CSS</span></div>
+        <div class="skill-card"><span class="skill-icon">WEB</span><span class="skill-name">HTML ve CSS</span></div>
       </div>
     </div>
   </section>
 
+  <!-- İLETİŞİM -->
   <section class="contact-section" id="iletisim">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-kicker">06 — Get In Touch</span>
+      <div class="section-header">
+        <span class="section-kicker">06 — İletişim</span>
         <div class="section-title-row">
           <h2 class="section-title on-dark">Benimle İletişime Geçin</h2>
           <span class="bronze-rule"></span>
@@ -1561,31 +1714,31 @@
         </p>
       </div>
 
-      <div class="contact-grid reveal">
+      <div class="contact-grid">
         <div class="contact-card">
           <span class="contact-label">E-posta</span>
-          <p class="contact-value">E-posta adresin eklenecek</p>
+          <p class="contact-value"><a href="mailto:nihalceliik0@gmail.com">nihalceliik0@gmail.com</a></p>
         </div>
         <div class="contact-card">
           <span class="contact-label">LinkedIn</span>
-          <p class="contact-value">LinkedIn profil bağlantın eklenecek</p>
+          <p class="contact-value">LinkedIn profil bağlantısı eklenecek</p>
         </div>
         <div class="contact-card">
           <span class="contact-label">GitHub</span>
-          <p class="contact-value">github.com/nihalcelk</p>
+          <p class="contact-value"><a href="https://github.com/nihalcelk" target="_blank" rel="noopener">github.com/nihalcelk</a></p>
         </div>
       </div>
 
-      <div class="reveal">
+      <div>
         <button type="button" class="btn btn-outline-ivory" onclick="window.print()">
           CV İndir / Yazdır
         </button>
       </div>
 
-      <div class="footer-signoff reveal">
-        <p class="thanks-kicker">Thank you for visiting</p>
+      <div class="footer-signoff">
+        <p class="thanks-kicker">Ziyaretiniz için teşekkür ederim</p>
         <div class="final-signature">Nihal Çelik</div>
-        <p class="footer-meta">Personal Portfolio · 2026 · © All Rights Reserved</p>
+        <p class="footer-meta">Kişisel Portfolyo · 2026 · Tüm Hakları Saklıdır</p>
       </div>
     </div>
   </section>
@@ -1606,26 +1759,120 @@
     const scrollProgress = document.getElementById('scrollProgress');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
 
-    function updateScrollUI() {
-      const scrollTop = window.scrollY;
+    // Yalnızca Ana Sayfa: Parallax derinlik hareketi
+    const glowTop = document.getElementById('parallaxGlowTop');
+    const glowBottom = document.getElementById('parallaxGlowBottom');
+    const cornerTL = document.getElementById('parallaxCornerTL');
+    const cornerBR = document.getElementById('parallaxCornerBR');
+    const heroGrid = document.getElementById('parallaxHeroGrid');
+
+    function updateParallaxAndHeader() {
+      const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = ${docHeight > 0 ? (y / docHeight) * 100 : 0}%;
+      siteHeader.classList.toggle('scrolled', y > 40);
+      scrollTopBtn.classList.toggle('visible', y > 450);
 
-      scrollProgress.style.width = ${progress}%;
-      siteHeader.classList.toggle('scrolled', scrollTop > 40);
-      scrollTopBtn.classList.toggle('visible', scrollTop > 450);
+      if (y < window.innerHeight * 1.2) {
+        if (glowTop) glowTop.style.transform = 	ranslate3d(px, px, 0);
+        if (glowBottom) glowBottom.style.transform = 	ranslate3d(px, px, 0);
+        if (cornerTL) cornerTL.style.transform = 	ranslate3d(0, px, 0);
+        if (cornerBR) cornerBR.style.transform = 	ranslate3d(0, px, 0);
+        if (heroGrid) heroGrid.style.transform = 	ranslate3d(0, px, 0);
+      }
+    }
 
-      document.querySelectorAll('.reveal').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) {
-          el.classList.add('visible');
+    window.addEventListener('scroll', updateParallaxAndHeader, { passive: true });
+    updateParallaxAndHeader();
+
+    // Yalnızca Ana Sayfa: Typing Effect
+    const typedRoleEl = document.getElementById('typedRole');
+    const typedQuoteEl = document.getElementById('typedQuote');
+    const roles = [
+      'Sosyal Hizmet Öğrencisi',
+      'İletişim ve Koordinasyon Odaklı',
+      'Yeşilay Gönüllüsü'
+    ];
+    const quoteText = 'İnsan, toplum ve değişim odağında bir yolculuk.';
+
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function tickRoleTyping() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        typedRoleEl.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(tickRoleTyping, 1600);
+          return;
         }
+        setTimeout(tickRoleTyping, 65);
+      } else {
+        charIdx--;
+        typedRoleEl.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(tickRoleTyping, 320);
+          return;
+        }
+        setTimeout(tickRoleTyping, 38);
+      }
+    }
+
+    let quoteIdx = 0;
+    function tickQuoteTyping() {
+      if (quoteIdx <= quoteText.length) {
+        typedQuoteEl.textContent = quoteText.slice(0, quoteIdx);
+        quoteIdx++;
+        setTimeout(tickQuoteTyping, 36);
+      }
+    }
+
+    tickRoleTyping();
+    tickQuoteTyping();
+
+    // Yalnızca Eğitim & Sertifikalar: Zaman Çizelgesi ve Sayı Sayma Animasyonu
+    const eduSection = document.getElementById('egitim');
+    const statNumbers = document.querySelectorAll('.stat-number');
+    let eduAnimated = false;
+
+    function runCounters() {
+      statNumbers.forEach(el => {
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        const duration = 1100;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target;
+          }
+        }
+        requestAnimationFrame(step);
       });
     }
 
-    window.addEventListener('scroll', updateScrollUI, { passive: true });
-    window.addEventListener('resize', updateScrollUI);
-    updateScrollUI();
+    function checkEducationAnimation() {
+      if (eduAnimated || !eduSection) return;
+      const rect = eduSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.85) {
+        eduAnimated = true;
+        eduSection.classList.add('edu-active');
+        runCounters();
+      }
+    }
+
+    window.addEventListener('scroll', checkEducationAnimation, { passive: true });
+    window.addEventListener('load', checkEducationAnimation);
+    checkEducationAnimation();
 
     scrollTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1673,15 +1920,35 @@
     }
 
     function openCertModal(title, org, date, note, filePath) {
-      modalKicker.textContent = 'Sertifika & Katılım Belgesi';
+      modalKicker.textContent = 'Sertifika ve Katılım Belgesi';
       modalTitle.textContent = title;
-      const linkHtml = filePath
-        ? <a class="modal-doc-link" href="" target="_blank" rel="noopener">Belge Dosyasını Aç →</a>
-        : '';
+
+      let previewHtml = '';
+      let linkHtml = '';
+
+      if (filePath) {
+        const isImage = /\.(png|jpg|jpeg|webp)$/i.test(filePath);
+        if (isImage) {
+          previewHtml = 
+            <div class="doc-preview-box">
+              <img src="" alt="" onerror="this.parentElement.innerHTML='<p style=&quot;padding:16px;margin:0;&quot;>Görsel önizlemesi yüklenemedi; aşağıdaki bağlantıdan belgeyi açabilirsin.</p>';" />
+            </div>
+          ;
+        } else {
+          previewHtml = 
+            <div class="doc-preview-box">
+              <iframe src="" title=""></iframe>
+            </div>
+          ;
+        }
+        linkHtml = <a class="modal-doc-link" href="" target="_blank" rel="noopener">Belgeyi Yeni Sekmede Aç →</a>;
+      }
+
       modalBody.innerHTML = 
         <p><strong>Kurum:</strong> </p>
         <p><strong>Tarih:</strong> </p>
         <p></p>
+        
         
       ;
       detailModal.classList.add('open');
