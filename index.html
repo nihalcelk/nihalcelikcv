@@ -3412,35 +3412,62 @@
   }, true);
 })();
 </script>
-<style id="nc-print-photo-fix">
+<style id="nc-cv-photo-master">
+  #nc-print-sheet img,
+  [id*="print-sheet"] img,
+  [id*="cv-print"] img,
+  [class*="cv-sheet"] img,
+  [class*="print-cv"] img,
+  .resume-sheet img,
+  .cv-photo,
+  #cv-photo {
+    width: 100% !important;
+    max-width: 52mm !important;
+    height: 62mm !important;
+    max-height: 62mm !important;
+    aspect-ratio: 4 / 5 !important;
+    object-fit: cover !important;
+    object-position: 50% 15% !important;
+    border-radius: 3mm !important;
+    display: block !important;
+    margin: 0 auto 4mm auto !important;
+  }
+
   @media print {
     @page {
       size: A4 portrait;
       margin: 4mm;
     }
 
-    /* Tek A4 sayfa ve temiz krem-altin zemin */
     html, body {
+      width: 100% !important;
+      height: 286mm !important;
+      max-height: 286mm !important;
+      overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
-      height: auto !important;
-      max-height: 288mm !important;
-      overflow: hidden !important;
       background: #faf7f2 !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
+    }
+
+    #nc-print-sheet *::before,
+    #nc-print-sheet *::after,
+    [id*="print-sheet"] *::before,
+    [id*="print-sheet"] *::after,
+    [class*="cv-sheet"] *::before,
+    [class*="cv-sheet"] *::after {
+      content: none !important;
+      display: none !important;
     }
 
     #nc-print-sheet,
     [id*="print-sheet"],
     [class*="cv-sheet"],
     .resume-sheet {
-      width: 100% !important;
-      max-width: 100% !important;
-      height: 284mm !important;
-      max-height: 284mm !important;
+      height: 282mm !important;
+      max-height: 282mm !important;
       overflow: hidden !important;
-      box-sizing: border-box !important;
       box-shadow: none !important;
       border: 0 !important;
       background: linear-gradient(90deg, #e6dfd3 0%, #e6dfd3 34%, #faf7f2 34%, #faf7f2 100%) !important;
@@ -3448,83 +3475,79 @@
       break-after: avoid !important;
     }
 
-    /* Ust serit ve koyu maske temizligi */
-    #nc-print-sheet *::before,
-    #nc-print-sheet *::after,
-    [id*="print-sheet"] *::before,
-    [id*="print-sheet"] *::after,
-    [class*="cv-sheet"] *::before,
-    [class*="cv-sheet"] *::after,
-    .resume-sheet *::before,
-    .resume-sheet *::after {
-      content: none !important;
-      display: none !important;
-    }
-
     #nc-print-sheet [class*="header"],
     [id*="print-sheet"] [class*="header"],
-    [class*="cv-sheet"] [class*="header"],
-    .resume-sheet [class*="header"] {
+    [class*="cv-sheet"] [class*="header"] {
       background: #ebe4d6 !important;
       border-bottom: 1.5px solid #c6a667 !important;
     }
 
     #nc-print-sheet h1, #nc-print-sheet h2, #nc-print-sheet h3, #nc-print-sheet h4,
     [id*="print-sheet"] h1, [id*="print-sheet"] h2, [id*="print-sheet"] h3, [id*="print-sheet"] h4,
-    [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4,
-    .resume-sheet h1, .resume-sheet h2, .resume-sheet h3, .resume-sheet h4 {
+    [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4 {
       background: transparent !important;
       background-image: none !important;
       color: #26201b !important;
       -webkit-text-fill-color: #26201b !important;
-      box-shadow: none !important;
       opacity: 1 !important;
     }
 
-    /* Foto kadrajini dikey ve dengeli yap */
     #nc-print-sheet img,
     [id*="print-sheet"] img,
+    [id*="cv-print"] img,
     [class*="cv-sheet"] img,
     .resume-sheet img {
       width: 100% !important;
-      max-width: 100% !important;
-      height: 54mm !important;
-      max-height: 54mm !important;
+      max-width: 52mm !important;
+      height: 60mm !important;
+      max-height: 60mm !important;
       aspect-ratio: 4 / 5 !important;
       object-fit: cover !important;
       object-position: 50% 15% !important;
-      margin: 0 0 4mm 0 !important;
-      border-radius: 2mm !important;
+      border-radius: 3mm !important;
       display: block !important;
+      margin: 0 auto 3.5mm auto !important;
     }
   }
 </style>
-<script id="nc-print-photo-fix-js">
+<script id="nc-cv-photo-master-js">
 (function () {
-  function cleanBeforePrint() {
-    var root = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet') || document.body;
-    if (!root) return;
+  function fixCvPhotoAndText() {
+    var containers = document.querySelectorAll('#nc-print-sheet, [id*="print-sheet"], [id*="cv-print"], [class*="cv-sheet"], .resume-sheet');
+    containers.forEach(function (box) {
+      box.querySelectorAll('img').forEach(function (img) {
+        img.style.setProperty('width', '100%', 'important');
+        img.style.setProperty('max-width', '52mm', 'important');
+        img.style.setProperty('height', '60mm', 'important');
+        img.style.setProperty('max-height', '60mm', 'important');
+        img.style.setProperty('object-fit', 'cover', 'important');
+        img.style.setProperty('object-position', '50% 15%', 'important');
+        img.style.setProperty('border-radius', '3mm', 'important');
+        img.style.setProperty('margin', '0 auto 3.5mm auto', 'important');
+      });
 
-    root.querySelectorAll('img').forEach(function (img) {
-      img.style.setProperty('object-fit', 'cover', 'important');
-      img.style.setProperty('object-position', '50% 15%', 'important');
-    });
-
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    var node;
-    while ((node = walker.nextNode())) {
-      var v = node.nodeValue || '';
-      if (/Merhaba,?\s*ben\s+Nihal|Nihal\s+[ÇC]elik\s+[İI]z[uü]/i.test(v)) {
-        node.nodeValue = v
-          .replace(/Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '')
-          .replace(/Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '')
-          .trimEnd();
+      var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var v = node.nodeValue || '';
+        if (/Merhaba,?\s*ben\s+Nihal|Nihal\s+[ÇC]elik\s+[İI]z[uü]/i.test(v)) {
+          node.nodeValue = v
+            .replace(/Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '')
+            .replace(/Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '')
+            .trimEnd();
+        }
       }
-    }
+    });
   }
 
-  window.addEventListener('beforeprint', cleanBeforePrint);
-  setTimeout(cleanBeforePrint, 200);
+  document.addEventListener('click', function (e) {
+    if (e.target && /cv|indir|yazd[ıi]r|print|pdf/i.test(e.target.textContent || '')) {
+      setTimeout(fixCvPhotoAndText, 80);
+      setTimeout(fixCvPhotoAndText, 350);
+    }
+  });
+  window.addEventListener('beforeprint', fixCvPhotoAndText);
+  setTimeout(fixCvPhotoAndText, 300);
 })();
 </script>
 </body>
