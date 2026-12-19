@@ -3363,56 +3363,53 @@
     }
   }
 </style>
-<script id="nc-print-btn-fix-js">
-(function () {
-  function isDownloadTrigger(el) {
-    if (!el) return false;
-    const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const aria = (el.getAttribute('aria-label') || '').toLowerCase();
-    const idCls = ((el.id || '') + ' ' + (el.className || '')).toLowerCase();
-    return (
-      txt.includes('cv indir') ||
-      txt.includes('download cv') ||
-      txt.includes('yazdır') ||
-      txt.includes('print') ||
-      aria.includes('cv') ||
-      aria.includes('print') ||
-      idCls.includes('download-cv') ||
-      idCls.includes('print-cv')
-    );
+
+
+
+
+<style id="nc-modal-print-repair">
+  /* 1) Telefonda belge / sertifika modalini ekran icinde tut */
+  #detailModal .modal-panel {
+    width: min(94vw, 860px) !important;
+    max-width: 94vw !important;
+    max-height: 86dvh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
   }
 
-  function preparePrintSheet() {
-    const sheets = document.querySelectorAll('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], [class*="resume-sheet"]');
-    sheets.forEach(s => {
-      s.style.display = 'block';
-      s.style.visibility = 'visible';
-      s.style.opacity = '1';
-    });
+  #detailModal #modalBody {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: calc(86dvh - 104px) !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
   }
 
-  document.addEventListener('click', function (e) {
-    const trigger = e.target && e.target.closest ? e.target.closest('a, button, [role="button"]') : null;
-    if (!trigger || !isDownloadTrigger(trigger)) return;
+  #detailModal #modalBody iframe,
+  #detailModal #modalBody object,
+  #detailModal #modalBody embed {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: min(64dvh, 560px) !important;
+    min-height: 320px !important;
+    border: 0 !important;
+    display: block !important;
+  }
 
-    const href = (trigger.getAttribute('href') || '').trim();
-    if (!href || href === '#' || href.startsWith('javascript:')) {
-      e.preventDefault();
-    }
-    e.stopPropagation();
+  #detailModal #modalBody img {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 64dvh !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
 
-    preparePrintSheet();
-    setTimeout(function () {
-      try {
-        window.print();
-      } catch (err) {
-        console.warn('Print trigger fallback:', err);
-      }
-    }, 60);
-  }, true);
-})();
-</script>
-<style id="nc-print-fix-v3">
+  /* 2) CV Indir / Yazdir: 2. bos renklendirme sayfasini engelle */
   @media print {
     @page {
       size: A4 portrait;
@@ -3420,200 +3417,101 @@
     }
 
     html, body {
-      width: auto !important;
-      min-width: 0 !important;
-      max-width: 100% !important;
       height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
+      max-height: 277mm !important;
+      overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
-      overflow: visible !important;
-      transform: none !important;
       background: #faf7f2 !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
+    }
+
+    #detailModal,
+    .modal-backdrop,
+    [class*="toast"],
+    [class*="fab"] {
+      display: none !important;
     }
 
     #nc-print-sheet,
     [id*="print-sheet"],
     [class*="cv-sheet"],
     .resume-sheet {
-      position: static !important;
+      position: relative !important;
       width: 100% !important;
       max-width: 100% !important;
-      height: auto !important;
+      max-height: 273mm !important;
       min-height: 0 !important;
-      max-height: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      overflow: visible !important;
-      transform: none !important;
-      box-shadow: none !important;
-      border: 0 !important;
-      background: linear-gradient(90deg, #e6dfd3 0%, #e6dfd3 34%, #faf7f2 34%, #faf7f2 100%) !important;
-    }
-
-    #nc-print-sheet *::before,
-    #nc-print-sheet *::after,
-    [id*="print-sheet"] *::before,
-    [id*="print-sheet"] *::after,
-    [class*="cv-sheet"] *::before,
-    [class*="cv-sheet"] *::after {
-      content: none !important;
-      display: none !important;
-    }
-
-    #nc-print-sheet [class*="header"],
-    [id*="print-sheet"] [class*="header"],
-    [class*="cv-sheet"] [class*="header"] {
-      background: #ebe4d6 !important;
-      border-bottom: 1.5px solid #c6a667 !important;
-    }
-
-    #nc-print-sheet h1, #nc-print-sheet h2, #nc-print-sheet h3, #nc-print-sheet h4,
-    [id*="print-sheet"] h1, [id*="print-sheet"] h2, [id*="print-sheet"] h3, [id*="print-sheet"] h4,
-    [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4 {
-      background: transparent !important;
-      background-image: none !important;
-      color: #26201b !important;
-      -webkit-text-fill-color: #26201b !important;
-      opacity: 1 !important;
-    }
-
-    #nc-print-sheet img,
-    [id*="print-sheet"] img,
-    [id*="cv-print"] img,
-    [class*="cv-sheet"] img,
-    .resume-sheet img {
-      width: 100% !important;
-      max-width: 100% !important;
-      height: 44mm !important;
-      max-height: 44mm !important;
-      aspect-ratio: auto !important;
-      object-fit: cover !important;
-      object-position: 50% 15% !important;
-      margin: 0 0 3.5mm 0 !important;
-      border-radius: 2mm !important;
-      display: block !important;
-    }
-  }
-</style>
-<script id="nc-print-fix-v3-js">
-(function () {
-  var tailRe = /(?:Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*)?Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi;
-  var schoolTailRe = /(etkinlikleriyle\s+destekliyorum\.?)\s+(?:İstanbul\s+Sabahattin\s+Zaim\s+Üniversitesi\s+Sosyal\s+Hizmet\s+B[öo]l?[üu]?m?[üu]?|Nihal\s+Çelik\s+İzü\s+Sosyal\s+Hizmet).*/i;
-
-  function cleanPrintState() {
-    var root = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet') || document.body;
-    if (!root) return;
-
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    var node;
-    while ((node = walker.nextNode())) {
-      var v = node.nodeValue || '';
-      var next = v.replace(tailRe, '').replace(schoolTailRe, '$1').trimEnd();
-      if (next !== v) node.nodeValue = next;
-    }
-  }
-
-  cleanPrintState();
-  window.addEventListener('beforeprint', cleanPrintState);
-  document.addEventListener('click', function (e) {
-    if (e.target && /cv|indir|yazd[ıi]r|print|pdf/i.test(e.target.textContent || '')) {
-      setTimeout(cleanPrintState, 100);
-      setTimeout(cleanPrintState, 400);
-    }
-  });
-})();
-</script>
-<style id="nc-modal-print-fix-v7">
-  #detailModal .modal-panel {
-    width: min(94vw, 900px) !important;
-    max-width: 94vw !important;
-    max-height: 88dvh !important;
-    overflow: hidden !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
-  #detailModal #modalBody {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    max-height: calc(88dvh - 110px) !important;
-    overflow: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-
-  #detailModal #modalBody iframe,
-  #detailModal #modalBody object,
-  #detailModal #modalBody embed {
-    width: 100% !important;
-    height: min(68dvh, 640px) !important;
-    max-width: 100% !important;
-    border: 0 !important;
-    display: block !important;
-  }
-
-  #detailModal #modalBody img {
-    max-width: 100% !important;
-    max-height: 68dvh !important;
-    width: auto !important;
-    height: auto !important;
-    object-fit: contain !important;
-    margin: 0 auto !important;
-    display: block !important;
-  }
-
-  @media print {
-    #detailModal,
-    .modal-backdrop {
-      display: none !important;
-    }
-
-    @page {
-      size: A4 portrait;
-      margin: 3mm;
-    }
-
-    html, body {
-      height: 272mm !important;
-      max-height: 272mm !important;
-      overflow: hidden !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-
-    #nc-print-sheet {
-      max-height: 268mm !important;
       overflow: hidden !important;
       break-inside: avoid !important;
       page-break-inside: avoid !important;
-      break-after: avoid !important;
+      break-after: avoid-page !important;
       page-break-after: avoid !important;
+      box-shadow: none !important;
+    }
+
+    #nc-print-sheet > *:last-child,
+    [id*="print-sheet"] > *:last-child,
+    [class*="cv-sheet"] > *:last-child {
+      margin-bottom: 0 !important;
+      padding-bottom: 0 !important;
     }
   }
 </style>
-<script id="nc-modal-print-fix-v7-js">
+<script id="nc-modal-print-repair-js">
 (function () {
-  function tuneModalPdf() {
-    var bodyEl = document.getElementById('modalBody');
-    if (!bodyEl) return;
-    bodyEl.querySelectorAll('iframe, object, embed').forEach(function (el) {
+  function fitModalMedia() {
+    var body = document.getElementById('modalBody');
+    if (!body) return;
+    body.querySelectorAll('iframe, object, embed').forEach(function (el) {
       el.style.setProperty('width', '100%', 'important');
       el.style.setProperty('max-width', '100%', 'important');
-      el.style.setProperty('height', '65dvh', 'important');
+      el.style.setProperty('height', '64dvh', 'important');
+    });
+    body.querySelectorAll('img').forEach(function (img) {
+      img.style.setProperty('max-width', '100%', 'important');
+      img.style.setProperty('max-height', '64dvh', 'important');
+      img.style.setProperty('width', 'auto', 'important');
+      img.style.setProperty('height', 'auto', 'important');
+      img.style.setProperty('object-fit', 'contain', 'important');
     });
   }
 
-  var modalEl = document.getElementById('detailModal');
-  if (modalEl) {
-    new MutationObserver(tuneModalPdf).observe(modalEl, {
+  function trimBlankPrintTail() {
+    var sheet = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
+    if (!sheet) return;
+    var limitPx = 1045; // A4 ic yukseklik siniri
+    var h = sheet.scrollHeight || sheet.getBoundingClientRect().height;
+    if (h > limitPx) {
+      var ratio = Math.max(0.84, limitPx / h);
+      sheet.dataset.ncPrevTransform = sheet.style.transform || '';
+      sheet.dataset.ncPrevWidth = sheet.style.width || '';
+      sheet.style.setProperty('transform', 'scale(' + ratio.toFixed(3) + ')', 'important');
+      sheet.style.setProperty('transform-origin', 'top left', 'important');
+      sheet.style.setProperty('width', (100 / ratio).toFixed(2) + '%', 'important');
+    }
+  }
+
+  function restorePrintTail() {
+    var sheet = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
+    if (!sheet) return;
+    sheet.style.removeProperty('transform');
+    sheet.style.removeProperty('transform-origin');
+    sheet.style.removeProperty('width');
+  }
+
+  var modal = document.getElementById('detailModal');
+  if (modal) {
+    new MutationObserver(fitModalMedia).observe(modal, {
       attributes: true,
       childList: true,
       subtree: true
     });
   }
+
+  window.addEventListener('beforeprint', trimBlankPrintTail);
+  window.addEventListener('afterprint', restorePrintTail);
 })();
 </script>
 </body>
