@@ -1592,7 +1592,6 @@
       <div class="filter-bar" id="filterBar">
         <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
         <button type="button" class="filter-btn" data-filter="akademik">Akademik Çalışmalar</button>
-        <button type="button" class="filter-btn" data-filter="sosyal">Sosyal Sorumluluk</button>
         <button type="button" class="filter-btn" data-filter="dijital">Dijital Projeler</button>
         <button type="button" class="filter-btn" data-filter="organizasyon">Organizasyon ve Etkinlik</button>
       </div>
@@ -2574,7 +2573,15 @@
     const root = document.querySelector('#projeler');
     if (!root) return;
 
-    // Sagdaki "Toplumsal Farkindalik Projesi" kartini gizle (filtre butonlarina dokunmaz)
+    // Ust filtre cubugundaki SOSYAL SORUMLULUK butonunu kaldir
+    root.querySelectorAll('button').forEach(btn => {
+      const t = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^sosyal\s+sorumluluk$/i.test(t)) {
+        btn.remove();
+      }
+    });
+
+    // Sagdaki "Toplumsal Farkindalik Projesi" kartini kaldir
     root.querySelectorAll('article, .card, .project-card, [class*="card"]').forEach(card => {
       if (card.closest('.filters, .filter-bar, [class*="filter"]')) return;
       const t = card.textContent || '';
@@ -2584,7 +2591,7 @@
       }
     });
 
-    // Kart icindeki "DETAYLARI INCELE ->" metin/link/butonlarini gizle ve sil
+    // Kart icindeki "DETAYLARI INCELE ->" metin/link/butonlarini kaldir
     root.querySelectorAll('a, button, span, div, p').forEach(el => {
       if (el.closest('#nc-print-sheet, .filters, .filter-bar, [class*="filter"]')) return;
       const directText = Array.from(el.childNodes)
@@ -2610,6 +2617,7 @@
 </script>
 </body>
 </html>
+
 
 
 
