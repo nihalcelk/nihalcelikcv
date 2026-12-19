@@ -3412,37 +3412,23 @@
   }, true);
 })();
 </script>
-<style id="nc-print-definitive-fix">
+<style id="nc-print-photo-fix">
   @media print {
     @page {
       size: A4 portrait;
-      margin: 3.5mm;
+      margin: 4mm;
     }
 
+    /* Tek A4 sayfa ve temiz krem-altin zemin */
     html, body {
-      width: 100% !important;
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: 288mm !important;
       margin: 0 !important;
       padding: 0 !important;
+      height: auto !important;
+      max-height: 288mm !important;
       overflow: hidden !important;
       background: #faf7f2 !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
-    }
-
-    /* Tum sahte serit, maske ve koyu lacivert/siyah bloklari kaldir */
-    #nc-print-sheet *::before,
-    #nc-print-sheet *::after,
-    [id*="print-sheet"] *::before,
-    [id*="print-sheet"] *::after,
-    [class*="cv-sheet"] *::before,
-    [class*="cv-sheet"] *::after,
-    .resume-sheet *::before,
-    .resume-sheet *::after {
-      content: none !important;
-      display: none !important;
     }
 
     #nc-print-sheet,
@@ -3462,12 +3448,32 @@
       break-after: avoid !important;
     }
 
+    /* Ust serit ve koyu maske temizligi */
+    #nc-print-sheet *::before,
+    #nc-print-sheet *::after,
+    [id*="print-sheet"] *::before,
+    [id*="print-sheet"] *::after,
+    [class*="cv-sheet"] *::before,
+    [class*="cv-sheet"] *::after,
+    .resume-sheet *::before,
+    .resume-sheet *::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    #nc-print-sheet [class*="header"],
+    [id*="print-sheet"] [class*="header"],
+    [class*="cv-sheet"] [class*="header"],
+    .resume-sheet [class*="header"] {
+      background: #ebe4d6 !important;
+      border-bottom: 1.5px solid #c6a667 !important;
+    }
+
     #nc-print-sheet h1, #nc-print-sheet h2, #nc-print-sheet h3, #nc-print-sheet h4,
     [id*="print-sheet"] h1, [id*="print-sheet"] h2, [id*="print-sheet"] h3, [id*="print-sheet"] h4,
     [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4,
     .resume-sheet h1, .resume-sheet h2, .resume-sheet h3, .resume-sheet h4 {
       background: transparent !important;
-      background-color: transparent !important;
       background-image: none !important;
       color: #26201b !important;
       -webkit-text-fill-color: #26201b !important;
@@ -3475,45 +3481,35 @@
       opacity: 1 !important;
     }
 
+    /* Foto kadrajini dikey ve dengeli yap */
     #nc-print-sheet img,
     [id*="print-sheet"] img,
     [class*="cv-sheet"] img,
     .resume-sheet img {
       width: 100% !important;
-      height: 36mm !important;
-      max-height: 36mm !important;
+      max-width: 100% !important;
+      height: 54mm !important;
+      max-height: 54mm !important;
+      aspect-ratio: 4 / 5 !important;
       object-fit: cover !important;
-      object-position: 50% 18% !important;
+      object-position: 50% 15% !important;
+      margin: 0 0 4mm 0 !important;
       border-radius: 2mm !important;
       display: block !important;
     }
   }
 </style>
-<script id="nc-print-definitive-js">
+<script id="nc-print-photo-fix-js">
 (function () {
-  function nukeDarkBarsAndText() {
+  function cleanBeforePrint() {
     var root = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet') || document.body;
     if (!root) return;
 
-    // Koyu lacivert / siyah serit veya bloklari temizle
-    root.querySelectorAll('*').forEach(function (el) {
-      var cs = window.getComputedStyle(el);
-      var bg = cs.backgroundColor || '';
-      var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
-      if (m) {
-        var r = +m[1], g = +m[2], b = +m[3];
-        var isDark = (r < 75 && g < 85 && b < 115);
-        var h = el.getBoundingClientRect().height;
-        if (isDark && h > 8 && h < 160 && el.tagName !== 'IMG') {
-          el.style.setProperty('background', 'transparent', 'important');
-          el.style.setProperty('background-color', 'transparent', 'important');
-          el.style.setProperty('background-image', 'none', 'important');
-          el.style.setProperty('color', '#26201b', 'important');
-        }
-      }
+    root.querySelectorAll('img').forEach(function (img) {
+      img.style.setProperty('object-fit', 'cover', 'important');
+      img.style.setProperty('object-position', '50% 15%', 'important');
     });
 
-    // Hakkinda sonundaki yapismis metni temizle
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var node;
     while ((node = walker.nextNode())) {
@@ -3527,8 +3523,8 @@
     }
   }
 
-  window.addEventListener('beforeprint', nukeDarkBarsAndText);
-  setTimeout(nukeDarkBarsAndText, 200);
+  window.addEventListener('beforeprint', cleanBeforePrint);
+  setTimeout(cleanBeforePrint, 200);
 })();
 </script>
 </body>
