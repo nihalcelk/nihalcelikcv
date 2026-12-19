@@ -3311,174 +3311,6 @@
     }
   }
 </style>
-<style id="nc-print-fix-css">
-  @media print {
-    @page {
-      size: A4 portrait;
-      margin: 8mm;
-    }
-
-    html, body {
-      width: 210mm !important;
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      overflow: visible !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #ffffff !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    /* Boş 2. sayfa oluşturabilecek taşmaları ve sayfa sonlarını kes */
-    body > *:not(#nc-print-sheet):not([id*="print"]):not([class*="print-sheet"]) {
-      display: none !important;
-    }
-
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="print-sheet"],
-    .cv-sheet,
-    .resume-sheet {
-      position: static !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      height: auto !important;
-      max-height: 276mm !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      overflow: hidden !important;
-      box-shadow: none !important;
-      border: 0 !important;
-      page-break-inside: avoid !important;
-      break-inside: avoid !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
-    }
-
-    /* Koyu blok gibi görünen başlık şeritlerini temizle */
-    #nc-print-sheet h1,
-    #nc-print-sheet h2,
-    #nc-print-sheet h3,
-    #nc-print-sheet [class*="section-title"],
-    #nc-print-sheet [class*="heading"],
-    [class*="cv-"] h2,
-    [class*="cv-"] h3 {
-      background: transparent !important;
-      background-image: none !important;
-      box-shadow: none !important;
-      color: #2f2822 !important;
-      border-bottom: 1.5px solid #b89452 !important;
-      padding-bottom: 3px !important;
-      margin-top: 8px !important;
-      margin-bottom: 5px !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
-    }
-
-    #nc-print-sheet ul,
-    #nc-print-sheet li,
-    #nc-print-sheet p {
-      margin-top: 2px !important;
-      margin-bottom: 3px !important;
-      line-height: 1.32 !important;
-      font-size: 9.5pt !important;
-    }
-  }
-</style>
-<style id="nc-print-fix-v2">
-  @media print {
-    @page {
-      size: A4 portrait;
-      margin: 7mm;
-    }
-
-    html, body {
-      width: 196mm !important;
-      min-height: 282mm !important;
-      height: auto !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #f6f2ea !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    /* CV kapsayicisini tam A4 yuksekligine yay ve alt renklendirmeyi tamamla */
-    #nc-print-sheet,
-    [id*="print"],
-    [class*="print"],
-    [class*="cv-"],
-    [class*="resume"] {
-      min-height: 280mm !important;
-      box-sizing: border-box !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    /* Sol kolon / sidebar alt boslugunu doldur */
-    [class*="sidebar"],
-    [class*="left-col"],
-    [class*="cv-left"],
-    aside {
-      min-height: 280mm !important;
-      background-color: #e6dfd3 !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    /* Sag sutundaki koyu dikdortgen bloklari / maskeleri tamamen kaldir */
-    [class*="print"] *::before,
-    [class*="print"] *::after,
-    [id*="print"] *::before,
-    [id*="print"] *::after,
-    [class*="cv-"] *::before,
-    [class*="cv-"] *::after {
-      content: none !important;
-      display: none !important;
-    }
-
-    [class*="print"] h1,
-    [class*="print"] h2,
-    [class*="print"] h3,
-    [class*="print"] h4,
-    [id*="print"] h1,
-    [id*="print"] h2,
-    [id*="print"] h3,
-    [id*="print"] h4,
-    [class*="cv-"] h2,
-    [class*="cv-"] h3,
-    [class*="section-title"],
-    [class*="sec-title"] {
-      position: relative !important;
-      z-index: 2 !important;
-      background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-      box-shadow: none !important;
-      color: #2f2822 !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      border-bottom: 1.5px solid #b89452 !important;
-      padding: 2px 0 3px 0 !important;
-      margin: 8px 0 5px 0 !important;
-    }
-
-    /* Koyu arka planli bos blok/bar elemanlarini gizle */
-    [class*="print"] [style*="background: #2"],
-    [class*="print"] [style*="background:#2"],
-    [class*="print"] [style*="background: rgb(47"],
-    [class*="print"] [style*="background-color: #2"],
-    [class*="print"] [style*="background-color:#2"],
-    [class*="print"] .bar-bg,
-    [class*="print"] .overlay,
-    [class*="print"] .mask {
-      background: transparent !important;
-      background-color: transparent !important;
-    }
-  }
-</style>
 <style id="nc-mobile-certs-fix">
   @media (max-width: 768px) {
     #egitim [class*="grid"],
@@ -3530,6 +3362,58 @@
       width: 100% !important;
       margin-top: 8px !important;
       box-sizing: border-box !important;
+    }
+  }
+</style>
+<style id="nc-print-safe-css">
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
+    }
+
+    html, body {
+      width: auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    #nc-lang-btn,
+    #nc-mobile-drawer,
+    .scroll-top,
+    .back-to-top,
+    [class*="back-to-top"],
+    [id*="back-to-top"] {
+      display: none !important;
+    }
+
+    #nc-print-sheet,
+    #nc-print-sheet *,
+    [id*="print-sheet"],
+    [id*="print-sheet"] *,
+    [class*="cv-sheet"],
+    [class*="cv-sheet"] * {
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="cv-sheet"] {
+      position: static !important;
+      transform: none !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
     }
   }
 </style>
