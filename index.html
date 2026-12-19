@@ -2584,8 +2584,28 @@
   obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
+<script id="nc-proj-cta-kill">
+(function () {
+  function killProjectCta() {
+    const root = document.querySelector('#projeler');
+    if (!root) return;
+    root.querySelectorAll('a, button, span, div, p').forEach(el => {
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/detaylar[ıi]\s*i̇?ncele/i.test(txt) && txt.length < 40) {
+        el.style.setProperty('display', 'none', 'important');
+        el.remove();
+      }
+    });
+  }
+  killProjectCta();
+  document.addEventListener('DOMContentLoaded', killProjectCta);
+  window.addEventListener('load', killProjectCta);
+  new MutationObserver(killProjectCta).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
+
 
 
 
