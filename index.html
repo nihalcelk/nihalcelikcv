@@ -3647,7 +3647,7 @@
     }
   }
 </style>
-<style id="nc-ios-single-page-lock">
+<style id="nc-ios-print-fit-css">
   @media print {
     @page {
       size: A4 portrait;
@@ -3655,42 +3655,74 @@
     }
 
     html, body {
-      height: 286mm !important;
-      max-height: 286mm !important;
+      height: auto !important;
+      max-height: none !important;
       min-height: 0 !important;
-      overflow: hidden !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
+      overflow: visible !important;
     }
 
     #nc-print-sheet,
     [id*="print-sheet"],
     [class*="cv-sheet"],
     .resume-sheet {
-      height: 284mm !important;
-      max-height: 284mm !important;
+      height: auto !important;
+      max-height: none !important;
       min-height: 0 !important;
-      overflow: hidden !important;
-      page-break-inside: avoid !important;
+      overflow: visible !important;
       break-inside: avoid !important;
-      page-break-after: avoid !important;
+      page-break-inside: avoid !important;
       break-after: avoid !important;
+      page-break-after: avoid !important;
     }
 
-    #nc-print-sheet aside,
-    #nc-print-sheet [class*="sidebar"],
-    #nc-print-sheet [class*="left"],
-    [id*="print-sheet"] aside,
-    [id*="print-sheet"] [class*="sidebar"],
-    [id*="print-sheet"] [class*="left"],
-    [class*="cv-sheet"] aside,
-    [class*="cv-sheet"] [class*="left"] {
-      height: 100% !important;
-      max-height: 100% !important;
-      min-height: 0 !important;
+    /* Sayfa sonundaki bos/fazla kucuk bloklari yazdirmada gizle */
+    body > *:empty,
+    #nc-print-sheet > *:empty {
+      display: none !important;
     }
   }
 </style>
+<script id="nc-ios-print-fit-js">
+(function () {
+  function getSheet() {
+    return document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
+  }
+
+  function applyFit() {
+    var sheet = getSheet();
+    if (!sheet) return;
+    sheet.style.zoom = '';
+    sheet.style.transform = '';
+    sheet.style.transformOrigin = '';
+
+    var rect = sheet.getBoundingClientRect();
+    // Yaklasik A4 ic yuksekligi (px, 96dpi bazli)
+    var maxPx = 1040;
+    if (rect.height > maxPx) {
+      var ratio = Math.max(0.82, Math.min(1, maxPx / rect.height));
+      if ('zoom' in document.body.style && !/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        sheet.style.zoom = ratio.toFixed(3);
+      } else {
+        sheet.style.transformOrigin = 'top center';
+        sheet.style.transform = 'scale(' + ratio.toFixed(3) + ')';
+        sheet.style.width = (100 / ratio).toFixed(2) + '%';
+      }
+    }
+  }
+
+  function resetFit() {
+    var sheet = getSheet();
+    if (!sheet) return;
+    sheet.style.zoom = '';
+    sheet.style.transform = '';
+    sheet.style.transformOrigin = '';
+    sheet.style.width = '';
+  }
+
+  window.addEventListener('beforeprint', applyFit);
+  window.addEventListener('afterprint', resetFit);
+})();
+</script>
 </body>
 </html>
 
