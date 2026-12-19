@@ -1906,154 +1906,23 @@
   </main>
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style id="nc-cv-final-clean">
-  /* Baslik/seritlerde siyah dolgu veya cizgi kalmasin */
-  #nc-print-sheet *,
-  [id*="print-sheet"] *,
-  [class*="cv-sheet"] *,
-  .resume-sheet * {
+<style id="nc-restore-9352">
+  /* Basliklari kapatan siyah maskeleri ve ustu cizili metinleri engelle */
+  #nc-print-sheet *, [id*="print-sheet"] *, [class*="cv-sheet"] *, .resume-sheet * {
     text-decoration: none !important;
     text-decoration-line: none !important;
   }
-
   #nc-print-sheet h1, #nc-print-sheet h2, #nc-print-sheet h3, #nc-print-sheet h4,
   [id*="print-sheet"] h1, [id*="print-sheet"] h2, [id*="print-sheet"] h3, [id*="print-sheet"] h4,
-  [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4,
-  .resume-sheet h1, .resume-sheet h2, .resume-sheet h3, .resume-sheet h4 {
-    background: none !important;
-    background-color: transparent !important;
+  [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4 {
     background-image: none !important;
-    color: #2b231d !important;
-    -webkit-text-fill-color: #2b231d !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
     opacity: 1 !important;
+    visibility: visible !important;
   }
-
-  /* Belge/sertifika modalini ekrana sigdir */
-  #detailModal .modal-panel {
-    width: min(94vw, 860px) !important;
-    max-width: 94vw !important;
-    max-height: 86dvh !important;
-    overflow: hidden !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-  #detailModal #modalBody {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    max-height: calc(86dvh - 104px) !important;
-    overflow: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-  #detailModal #modalBody iframe,
-  #detailModal #modalBody object,
-  #detailModal #modalBody embed {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: min(64dvh, 560px) !important;
-    border: 0 !important;
-  }
-  #detailModal #modalBody img {
-    width: auto !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 64dvh !important;
-    object-fit: contain !important;
-    margin: 0 auto !important;
-    display: block !important;
-  }
-
   @media print {
-    @page { size: A4 portrait; margin: 4mm; }
-    html, body {
-      height: auto !important;
-      max-height: 277mm !important;
-      overflow: hidden !important;
-      background: #faf7f2 !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
     #detailModal, .modal-backdrop { display: none !important; }
-    #nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet {
-      max-height: 273mm !important;
-      overflow: hidden !important;
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-      break-after: avoid-page !important;
-      page-break-after: avoid !important;
-      box-shadow: none !important;
-    }
   }
 </style>
-<script id="nc-cv-final-clean-js">
-(function () {
-  function sanitizeCvDom() {
-    var root = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet') || document.body;
-    if (!root) return;
-
-    root.querySelectorAll('s, del, strike').forEach(function (el) {
-      var s = document.createElement('span');
-      s.innerHTML = el.innerHTML;
-      el.replaceWith(s);
-    });
-
-    root.querySelectorAll('*').forEach(function (el) {
-      if (el.closest('[class*="skill"], [class*="bar"], [class*="progress"]')) return;
-      var cs = window.getComputedStyle(el);
-      var m = (cs.backgroundColor || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
-      if (!m) return;
-      var r = +m[1], g = +m[2], b = +m[3];
-      var rect = el.getBoundingClientRect();
-      // Baslik ustunu kapatan koyu dikdortgenleri temizle
-      if (r < 65 && g < 65 && b < 65 && rect.height >= 12 && rect.height <= 140 && rect.width > 120) {
-        if (el.textContent && el.textContent.trim().length > 0) {
-          el.style.setProperty('background', 'transparent', 'important');
-          el.style.setProperty('background-color', 'transparent', 'important');
-          el.style.setProperty('background-image', 'none', 'important');
-          el.style.setProperty('color', '#2b231d', 'important');
-          el.style.setProperty('-webkit-text-fill-color', '#2b231d', 'important');
-        } else {
-          el.style.setProperty('display', 'none', 'important');
-        }
-      }
-    });
-
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    var node;
-    while ((node = walker.nextNode())) {
-      var v = node.nodeValue || '';
-      var next = v
-        .replace(/(etkinlikleriyle\s+destekliyorum\.?["”\s]*)(?:Eğitim\s+hayatım\s+boyunca|İstanbul\s+Sabahattin\s+Zaim\s+Üniversitesi\s+Sosyal\s+Hizmet).*/i, '$1')
-        .replace(/(?:Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*)?Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '');
-      if (next !== v) node.nodeValue = next;
-    }
-  }
-
-  sanitizeCvDom();
-  window.addEventListener('beforeprint', sanitizeCvDom);
-  document.addEventListener('click', function (e) {
-    if (e.target && /cv|indir|yazd[ıi]r|print|pdf/i.test(e.target.textContent || '')) {
-      setTimeout(sanitizeCvDom, 80);
-      setTimeout(sanitizeCvDom, 350);
-    }
-  });
-})();
-</script>
 </body>
 </html>
 
