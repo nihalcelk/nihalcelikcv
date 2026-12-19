@@ -2863,41 +2863,53 @@
 <script id="nc-footer-lang-js">
 (function () {
   const EN_FOOTER = 'PERSONAL PORTFOLIO \u00B7 2026 \u00B7 ALL RIGHTS RESERVED';
-  let syncing = false;
+  const origHtml = new WeakMap();
+  let busy = false;
 
-  function syncFooter() {
-    if (syncing) return;
-    syncing = true;
+  function applyFooter() {
+    if (busy) return;
+    busy = true;
     try {
       const lang = localStorage.getItem('nc_lang') || 'tr';
-      const root = document.querySelector('footer') || document.body;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        const parent = node.parentElement;
-        if (!parent || /SCRIPT|STYLE/.test(parent.tagName) || parent.id === 'nc-lang-btn') continue;
-        const raw = node.nodeValue || '';
-        const norm = raw.replace(/\s+/g, ' ').trim();
-        if (!norm) continue;
-        if (/portf[oö]y/i.test(norm) && /sakl[ıi]d[ıi]r/i.test(norm)) {
-          if (!node.datasetTr) node.datasetTr = raw;
-          node.nodeValue = lang === 'en' ? EN_FOOTER : node.datasetTr;
-        }
+      const candidates = [...document.querySelectorAll('footer *, div, p, span, small')].filter(el => {
+        if (el.id === 'nc-lang-btn' || el.closest('#nc-lang-btn')) return false;
+        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!txt || txt.length > 140) return false;
+        return /portf[oö]y/i.test(txt) && /sakl[ıi]d[ıi]r/i.test(txt);
+      });
+
+      // En icteki (en kucuk) eslesen elementi sec
+      const target = candidates.sort((a, b) => a.textContent.length - b.textContent.length)[0];
+      if (!target) return;
+
+      if (!origHtml.has(target)) origHtml.set(target, target.innerHTML);
+      if (lang === 'en') {
+        if (target.textContent.trim() !== EN_FOOTER) target.textContent = EN_FOOTER;
+      } else {
+        const saved = origHtml.get(target);
+        if (saved && target.innerHTML !== saved) target.innerHTML = saved;
       }
     } finally {
-      syncing = false;
+      busy = false;
     }
   }
 
   document.addEventListener('click', (e) => {
-    if (e.target && e.target.id === 'nc-lang-btn') {
-      setTimeout(syncFooter, 0);
-      setTimeout(syncFooter, 120);
+    const btn = e.target && e.target.closest && e.target.closest('#nc-lang-btn');
+    if (btn) {
+      [0, 60, 200, 500].forEach(ms => setTimeout(applyFooter, ms));
     }
   });
-  window.addEventListener('load', () => setTimeout(syncFooter, 150));
-  const obs = new MutationObserver(() => syncFooter());
-  obs.observe(document.documentElement, { childList: true, subtree: true });
+
+  window.addEventListener('load', () => {
+    [100, 400].forEach(ms => setTimeout(applyFooter, ms));
+  });
+
+  new MutationObserver(applyFooter).observe(document.body || document.documentElement, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
 })();
 </script>
 </body>
