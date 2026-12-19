@@ -2860,8 +2860,46 @@
   });
 })();
 </script>
+<script id="nc-footer-lang-js">
+(function () {
+  const EN_FOOTER = 'PERSONAL PORTFOLIO · 2026 · ALL RIGHTS RESERVED';
+  const origText = new WeakMap();
+
+  function syncFooter() {
+    const lang = localStorage.getItem('nc_lang') || 'tr';
+    const root = document.querySelector('footer') || document.body;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || /SCRIPT|STYLE/.test(parent.tagName) || parent.id === 'nc-lang-btn') continue;
+      const raw = node.nodeValue || '';
+      const norm = raw.replace(/\s+/g, ' ').trim();
+      if (!norm) continue;
+      if (/kişisel portföy/i.test(norm) && /hakları saklıdır/i.test(norm)) {
+        if (!origText.has(node)) origText.set(node, raw);
+        if (lang === 'en') {
+          node.nodeValue = raw.replace(norm, EN_FOOTER);
+        } else {
+          node.nodeValue = origText.get(node);
+        }
+      }
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'nc-lang-btn') {
+      setTimeout(syncFooter, 0);
+      setTimeout(syncFooter, 80);
+    }
+  });
+  window.addEventListener('load', () => setTimeout(syncFooter, 120));
+  new MutationObserver(syncFooter).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
+
 
 
 
