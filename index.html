@@ -3563,6 +3563,83 @@
   setTimeout(scrubAbout, 300);
 })();
 </script>
+<style id="nc-print-photo-align">
+  @media print {
+    /* Foto boyutunu sol sutuna gore dengele */
+    #nc-print-sheet img,
+    [id*="print-sheet"] img,
+    [class*="cv-sheet"] img,
+    .resume-sheet img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 46mm !important;
+      max-height: 46mm !important;
+      object-fit: cover !important;
+      object-position: top center !important;
+      margin-top: 0 !important;
+      margin-bottom: 4mm !important;
+      border-radius: 2mm !important;
+    }
+
+    /* Ust baslik ve sol kolon hizasini esitle */
+    #nc-print-sheet aside,
+    #nc-print-sheet [class*="sidebar"],
+    #nc-print-sheet [class*="left"],
+    [id*="print-sheet"] aside,
+    [id*="print-sheet"] [class*="sidebar"],
+    [id*="print-sheet"] [class*="left"],
+    [class*="cv-sheet"] aside,
+    [class*="cv-sheet"] [class*="left"] {
+      padding-top: 4mm !important;
+      margin-top: 0 !important;
+      vertical-align: top !important;
+    }
+
+    /* Alt cizgiyi ust/genislik hizasina oturt */
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="cv-sheet"],
+    .resume-sheet {
+      border-bottom: 1.5px solid #c6a667 !important;
+      box-sizing: border-box !important;
+    }
+
+    #nc-print-sheet [class*="header"],
+    [id*="print-sheet"] [class*="header"],
+    [class*="cv-sheet"] [class*="header"],
+    .resume-sheet [class*="header"] {
+      background-color: #ebe4d6 !important;
+      border-bottom: 1.5px solid #c6a667 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+<script id="nc-print-photo-align-js">
+(function () {
+  function cleanPrintText() {
+    var roots = document.querySelectorAll('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet, #hakkimda, [id*="about"]');
+    roots.forEach(function (root) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var node, list = [];
+      while ((node = walker.nextNode())) {
+        if (/Merhaba[\s,.-]*ben\s+Nihal|Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü]/i.test(node.nodeValue)) {
+          list.push(node);
+        }
+      }
+      list.forEach(function (n) {
+        n.nodeValue = n.nodeValue
+          .replace(/Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*Merhaba[\s,.-]*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '')
+          .replace(/Merhaba[\s,.-]*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '')
+          .replace(/\s{2,}/g, ' ')
+          .trimEnd();
+      });
+    });
+  }
+  window.addEventListener('beforeprint', cleanPrintText);
+  setTimeout(cleanPrintText, 250);
+})();
+</script>
 </body>
 </html>
 
