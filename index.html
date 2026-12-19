@@ -3311,6 +3311,82 @@
     }
   }
 </style>
+<style id="nc-print-fix-css">
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    html, body {
+      width: 210mm !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Boş 2. sayfa oluşturabilecek taşmaları ve sayfa sonlarını kes */
+    body > *:not(#nc-print-sheet):not([id*="print"]):not([class*="print-sheet"]) {
+      display: none !important;
+    }
+
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="print-sheet"],
+    .cv-sheet,
+    .resume-sheet {
+      position: static !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      max-height: 276mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      box-shadow: none !important;
+      border: 0 !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+
+    /* Koyu blok gibi görünen başlık şeritlerini temizle */
+    #nc-print-sheet h1,
+    #nc-print-sheet h2,
+    #nc-print-sheet h3,
+    #nc-print-sheet [class*="section-title"],
+    #nc-print-sheet [class*="heading"],
+    [class*="cv-"] h2,
+    [class*="cv-"] h3 {
+      background: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
+      color: #2f2822 !important;
+      border-bottom: 1.5px solid #b89452 !important;
+      padding-bottom: 3px !important;
+      margin-top: 8px !important;
+      margin-bottom: 5px !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+
+    #nc-print-sheet ul,
+    #nc-print-sheet li,
+    #nc-print-sheet p {
+      margin-top: 2px !important;
+      margin-bottom: 3px !important;
+      line-height: 1.32 !important;
+      font-size: 9.5pt !important;
+    }
+  }
+</style>
 </body>
 </html>
 
