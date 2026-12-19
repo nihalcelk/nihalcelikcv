@@ -2331,7 +2331,13 @@
       return;
     }
 
-    const matched = targets.filter(el => el.id.toLowerCase() === cleanId || (cleanId === 'sertifikalar' && el.id === 'sertifikalar-grid-wrap'));
+    const matched = targets.filter(el => {
+      const elId = el.id.toLowerCase();
+      if (elId === cleanId) return true;
+      if (cleanId === 'egitim' && (elId.includes('sertifika') || elId.includes('egitim'))) return true;
+      if (cleanId === 'sertifikalar' && elId.includes('sertifika')) return true;
+      return false;
+    });
     if (!matched.length) return;
 
     document.body.classList.add('nc-tab-mode');
@@ -2397,8 +2403,17 @@
   window.addEventListener('beforeprint', preparePrintSheet);
 })();
 </script>
+<style id="nc-edu-cert-fix">
+  body.nc-tab-mode section[id="egitim"].nc-active-tab ~ #sertifikalar-grid-wrap,
+  body.nc-tab-mode #sertifikalar-grid-wrap.nc-active-tab {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+</style>
 </body>
 </html>
+
 
 
 
