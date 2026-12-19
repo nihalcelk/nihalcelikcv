@@ -1550,7 +1550,7 @@
             <h3 class="card-title">Yeşilay Gönüllülüğü</h3>
             <p class="card-desc">Bağımlılıkla mücadele, farkındalık çalışmaları ve gönüllü etkinlik süreçlerinde katkı.</p>
           </div>
-          <span class="card-action-link">Ayrıntıları Görüntüle</span>
+          
         </article>
 
         <article class="info-card" data-kicker="Kulüp ve İletişim Koordinatörlüğü" data-title="İZÜ Sosyal Hizmet Kulübü — İletişim Birimi Koordinatörü" data-desc="Kulüp iletişim süreçleri, duyuru akışı, koordinasyon ve organizasyon çalışmaları.">
@@ -1560,7 +1560,7 @@
             <h3 class="card-title">İletişim Birimi Koordinatörlüğü</h3>
             <p class="card-desc">Kulüp iletişim süreçleri, duyurular ve organizasyon koordinasyonu.</p>
           </div>
-          <span class="card-action-link">Ayrıntıları Görüntüle</span>
+          
         </article>
 
         <article class="info-card" data-kicker="Etkinlik ve Ekip Çalışmaları" data-title="Organizasyon ve Grup Çalışmaları" data-desc="Üniversite içi etkinlikler, sunumlar ve ortak ekip çalışmalarındaki rol ve katkılar.">
@@ -1570,7 +1570,7 @@
             <h3 class="card-title">Etkinlik ve Proje Katkıları</h3>
             <p class="card-desc">Ortak üretim, planlama ve sunum süreçlerinden öne çıkan çalışmalar.</p>
           </div>
-          <span class="card-action-link">Ayrıntıları Görüntüle</span>
+          
         </article>
       </div>
     </div>
@@ -2548,8 +2548,17 @@
   window.addEventListener('beforeprint', preparePrintSheet);
 })();
 </script>
+<style id="nc-exp-detail-hide">
+  #deneyimler a[href*="ayrinti"],
+  #deneyimler button[data-detail],
+  #deneyimler .detail-link,
+  #deneyimler .btn-detail {
+    display: none !important;
+  }
+</style>
 </body>
 </html>
+
 
 
 
