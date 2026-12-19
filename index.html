@@ -1312,15 +1312,6 @@
           <p class="card-desc">
             Akademik öğrenimi kulüp iletişimi, Yeşilay gönüllülüğü ve toplumsal farkındalık etkinlikleriyle destekliyorum.
           </p>
-          <div class="signature-block">
-            <span class="signature-script"></span>
-          </div>
-        </div>
-
-        <div class="about-text">
-          <p> İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisiyim.
-            İnsanları, toplumsal yapıyı ve sosyal değişim süreçlerini anlamaya yönelik bir öğrenme yolculuğu içerisindeyim.
-          </p>
           <p>
             Eğitim hayatım boyunca iletişim, ekip çalışması, organizasyon ve toplumsal farkındalık alanlarında kendimi
             geliştirmeyi önemsiyorum. Yeşilay gönüllülüğü, kulüp iletişimi ve akademik çalışmalarla saha bilincini güçlendiriyorum.
@@ -3364,11 +3355,7 @@
   }
 </style>
 
-
-
-
-<style id="nc-modal-print-repair">
-  /* 1) Telefonda belge / sertifika modalini ekran icinde tut */
+<style id="nc-cv-text-fix">
   #detailModal .modal-panel {
     width: min(94vw, 860px) !important;
     max-width: 94vw !important;
@@ -3409,7 +3396,19 @@
     display: block !important;
   }
 
-  /* 2) CV Indir / Yazdir: 2. bos renklendirme sayfasini engelle */
+  /* CV Indir / Yazdir: ustu cizili metinleri ve 2. bos sayfayi temizle */
+  #nc-print-sheet,
+  #nc-print-sheet *,
+  [id*="print-sheet"],
+  [id*="print-sheet"] *,
+  [class*="cv-sheet"],
+  [class*="cv-sheet"] *,
+  .resume-sheet,
+  .resume-sheet * {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+  }
+
   @media print {
     @page {
       size: A4 portrait;
@@ -3451,67 +3450,50 @@
       box-shadow: none !important;
     }
 
-    #nc-print-sheet > *:last-child,
-    [id*="print-sheet"] > *:last-child,
-    [class*="cv-sheet"] > *:last-child {
-      margin-bottom: 0 !important;
-      padding-bottom: 0 !important;
+    #nc-print-sheet,
+    #nc-print-sheet *,
+    [id*="print-sheet"],
+    [id*="print-sheet"] *,
+    [class*="cv-sheet"],
+    [class*="cv-sheet"] *,
+    .resume-sheet,
+    .resume-sheet * {
+      text-decoration: none !important;
+      text-decoration-line: none !important;
     }
   }
 </style>
-<script id="nc-modal-print-repair-js">
+<script id="nc-cv-text-fix-js">
 (function () {
-  function fitModalMedia() {
-    var body = document.getElementById('modalBody');
-    if (!body) return;
-    body.querySelectorAll('iframe, object, embed').forEach(function (el) {
-      el.style.setProperty('width', '100%', 'important');
-      el.style.setProperty('max-width', '100%', 'important');
-      el.style.setProperty('height', '64dvh', 'important');
-    });
-    body.querySelectorAll('img').forEach(function (img) {
-      img.style.setProperty('max-width', '100%', 'important');
-      img.style.setProperty('max-height', '64dvh', 'important');
-      img.style.setProperty('width', 'auto', 'important');
-      img.style.setProperty('height', 'auto', 'important');
-      img.style.setProperty('object-fit', 'contain', 'important');
-    });
-  }
+  function cleanCvTexts() {
+    var root = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet') || document.body;
+    if (!root) return;
 
-  function trimBlankPrintTail() {
-    var sheet = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
-    if (!sheet) return;
-    var limitPx = 1045; // A4 ic yukseklik siniri
-    var h = sheet.scrollHeight || sheet.getBoundingClientRect().height;
-    if (h > limitPx) {
-      var ratio = Math.max(0.84, limitPx / h);
-      sheet.dataset.ncPrevTransform = sheet.style.transform || '';
-      sheet.dataset.ncPrevWidth = sheet.style.width || '';
-      sheet.style.setProperty('transform', 'scale(' + ratio.toFixed(3) + ')', 'important');
-      sheet.style.setProperty('transform-origin', 'top left', 'important');
-      sheet.style.setProperty('width', (100 / ratio).toFixed(2) + '%', 'important');
+    root.querySelectorAll('s, del, strike').forEach(function (el) {
+      var span = document.createElement('span');
+      span.innerHTML = el.innerHTML;
+      el.replaceWith(span);
+    });
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var v = node.nodeValue || '';
+      var cleaned = v
+        .replace(/(etkinlikleriyle\s+destekliyorum\.?["”\s]*)(?:İstanbul\s+Sabahattin\s+Zaim\s+Üniversitesi\s+Sosyal\s+Hizmet\s+B[öo]l?[üu]?m?[üu]?|Nihal\s+[ÇC]elik\s+[İI]z[uü]\s+Sosyal\s+Hizmet).*/i, '$1')
+        .replace(/(?:Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*)?Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '');
+      if (cleaned !== v) node.nodeValue = cleaned;
     }
   }
 
-  function restorePrintTail() {
-    var sheet = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
-    if (!sheet) return;
-    sheet.style.removeProperty('transform');
-    sheet.style.removeProperty('transform-origin');
-    sheet.style.removeProperty('width');
-  }
-
-  var modal = document.getElementById('detailModal');
-  if (modal) {
-    new MutationObserver(fitModalMedia).observe(modal, {
-      attributes: true,
-      childList: true,
-      subtree: true
-    });
-  }
-
-  window.addEventListener('beforeprint', trimBlankPrintTail);
-  window.addEventListener('afterprint', restorePrintTail);
+  cleanCvTexts();
+  window.addEventListener('beforeprint', cleanCvTexts);
+  document.addEventListener('click', function (e) {
+    if (e.target && /cv|indir|yazd[ıi]r|print|pdf/i.test(e.target.textContent || '')) {
+      setTimeout(cleanCvTexts, 80);
+      setTimeout(cleanCvTexts, 350);
+    }
+  });
 })();
 </script>
 </body>
