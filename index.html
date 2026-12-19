@@ -1791,7 +1791,7 @@
         if (filePath) {
           const isImg = /\.(png|jpg|jpeg|webp)$/i.test(filePath);
           if (isImg) {
-            mediaHtml = '<div class="doc-preview-box"><img src="' + filePath + '" alt="' + title + '" /></div>';
+            const safePath = encodeURI(filePath.replace(/^\/+/, '')); mediaHTML = /\.pdf$/i.test(filePath) ? '<div class="doc-preview-box"><iframe src="' + safePath + '" title="' + title + '" style="width:100%;height:520px;border:0;"></iframe><p><a href="' + safePath + '" target="_blank" rel="noopener">PDF''i yeni sekmede aç</a></p></div>' : '<div class="doc-preview-box"><img src="' + safePath + '" alt="' + title + '" /></div>';
           } else {
             mediaHtml = '<div class="doc-preview-box"><iframe src="' + filePath + '" title="' + title + '" style="width:100%;height:340px;border:0;"></iframe></div>';
           }
