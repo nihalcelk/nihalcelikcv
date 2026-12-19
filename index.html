@@ -3412,27 +3412,7 @@
   }, true);
 })();
 </script>
-<style id="nc-cv-photo-master">
-  #nc-print-sheet img,
-  [id*="print-sheet"] img,
-  [id*="cv-print"] img,
-  [class*="cv-sheet"] img,
-  [class*="print-cv"] img,
-  .resume-sheet img,
-  .cv-photo,
-  #cv-photo {
-    width: 100% !important;
-    max-width: 52mm !important;
-    height: 62mm !important;
-    max-height: 62mm !important;
-    aspect-ratio: 4 / 5 !important;
-    object-fit: cover !important;
-    object-position: 50% 15% !important;
-    border-radius: 3mm !important;
-    display: block !important;
-    margin: 0 auto 4mm auto !important;
-  }
-
+<style id="nc-print-fix-v3">
   @media print {
     @page {
       size: A4 portrait;
@@ -3440,15 +3420,38 @@
     }
 
     html, body {
-      width: 100% !important;
-      height: 286mm !important;
-      max-height: 286mm !important;
-      overflow: hidden !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
       margin: 0 !important;
       padding: 0 !important;
+      overflow: visible !important;
+      transform: none !important;
       background: #faf7f2 !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
+    }
+
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="cv-sheet"],
+    .resume-sheet {
+      position: static !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      transform: none !important;
+      box-shadow: none !important;
+      border: 0 !important;
+      background: linear-gradient(90deg, #e6dfd3 0%, #e6dfd3 34%, #faf7f2 34%, #faf7f2 100%) !important;
     }
 
     #nc-print-sheet *::before,
@@ -3459,20 +3462,6 @@
     [class*="cv-sheet"] *::after {
       content: none !important;
       display: none !important;
-    }
-
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="cv-sheet"],
-    .resume-sheet {
-      height: 282mm !important;
-      max-height: 282mm !important;
-      overflow: hidden !important;
-      box-shadow: none !important;
-      border: 0 !important;
-      background: linear-gradient(90deg, #e6dfd3 0%, #e6dfd3 34%, #faf7f2 34%, #faf7f2 100%) !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
     }
 
     #nc-print-sheet [class*="header"],
@@ -3498,56 +3487,44 @@
     [class*="cv-sheet"] img,
     .resume-sheet img {
       width: 100% !important;
-      max-width: 52mm !important;
-      height: 60mm !important;
-      max-height: 60mm !important;
-      aspect-ratio: 4 / 5 !important;
+      max-width: 100% !important;
+      height: 44mm !important;
+      max-height: 44mm !important;
+      aspect-ratio: auto !important;
       object-fit: cover !important;
       object-position: 50% 15% !important;
-      border-radius: 3mm !important;
+      margin: 0 0 3.5mm 0 !important;
+      border-radius: 2mm !important;
       display: block !important;
-      margin: 0 auto 3.5mm auto !important;
     }
   }
 </style>
-<script id="nc-cv-photo-master-js">
+<script id="nc-print-fix-v3-js">
 (function () {
-  function fixCvPhotoAndText() {
-    var containers = document.querySelectorAll('#nc-print-sheet, [id*="print-sheet"], [id*="cv-print"], [class*="cv-sheet"], .resume-sheet');
-    containers.forEach(function (box) {
-      box.querySelectorAll('img').forEach(function (img) {
-        img.style.setProperty('width', '100%', 'important');
-        img.style.setProperty('max-width', '52mm', 'important');
-        img.style.setProperty('height', '60mm', 'important');
-        img.style.setProperty('max-height', '60mm', 'important');
-        img.style.setProperty('object-fit', 'cover', 'important');
-        img.style.setProperty('object-position', '50% 15%', 'important');
-        img.style.setProperty('border-radius', '3mm', 'important');
-        img.style.setProperty('margin', '0 auto 3.5mm auto', 'important');
-      });
+  var tailRe = /(?:Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*)?Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi;
+  var schoolTailRe = /(etkinlikleriyle\s+destekliyorum\.?)\s+(?:İstanbul\s+Sabahattin\s+Zaim\s+Üniversitesi\s+Sosyal\s+Hizmet\s+B[öo]l?[üu]?m?[üu]?|Nihal\s+Çelik\s+İzü\s+Sosyal\s+Hizmet).*/i;
 
-      var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null);
-      var node;
-      while ((node = walker.nextNode())) {
-        var v = node.nodeValue || '';
-        if (/Merhaba,?\s*ben\s+Nihal|Nihal\s+[ÇC]elik\s+[İI]z[uü]/i.test(v)) {
-          node.nodeValue = v
-            .replace(/Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '')
-            .replace(/Merhaba,?\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi, '')
-            .trimEnd();
-        }
-      }
-    });
+  function cleanPrintState() {
+    var root = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet') || document.body;
+    if (!root) return;
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var v = node.nodeValue || '';
+      var next = v.replace(tailRe, '').replace(schoolTailRe, '$1').trimEnd();
+      if (next !== v) node.nodeValue = next;
+    }
   }
 
+  cleanPrintState();
+  window.addEventListener('beforeprint', cleanPrintState);
   document.addEventListener('click', function (e) {
     if (e.target && /cv|indir|yazd[ıi]r|print|pdf/i.test(e.target.textContent || '')) {
-      setTimeout(fixCvPhotoAndText, 80);
-      setTimeout(fixCvPhotoAndText, 350);
+      setTimeout(cleanPrintState, 100);
+      setTimeout(cleanPrintState, 400);
     }
   });
-  window.addEventListener('beforeprint', fixCvPhotoAndText);
-  setTimeout(fixCvPhotoAndText, 300);
 })();
 </script>
 </body>
