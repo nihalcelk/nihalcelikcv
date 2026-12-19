@@ -3099,6 +3099,74 @@
     }
   }
 </style>
+<style id="nc-mobile-polish-css">
+  @media (max-width: 768px) {
+    /* Header ve N.C. logosunun butonlarin ustune binmesini engelle */
+    header,
+    .site-header,
+    .topbar,
+    .navbar {
+      position: relative !important;
+      z-index: 50 !important;
+      padding: 12px 16px !important;
+    }
+
+    #anasayfa,
+    main > section:first-child {
+      padding-top: 28px !important;
+    }
+
+    /* Foto cercevesindeki alt boslugu kaldir ve fotografi cerceveye tam oturt */
+    #anasayfa .hero-photo,
+    #anasayfa .profile-photo,
+    #anasayfa .photo-frame,
+    #anasayfa .portrait-frame,
+    #anasayfa [class*="photo-box"],
+    #anasayfa [class*="portrait"],
+    #anasayfa [class*="frame"] {
+      max-width: 270px !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: auto !important;
+      overflow: hidden !important;
+      margin: 18px auto 8px !important;
+      padding: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    #anasayfa img,
+    .hero img,
+    .hero-photo img,
+    .profile-photo img,
+    [class*="hero"] img,
+    [class*="photo"] img,
+    [class*="frame"] img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 310px !important;
+      max-height: 310px !important;
+      object-fit: cover !important;
+      object-position: center top !important;
+      margin: 0 !important;
+      border-radius: 10px !important;
+      display: block !important;
+    }
+
+    /* Altyazi ve sag alt EN / Yukari butonlari cakismasin */
+    #anasayfa {
+      padding-bottom: 128px !important;
+    }
+
+    #nc-lang-btn {
+      right: 16px !important;
+      bottom: 84px !important;
+      padding: 7px 12px !important;
+      font-size: 11px !important;
+    }
+  }
+</style>
 </body>
 </html>
 
