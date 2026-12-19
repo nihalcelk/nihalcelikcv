@@ -3466,6 +3466,88 @@
   }, true);
 })();
 </script>
+<style id="nc-print-final-fix">
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 6mm;
+    }
+
+    html, body {
+      background: #f5f0e6 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Koyu boya gibi duran bloklari ve sahte katmanlari temizle */
+    #nc-print-sheet *::before,
+    #nc-print-sheet *::after,
+    [id*="print-sheet"] *::before,
+    [id*="print-sheet"] *::after,
+    [class*="cv-sheet"] *::before,
+    [class*="cv-sheet"] *::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    #nc-print-sheet [class*="bar"],
+    #nc-print-sheet [class*="strip"],
+    #nc-print-sheet [class*="overlay"],
+    #nc-print-sheet [class*="mask"],
+    #nc-print-sheet [class*="backdrop"],
+    [id*="print-sheet"] [class*="bar"],
+    [id*="print-sheet"] [class*="strip"],
+    [id*="print-sheet"] [class*="overlay"],
+    [id*="print-sheet"] [class*="mask"],
+    [class*="cv-sheet"] [class*="bar"],
+    [class*="cv-sheet"] [class*="strip"],
+    [class*="cv-sheet"] [class*="overlay"] {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Baslik metinlerinin koyu kutu altinda kalmasini engelle */
+    #nc-print-sheet h1, #nc-print-sheet h2, #nc-print-sheet h3, #nc-print-sheet h4,
+    [id*="print-sheet"] h1, [id*="print-sheet"] h2, [id*="print-sheet"] h3, [id*="print-sheet"] h4,
+    [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4 {
+      position: relative !important;
+      z-index: 3 !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      color: #26201b !important;
+      -webkit-text-fill-color: #26201b !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    /* Sol kolon ve sayfa zeminini A4 boyunca kesintisiz tamamla */
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="cv-sheet"] {
+      min-height: 278mm !important;
+      height: auto !important;
+      box-decoration-break: clone !important;
+      -webkit-box-decoration-break: clone !important;
+      background-color: #faf7f2 !important;
+    }
+
+    #nc-print-sheet aside,
+    #nc-print-sheet [class*="sidebar"],
+    #nc-print-sheet [class*="left"],
+    [id*="print-sheet"] aside,
+    [id*="print-sheet"] [class*="sidebar"],
+    [id*="print-sheet"] [class*="left"],
+    [class*="cv-sheet"] aside,
+    [class*="cv-sheet"] [class*="left"] {
+      background-color: #e9e2d5 !important;
+      min-height: 278mm !important;
+      box-decoration-break: clone !important;
+      -webkit-box-decoration-break: clone !important;
+    }
+  }
+</style>
 </body>
 </html>
 
