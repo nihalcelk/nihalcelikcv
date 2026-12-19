@@ -2655,22 +2655,58 @@
   btn.textContent = 'EN';
   document.body.appendChild(btn);
 
-  // TR -> EN metin sozlugu (birebir eslesen metinleri cevirir, geri donuste orijinali kullanir)
   const DICT = [
-    ['ANA SAYFA', 'HOME'],
-    ['HAKKIMDA', 'ABOUT'],
-    ['EĞİTİM', 'EDUCATION'],
-    ['DENEYİMLER', 'EXPERIENCE'],
-    ['PROJELER', 'PROJECTS'],
-    ['YETKİNLİKLER', 'SKILLS'],
-    ['İLETİŞİM', 'CONTACT'],
+    // Menu ve butonlar
+    ['Ana Sayfa', 'Home'],
     ['Hakkımda', 'About Me'],
     ['Eğitim', 'Education'],
-    ['Deneyimlerim', 'My Experience'],
-    ['Projelerim', 'My Projects'],
+    ['Deneyimler', 'Experience'],
+    ['Projeler', 'Projects'],
     ['Yetkinlikler', 'Skills'],
     ['İletişim', 'Contact'],
+    ['CV İndir', 'Download CV'],
+    ['CV İndir / Yazdır', 'Download / Print CV'],
+    ['Beni Keşfet ↓', 'Explore ↓'],
+    ['Beni Keşfet', 'Explore'],
+
+    // Ana sayfa (Hero)
+    ['Kişisel Portföyüme Hoş Geldiniz', 'Welcome to My Personal Portfolio'],
+    ['Sosyal Hizmet Öğrencisi', 'Social Work Student'],
+    ['İnsan, toplum ve değişim odağında bir yolculuk.', 'A journey focused on people, society, and change.'],
+    ['İnsan odaklı üretim ve iletişim', 'People-oriented creation and communication'],
+
+    // 01 - Hakkimda
+    ['01 — HAKKIMDA', '01 — ABOUT ME'],
+    ['“İletişim, empati ve planlı üretim birlikte güçlenir.”', '“Communication, empathy, and planned creation grow stronger together.”'],
+    ['İletişim, empati ve planlı üretim birlikte güçlenir.', 'Communication, empathy, and planned creation grow stronger together.'],
+    ['Akademik öğrenimi kulüp iletişimi, Yeşilay gönüllülüğü ve toplumsal farkındalık etkinlikleriyle destekliyorum.', 'I support my academic learning with student club communications, Green Crescent volunteering, and social awareness events.'],
+    ['İZÜ Sosyal Hizmet', 'IZU Social Work'],
+    ['İzü Sosyal Hizmet', 'IZU Social Work'],
+    ['Merhaba, ben Nihal Çelik. İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisiyim. İnsanları, toplumsal yapıyı ve sosyal değişim süreçlerini anlamaya yönelik bir öğrenme yolculuğu içerisindeyim.', 'Hello, I am Nihal Çelik, a Social Work student at Istanbul Sabahattin Zaim University. I am on a learning journey aimed at understanding people, social structures, and processes of social change.'],
+    ['Eğitim hayatım boyunca iletişim, ekip çalışması, organizasyon ve toplumsal farkındalık alanlarında kendimi geliştirmeyi önemsiyorum. Yeşilay gönüllülüğü, kulüp iletişimi ve akademik çalışmalarla saha bilincini güçlendiriyorum.', 'Throughout my education, I focus on improving myself in communication, teamwork, organization, and social awareness. I strengthen my field awareness through Green Crescent volunteering, student club communications, and academic work.'],
+    ['Sosyal Hizmet', 'Social Work'],
+    ['Yeşilay Gönüllülüğü', 'Green Crescent Volunteering'],
+    ['İletişim ve Koordinasyon', 'Communication & Coordination'],
+    ['Toplumsal Farkındalık', 'Social Awareness'],
+
+    // 02 - Egitim ve Sertifikalar
+    ['02 — EĞİTİM VE SERTİFİKALAR', '02 — EDUCATION & CERTIFICATES'],
     ['Sertifikalar', 'Certificates'],
+
+    // 03 - Deneyimler
+    ['03 — DENEYİMLER', '03 — EXPERIENCE'],
+    ['Deneyimlerim', 'My Experience'],
+    ['Öğrenmenin, sorumluluk almanın ve birlikte üretmenin değerine inanıyorum.', 'I believe in the value of learning, taking responsibility, and creating together.'],
+    ['İletişim Birimi Koordinatörlüğü', 'Communications Coordinator'],
+    ['Etkinlik ve Proje Katkıları', 'Event & Project Contributions'],
+    ['Bağımlılıkla mücadele, farkındalık çalışmaları ve gönüllü etkinlik süreçlerinde katkı.', 'Contributed to addiction prevention, awareness campaigns, and volunteer events.'],
+    ['Kulüp iletişim süreçleri, duyurular ve organizasyon koordinasyonu.', 'Student club communications, announcements, and event coordination.'],
+    ['Ortak üretim, planlama ve sunum süreçlerinden öne çıkan çalışmalar.', 'Highlights from collaborative production, planning, and presentation processes.'],
+
+    // 04 - Projelerim
+    ['04 — SEÇİLİ ÇALIŞMALAR', '04 — SELECTED WORKS'],
+    ['Projelerim', 'My Projects'],
+    ['Fikirleri araştırmaya, öğrenmeye ve üretmeye dönüştüren çalışmalar.', 'Works turning ideas into research, learning, and creation.'],
     ['TÜMÜ', 'ALL'],
     ['AKADEMİK ÇALIŞMALAR', 'ACADEMIC WORK'],
     ['DİJİTAL PROJELER', 'DIGITAL PROJECTS'],
@@ -2678,25 +2714,20 @@
     ['DİJİTAL PROJE', 'DIGITAL PROJECT'],
     ['AKADEMİK ÇALIŞMA', 'ACADEMIC WORK'],
     ['ORGANİZASYON', 'ORGANIZATION'],
-    ['Sosyal Hizmet Öğrencisi', 'Social Work Student'],
     ['Kişisel Portfolyo Sitesi', 'Personal Portfolio Website'],
     ['Araştırma ve Sunum Çalışması', 'Research & Presentation'],
     ['Etkinlik Koordinasyon Çalışması', 'Event Coordination'],
-    ['Yeşilay Gönüllülüğü', 'Green Crescent Volunteering'],
-    ['İletişim Birimi Koordinatörlüğü', 'Communications Coordinator'],
-    ['Etkinlik ve Proje Katkıları', 'Event & Project Contributions'],
-    ['CV İndir / Yazdır', 'Download / Print CV'],
-    ['Fikirleri araştırmaya, öğrenmeye ve üretmeye dönüştüren çalışmalar.', 'Works turning ideas into research, learning, and creation.'],
-    ['Öğrenmenin, sorumluluk almanın ve birlikte üretmenin değerine inanıyorum.', 'I believe in the value of learning, taking responsibility, and creating together.'],
     ['Git ve GitHub sayfaları üzerinde yayına alınan kişisel web vitrini.', 'Personal web portfolio published via Git and GitHub Pages.'],
     ['Ders ve araştırma kapsamında hazırlanan çalışmalar.', 'Academic works prepared as part of coursework and research.'],
-    ['Program akışı, iletişim ve ekip iş birliği süreçleri.', 'Program flow, communication, and team collaboration processes.'],
-    ['Bağımlılıkla mücadele, farkındalık çalışmaları ve gönüllü etkinlik süreçlerinde katkı.', 'Contributed to addiction prevention, awareness campaigns, and volunteer events.'],
-    ['Kulüp iletişim süreçleri, duyurular ve organizasyon koordinasyonu.', 'Student club communications, announcements, and event coordination.'],
-    ['Ortak üretim, planlama ve sunum süreçlerinden öne çıkan çalışmalar.', 'Highlights from collaborative production, planning, and presentation processes.'],
-    ['04 — SEÇİLİ ÇALIŞMALAR', '04 — SELECTED WORKS'],
-    ['03 — DENEYİMLER', '03 — EXPERIENCE']
+    ['Program akışı, iletişim ve ekip iş birliği süreçleri.', 'Program flow, communication, and team collaboration processes.']
   ];
+
+  // Buyuk/kucuk harf ve bosluk normalize edilmis sozluk
+  const MAP = new Map();
+  DICT.forEach(([tr, en]) => {
+    const key = tr.replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
+    MAP.set(key, en);
+  });
 
   const origMap = new WeakMap();
   let currentLang = localStorage.getItem('nc_lang') || 'tr';
@@ -2723,8 +2754,7 @@
     document.documentElement.lang = lang;
     btn.textContent = lang === 'tr' ? 'EN' : 'TR';
 
-    const nodes = getTextNodes();
-    nodes.forEach(node => {
+    getTextNodes().forEach(node => {
       if (!origMap.has(node)) {
         origMap.set(node, node.nodeValue);
       }
@@ -2733,10 +2763,11 @@
         node.nodeValue = orig;
         return;
       }
-      const trimmed = orig.trim();
-      const found = DICT.find(([tr]) => tr === trimmed);
-      if (found) {
-        node.nodeValue = orig.replace(trimmed, found[1]);
+      const norm = orig.replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
+      if (MAP.has(norm)) {
+        const leading = orig.match(/^\s*/)[0];
+        const trailing = orig.match(/\s*$/)[0];
+        node.nodeValue = leading + MAP.get(norm) + trailing;
       }
     });
   }
@@ -2752,6 +2783,7 @@
 </script>
 </body>
 </html>
+
 
 
 
