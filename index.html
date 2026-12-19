@@ -2556,8 +2556,37 @@
     display: none !important;
   }
 </style>
+<style id="nc-proj-detail-hide">
+  #projeler .card-link,
+  #projeler .detail-link,
+  #projeler .btn-detail,
+  #projeler a[href="#"],
+  #projeler button,
+  #projectsGrid a,
+  #projectsGrid button {
+    display: none !important;
+  }
+</style>
+<script id="nc-proj-detail-clean">
+(function () {
+  function removeDetailLinks() {
+    const root = document.querySelector('#projeler');
+    if (!root) return;
+    root.querySelectorAll('a, button, span, div').forEach(el => {
+      if (el.children.length === 0 && /detaylar[ıi]\s*i̇?ncele/i.test(el.textContent || '')) {
+        el.remove();
+      }
+    });
+  }
+  removeDetailLinks();
+  window.addEventListener('DOMContentLoaded', removeDetailLinks);
+  const obs = new MutationObserver(removeDetailLinks);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
+
 
 
 
