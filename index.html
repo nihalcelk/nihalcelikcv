@@ -3167,6 +3167,89 @@
     }
   }
 </style>
+<style id="nc-mobile-fix-v2">
+  @media (max-width: 768px) {
+    /* 1) Ust krem bar: N.C. ve Menu kontrastini netlestir */
+    header,
+    .site-header,
+    .topbar,
+    .navbar {
+      background: #241e19 !important;
+      border-bottom: 1px solid rgba(212, 175, 106, 0.25) !important;
+      z-index: 100 !important;
+    }
+    header a,
+    header button,
+    .site-header a,
+    .site-header button,
+    .navbar a,
+    .navbar button {
+      color: #f3ead8 !important;
+      opacity: 1 !important;
+    }
+
+    /* 2) Nihal Celik basliginin ustune binen dekoratif kose cizgisini ayir */
+    #anasayfa [class*="corner"],
+    #anasayfa [class*="bracket"],
+    #anasayfa [class*="frame-line"],
+    #anasayfa .hero-corner,
+    #anasayfa .hero-accent {
+      display: none !important;
+    }
+    #anasayfa h1,
+    #anasayfa .hero-title {
+      position: relative !important;
+      z-index: 2 !important;
+      margin-top: 8px !important;
+    }
+
+    /* 3) Foto cercevesinde yuz kesilmesini onle */
+    #anasayfa .hero-photo,
+    #anasayfa .profile-photo,
+    #anasayfa .photo-frame,
+    #anasayfa .portrait-frame,
+    #anasayfa [class*="photo-box"],
+    #anasayfa [class*="portrait"],
+    #anasayfa [class*="frame"] {
+      max-width: 280px !important;
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: auto !important;
+      overflow: hidden !important;
+      padding: 10px !important;
+      margin: 20px auto 12px !important;
+      background: rgba(36, 30, 25, 0.9) !important;
+      border: 1px solid rgba(212, 175, 106, 0.4) !important;
+      border-radius: 14px !important;
+      box-sizing: border-box !important;
+    }
+
+    #anasayfa img,
+    .hero img,
+    .hero-photo img,
+    .profile-photo img,
+    [class*="hero"] img,
+    [class*="photo"] img,
+    [class*="frame"] img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      aspect-ratio: 3 / 4 !important;
+      object-fit: cover !important;
+      object-position: 50% 15% !important;
+      border-radius: 10px !important;
+      display: block !important;
+    }
+
+    /* 4) EN butonunu foto cercevesinden uzaklastir */
+    #nc-lang-btn {
+      right: 14px !important;
+      bottom: 76px !important;
+      z-index: 2147483647 !important;
+    }
+  }
+</style>
 </body>
 </html>
 
