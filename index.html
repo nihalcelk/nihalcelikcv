@@ -2144,7 +2144,7 @@
   })();
 </script>
 <style id="nc-tab-print-fix">
-  /* Sekme (SPA) modu: URL'de #tumu veya yazdırma yoksa tek bölüm göster */
+  /* Sekme (SPA) modu */
   body.nc-tab-mode section[id],
   body.nc-tab-mode #sertifikalar-grid-wrap {
     display: none !important;
@@ -2164,61 +2164,148 @@
     padding-bottom: 3px;
   }
 
-  /* Tek sayfa (A4) CV yazdırma düzeni */
+  /* Ekranda ozel CV yazdirma kagidini gizle */
+  #nc-print-sheet {
+    display: none;
+  }
+
+  /* Tek sayfa (A4) CV yazdirma duzeni */
   @media print {
     @page {
       size: A4 portrait;
-      margin: 8mm 10mm;
+      margin: 9mm 11mm;
     }
     html, body {
+      margin: 0 !important;
+      padding: 0 !important;
       background: #ffffff !important;
-      color: #111111 !important;
-      font-size: 8.6pt !important;
-      line-height: 1.28 !important;
-      width: 100% !important;
-      height: auto !important;
-      overflow: visible !important;
+      color: #181818 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
-    header, nav, footer,
-    #scrollTopBtn, #detailModal, #ncCleanController,
-    .filter-bar, button, .btn, .scroll-down {
+    /* Web sitesindeki tum katmanlari gizle */
+    body > *:not(#nc-print-sheet) {
       display: none !important;
     }
-    body.nc-tab-mode section[id],
-    body.nc-tab-mode #sertifikalar-grid-wrap,
-    section[id], #sertifikalar-grid-wrap {
+
+    #nc-print-sheet {
       display: block !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      position: static !important;
-      transform: none !important;
-      min-height: 0 !important;
-      height: auto !important;
-      margin: 0 0 6px 0 !important;
-      padding: 2px 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      border: none !important;
+      width: 100% !important;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #181818;
+      font-size: 9pt;
+      line-height: 1.35;
+    }
+    .nc-cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 2px solid #8c6d3f;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+    }
+    .nc-cv-name {
+      margin: 0;
+      font-size: 18pt;
+      letter-spacing: 0.4px;
+      color: #111;
+    }
+    .nc-cv-role {
+      margin: 2px 0 4px 0;
+      font-size: 10pt;
+      color: #6b522c;
+      font-weight: 600;
+    }
+    .nc-cv-meta {
+      font-size: 8.3pt;
+      color: #444;
+    }
+    .nc-cv-photo {
+      width: 68px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #c9b289;
+      flex-shrink: 0;
+    }
+    .nc-cv-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.55fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .nc-cv-sec {
+      margin-bottom: 8px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    h1 { font-size: 16pt !important; margin: 0 0 2px 0 !important; color: #000 !important; }
-    h2 { font-size: 11pt !important; margin: 6px 0 3px 0 !important; color: #111 !important; border-bottom: 1px solid #bbb; }
-    h3 { font-size: 9.5pt !important; margin: 3px 0 1px 0 !important; color: #000 !important; }
-    p, li, span, a { color: #111 !important; }
-    #cards-grid, #projectsGrid, .cards-grid {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 6px !important;
+    .nc-cv-sec h2 {
+      margin: 0 0 4px 0;
+      font-size: 9.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #6b522c;
+      border-bottom: 1px solid #dfd3bc;
+      padding-bottom: 2px;
     }
-    img {
-      max-width: 78px !important;
-      max-height: 96px !important;
-      object-fit: cover !important;
-      border-radius: 4px !important;
+    .nc-cv-sec p, .nc-cv-sec li {
+      margin: 0 0 3px 0;
+      font-size: 8.5pt;
+      color: #222;
+    }
+    .nc-cv-sec ul {
+      margin: 0;
+      padding-left: 14px;
+    }
+    .nc-cv-item-title {
+      font-weight: 600;
+      color: #111;
     }
   }
 </style>
+
+<div id="nc-print-sheet" aria-hidden="true">
+  <div class="nc-cv-header">
+    <div>
+      <h1 class="nc-cv-name" id="ncCvName">Nihal Çelik</h1>
+      <div class="nc-cv-role" id="ncCvRole">Sosyal Hizmet Öğrencisi</div>
+      <div class="nc-cv-meta" id="ncCvMeta">Esenyurt, İstanbul • nihalcelk.github.io/nihalcelikcv</div>
+    </div>
+    <img class="nc-cv-photo" id="ncCvPhoto" src="profil.jpg" alt="Nihal Çelik" />
+  </div>
+  <div class="nc-cv-grid">
+    <div>
+      <div class="nc-cv-sec">
+        <h2>Hakkımda</h2>
+        <p id="ncCvAbout"></p>
+      </div>
+      <div class="nc-cv-sec">
+        <h2>Eğitim</h2>
+        <ul id="ncCvEducation"></ul>
+      </div>
+      <div class="nc-cv-sec">
+        <h2>Yetkinlikler</h2>
+        <ul id="ncCvSkills"></ul>
+      </div>
+      <div class="nc-cv-sec">
+        <h2>İletişim</h2>
+        <ul id="ncCvContact"></ul>
+      </div>
+    </div>
+    <div>
+      <div class="nc-cv-sec">
+        <h2>Deneyimler</h2>
+        <ul id="ncCvExperience"></ul>
+      </div>
+      <div class="nc-cv-sec">
+        <h2>Projeler &amp; Gönüllülük</h2>
+        <ul id="ncCvProjects"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script id="nc-tab-print-script">
 (function () {
   if (window.__ncTabPrintInit) return;
@@ -2226,7 +2313,6 @@
 
   const targets = Array.from(document.querySelectorAll('section[id], #sertifikalar-grid-wrap'));
   const navLinks = Array.from(document.querySelectorAll('header a[href^="#"], nav a[href^="#"]'));
-  if (!targets.length) return;
 
   function normalizeId(hashOrHref) {
     if (!hashOrHref) return '';
@@ -2268,15 +2354,52 @@
   });
 
   window.addEventListener('hashchange', () => activateTab(normalizeId(location.hash), false));
-
   const startId = normalizeId(location.hash);
-  if (startId && startId !== 'anasayfa') {
-    activateTab(startId, false);
+  if (startId && startId !== 'anasayfa') activateTab(startId, false);
+
+  function collectLines(selector, limit) {
+    const root = document.querySelector(selector);
+    if (!root) return [];
+    const items = Array.from(root.querySelectorAll('li, article, .card, .timeline-item, .project-card'));
+    const out = [];
+    for (const el of items) {
+      const txt = el.innerText.replace(/\s+/g, ' ').trim();
+      if (txt && txt.length > 8 && !out.includes(txt)) {
+        out.push(txt.slice(0, 180));
+      }
+      if (out.length >= limit) break;
+    }
+    if (!out.length) {
+      const txt = root.innerText.replace(/\s+/g, ' ').trim();
+      if (txt) out.push(txt.slice(0, 320));
+    }
+    return out;
   }
+
+  function fillList(ulId, lines) {
+    const ul = document.getElementById(ulId);
+    if (!ul || !lines.length) return;
+    ul.innerHTML = lines.map(t => '<li>' + t.replace(/</g, '&lt;') + '</li>').join('');
+  }
+
+  function preparePrintSheet() {
+    const aboutLines = collectLines('#hakkimda', 2);
+    if (aboutLines.length) {
+      document.getElementById('ncCvAbout').textContent = aboutLines.join(' ');
+    }
+    fillList('ncCvEducation', collectLines('#egitim', 4));
+    fillList('ncCvExperience', collectLines('#deneyimler', 5));
+    fillList('ncCvProjects', collectLines('#projeler, #sertifikalar-grid-wrap', 5));
+    fillList('ncCvSkills', collectLines('#yetenekler', 6));
+    fillList('ncCvContact', collectLines('#iletisim', 4));
+  }
+
+  window.addEventListener('beforeprint', preparePrintSheet);
 })();
 </script>
 </body>
 </html>
+
 
 
 
