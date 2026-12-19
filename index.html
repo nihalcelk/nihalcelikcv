@@ -2143,8 +2143,141 @@
     onScroll();
   })();
 </script>
+<style id="nc-tab-print-fix">
+  /* Sekme (SPA) modu: URL'de #tumu veya yazdırma yoksa tek bölüm göster */
+  body.nc-tab-mode section[id],
+  body.nc-tab-mode #sertifikalar-grid-wrap {
+    display: none !important;
+  }
+  body.nc-tab-mode section[id].nc-active-tab,
+  body.nc-tab-mode #sertifikalar-grid-wrap.nc-active-tab {
+    display: block !important;
+    animation: ncFadeIn 0.25s ease;
+  }
+  @keyframes ncFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  nav a.nc-active-link {
+    color: #d4af6a !important;
+    border-bottom: 1px solid #d4af6a;
+    padding-bottom: 3px;
+  }
+
+  /* Tek sayfa (A4) CV yazdırma düzeni */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 8mm 10mm;
+    }
+    html, body {
+      background: #ffffff !important;
+      color: #111111 !important;
+      font-size: 8.6pt !important;
+      line-height: 1.28 !important;
+      width: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    header, nav, footer,
+    #scrollTopBtn, #detailModal, #ncCleanController,
+    .filter-bar, button, .btn, .scroll-down {
+      display: none !important;
+    }
+    body.nc-tab-mode section[id],
+    body.nc-tab-mode #sertifikalar-grid-wrap,
+    section[id], #sertifikalar-grid-wrap {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      position: static !important;
+      transform: none !important;
+      min-height: 0 !important;
+      height: auto !important;
+      margin: 0 0 6px 0 !important;
+      padding: 2px 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    h1 { font-size: 16pt !important; margin: 0 0 2px 0 !important; color: #000 !important; }
+    h2 { font-size: 11pt !important; margin: 6px 0 3px 0 !important; color: #111 !important; border-bottom: 1px solid #bbb; }
+    h3 { font-size: 9.5pt !important; margin: 3px 0 1px 0 !important; color: #000 !important; }
+    p, li, span, a { color: #111 !important; }
+    #cards-grid, #projectsGrid, .cards-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+    }
+    img {
+      max-width: 78px !important;
+      max-height: 96px !important;
+      object-fit: cover !important;
+      border-radius: 4px !important;
+    }
+  }
+</style>
+<script id="nc-tab-print-script">
+(function () {
+  if (window.__ncTabPrintInit) return;
+  window.__ncTabPrintInit = true;
+
+  const targets = Array.from(document.querySelectorAll('section[id], #sertifikalar-grid-wrap'));
+  const navLinks = Array.from(document.querySelectorAll('header a[href^="#"], nav a[href^="#"]'));
+  if (!targets.length) return;
+
+  function normalizeId(hashOrHref) {
+    if (!hashOrHref) return '';
+    const idx = hashOrHref.indexOf('#');
+    return idx >= 0 ? hashOrHref.slice(idx + 1).toLowerCase() : '';
+  }
+
+  function activateTab(id, pushHash) {
+    const cleanId = (id || '').toLowerCase();
+    if (!cleanId || cleanId === 'anasayfa' || cleanId === 'top') {
+      document.body.classList.remove('nc-tab-mode');
+      targets.forEach(el => el.classList.remove('nc-active-tab'));
+      navLinks.forEach(a => a.classList.toggle('nc-active-link', normalizeId(a.getAttribute('href')) === cleanId));
+      if (pushHash) history.replaceState(null, '', '#anasayfa');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const matched = targets.filter(el => el.id.toLowerCase() === cleanId || (cleanId === 'sertifikalar' && el.id === 'sertifikalar-grid-wrap'));
+    if (!matched.length) return;
+
+    document.body.classList.add('nc-tab-mode');
+    targets.forEach(el => el.classList.toggle('nc-active-tab', matched.includes(el)));
+    navLinks.forEach(a => a.classList.toggle('nc-active-link', normalizeId(a.getAttribute('href')) === cleanId));
+
+    if (pushHash) history.pushState(null, '', '#' + cleanId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function (e) {
+      const id = normalizeId(this.getAttribute('href'));
+      if (!id) return;
+      if (id === 'anasayfa' || id === 'top' || targets.some(el => el.id.toLowerCase() === id || (id === 'sertifikalar' && el.id === 'sertifikalar-grid-wrap'))) {
+        e.preventDefault();
+        activateTab(id, true);
+      }
+    });
+  });
+
+  window.addEventListener('hashchange', () => activateTab(normalizeId(location.hash), false));
+
+  const startId = normalizeId(location.hash);
+  if (startId && startId !== 'anasayfa') {
+    activateTab(startId, false);
+  }
+})();
+</script>
 </body>
 </html>
+
 
 
 
