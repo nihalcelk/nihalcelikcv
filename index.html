@@ -2171,9 +2171,7 @@
     padding-bottom: 3px;
   }
 
-  #nc-print-sheet {
-    display: none;
-  }
+  #nc-print-sheet { display: none; }
 
   @media print {
     @page {
@@ -2196,7 +2194,7 @@
 
     #nc-print-sheet {
       display: grid !important;
-      grid-template-columns: 66mm 1fr;
+      grid-template-columns: 65mm 1fr;
       width: 210mm;
       height: 296mm;
       box-sizing: border-box;
@@ -2205,42 +2203,46 @@
       page-break-after: avoid !important;
       break-after: avoid !important;
     }
+    #nc-print-sheet * {
+      box-shadow: none !important;
+      background-image: none !important;
+    }
 
-    /* Sol sutun */
     .nc-cv-side {
-      background: #d8dee0;
-      padding: 11mm 6.5mm 9mm 6.5mm;
+      background: #d8dee0 !important;
+      padding: 9mm 6mm 7mm 6mm;
       color: #2b3336;
       display: flex;
       flex-direction: column;
-      gap: 5.5mm;
+      gap: 4.5mm;
     }
     .nc-cv-avatar-wrap {
       display: flex;
       justify-content: center;
     }
     .nc-cv-avatar {
-      width: 34mm;
-      height: 34mm;
+      width: 35mm;
+      height: 35mm;
       border-radius: 50%;
       object-fit: cover;
-      object-position: top center;
+      object-position: 50% 18%;
       border: 3px solid #f4f1ea;
+      display: block;
     }
     .nc-cv-side h2 {
       margin: 0 0 2mm 0;
-      font-size: 9pt;
-      letter-spacing: 1px;
+      font-size: 8.8pt;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: #3a464a;
       border-bottom: 1px solid #9aa6aa;
-      padding-bottom: 1.2mm;
+      padding-bottom: 1mm;
     }
     .nc-cv-side p,
     .nc-cv-side li {
-      margin: 0 0 1.6mm 0;
-      font-size: 7.7pt;
-      line-height: 1.38;
+      margin: 0 0 1.4mm 0;
+      font-size: 7.4pt;
+      line-height: 1.33;
       color: #2b3336;
     }
     .nc-cv-side ul {
@@ -2249,95 +2251,100 @@
       padding: 0;
     }
     .nc-cv-edu-item {
-      margin-bottom: 2.6mm !important;
+      margin-bottom: 2.2mm !important;
     }
     .nc-cv-edu-date {
       font-weight: 700;
-      font-size: 7.6pt;
+      font-size: 7.4pt;
       color: #222a2d;
       text-decoration: underline;
       display: block;
     }
 
-    /* Sag sutun */
     .nc-cv-main {
-      background: #faf8f5;
+      background: #faf8f5 !important;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
     .nc-cv-banner {
-      background: #cfd7d9;
-      padding: 10.5mm 9mm 8.5mm 9mm;
+      background: #cfd7d9 !important;
+      padding: 8.5mm 8mm 7mm 8mm;
       border-bottom: 3px solid #c5b8a5;
     }
     .nc-cv-name {
       margin: 0;
-      font-size: 20pt;
+      font-size: 19pt;
       font-weight: 600;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: #3a464a;
       line-height: 1.1;
     }
     .nc-cv-role {
-      margin: 2mm 0 0 0;
-      font-size: 10.8pt;
+      margin: 1.5mm 0 0 0;
+      font-size: 10pt;
       color: #556266;
-      font-weight: 400;
     }
     .nc-cv-body {
-      padding: 7mm 9mm 8mm 9mm;
+      padding: 5.5mm 8mm 6mm 8mm;
       display: flex;
       flex-direction: column;
-      gap: 5.2mm;
+      gap: 4mm;
     }
-    .nc-cv-main h2 {
-      margin: 0 0 2.5mm 0;
-      font-size: 9.8pt;
-      letter-spacing: 1px;
+    .nc-cv-body > section {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .nc-cv-body h2 {
+      margin: 0 0 2mm 0;
+      font-size: 9.2pt;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: #3a464a;
       border-bottom: 1px solid #d5cec2;
-      padding-bottom: 1.2mm;
+      padding-bottom: 1mm;
     }
     .nc-cv-exp-item {
-      margin-bottom: 3mm;
+      margin-bottom: 2.2mm;
     }
     .nc-cv-exp-title {
       font-weight: 700;
-      font-size: 8.6pt;
+      font-size: 8.2pt;
       color: #222a2d;
       text-decoration: underline;
     }
-    .nc-cv-main ul {
-      margin: 1mm 0 0 0;
-      padding-left: 4.5mm;
+    .nc-cv-body ul {
+      margin: 0.8mm 0 0 0;
+      padding-left: 4mm;
     }
-    .nc-cv-main li {
-      font-size: 7.8pt;
-      line-height: 1.36;
+    .nc-cv-body li {
+      font-size: 7.4pt;
+      line-height: 1.3;
       color: #2c3538;
-      margin-bottom: 1mm;
+      margin-bottom: 0.9mm;
     }
     .nc-cv-skill-row {
       display: grid;
-      grid-template-columns: 98px 1fr;
+      grid-template-columns: 108px 1fr;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 2.1mm;
-      font-size: 7.9pt;
+      gap: 7px;
+      margin-bottom: 1.5mm;
+      font-size: 7.5pt;
       color: #2c3538;
     }
     .nc-cv-bar {
-      height: 6px;
-      background: #dfe4e6;
+      height: 5.5px;
+      background: #dfe4e6 !important;
       border-radius: 3px;
       overflow: hidden;
     }
     .nc-cv-bar > i {
       display: block;
       height: 100%;
-      background: #6c7b7f;
+      background: #6c7b7f !important;
     }
   }
 </style>
@@ -2440,7 +2447,7 @@
   const startId = normalizeId(location.hash);
   if (startId && startId !== 'anasayfa') activateTab(startId, false);
 
-  const NOISE_RE = /(ayrıntıları görüntüle|belgeyi görüntüle|önizle|ziyaretiniz için teşekkür ederim|cv indir\s*\/\s*yazdır|kişisel portföy|esenyurt|0[1-6]\s*[—-]\s*(hakkımda|eğitim|deneyimler|projeler|yetkinlikler|iletişim))/gi;
+  const NOISE_RE = /(ayrıntıları görüntüle|belgeyi görüntüle|önizle|kartı görüntüle|ziyaretiniz için teşekkür ederim|cv indir\s*\/\s*yazdır|kişisel portföy|esenyurt|0[1-6]\s*[—-]\s*(hakkımda|eğitim|deneyimler|projeler|yetkinlikler|iletişim))/gi;
 
   function cleanText(str) {
     return (str || '')
@@ -2459,16 +2466,14 @@
   }
 
   function preparePrintSheet() {
-    // Tekrar doldurmadan once temizle (cift kopya riskini sifirlar)
-    const sheet = document.getElementById('nc-print-sheet');
-    if (!sheet) return;
-
+    // Hakkinda
     const aboutEl = document.querySelector('#hakkimda p, #hakkimda');
     let about = aboutEl ? dedupeWords(cleanText(aboutEl.textContent)) : '';
-    about = about.replace(/^hakkımda\s*/i, '').slice(0, 240);
+    about = about.replace(/^hakkımda\s*/i, '').slice(0, 220);
     document.getElementById('ncCvAbout').textContent =
       about || 'İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisi; iletişim koordinasyonu ve toplumsal farkındalık çalışmaları yürütmektedir.';
 
+    // Iletisim
     const contactRoot = document.querySelector('#iletisim');
     const cLines = [];
     if (contactRoot) {
@@ -2483,33 +2488,47 @@
     }
     document.getElementById('ncCvContact').innerHTML = cLines.map(x => '<li>' + esc(x) + '</li>').join('');
 
+    // Egitim (sadece gercek okul/lisans kayitlari)
     const eduRoot = document.querySelector('#egitim');
-    const eduCards = eduRoot ? Array.from(eduRoot.querySelectorAll('article, .card, li')).slice(0, 2) : [];
-    const eduHtml = eduCards.map(el => {
-      const h = el.querySelector('h3, h4, strong');
-      const title = dedupeWords(cleanText(h ? h.textContent : ''));
-      const sub = dedupeWords(cleanText(el.textContent)).replace(title, '').slice(0, 90);
-      return '<li class="nc-cv-edu-item"><span class="nc-cv-edu-date">' + esc(title || 'Lisans Eğitimi') + '</span><span>' + esc(sub) + '</span></li>';
-    }).join('');
-    document.getElementById('ncCvEducation').innerHTML =
-      eduHtml || '<li class="nc-cv-edu-item"><span class="nc-cv-edu-date">2024 - Devam</span><span>İÜZ / Sosyal Hizmet</span></li>';
+    const eduItems = [];
+    if (eduRoot) {
+      const candidates = Array.from(eduRoot.querySelectorAll('article, .card, li, .timeline-item'));
+      for (const el of candidates) {
+        const txt = dedupeWords(cleanText(el.textContent));
+        if (!txt || /sertifika|belgesi|kartı|dijital üniversite/i.test(txt)) continue;
+        if (/üniversite|lisans|lise|fakülte|bölüm/i.test(txt)) {
+          const h = el.querySelector('h3, h4, strong');
+          const title = dedupeWords(cleanText(h ? h.textContent : ''));
+          const sub = txt.replace(title, '').slice(0, 80);
+          eduItems.push('<li class="nc-cv-edu-item"><span class="nc-cv-edu-date">' + esc(title || 'Lisans Eğitimi') + '</span><span>' + esc(sub) + '</span></li>');
+        }
+        if (eduItems.length >= 2) break;
+      }
+    }
+    if (!eduItems.length) {
+      eduItems.push('<li class="nc-cv-edu-item"><span class="nc-cv-edu-date">2024 - Devam</span><span>İstanbul Sabahattin Zaim Üniversitesi — Sosyal Hizmet (Lisans)</span></li>');
+    }
+    document.getElementById('ncCvEducation').innerHTML = eduItems.join('');
 
+    // Deneyim
     const expRoot = document.querySelector('#deneyimler');
     const expCards = expRoot ? Array.from(expRoot.querySelectorAll('article, .card, li')).slice(0, 3) : [];
     document.getElementById('ncCvExperience').innerHTML = expCards.map(el => {
       const h = el.querySelector('h3, h4, strong');
       const title = dedupeWords(cleanText(h ? h.textContent : ''));
-      const body = dedupeWords(cleanText(el.textContent)).replace(title, '').slice(0, 140);
+      const body = dedupeWords(cleanText(el.textContent)).replace(title, '').slice(0, 130);
       return '<div class="nc-cv-exp-item"><div class="nc-cv-exp-title">' + esc(title) + '</div><ul><li>' + esc(body) + '</li></ul></div>';
     }).join('');
 
+    // Sertifikalar & Programlar (6 maddeye kadar temiz liste)
     const certRoot = document.querySelector('#sertifikalar-grid-wrap');
-    const certCards = certRoot ? Array.from(certRoot.querySelectorAll('article, .card, .cert-card, li')).slice(0, 4) : [];
+    const certCards = certRoot ? Array.from(certRoot.querySelectorAll('article, .card, .cert-card, li')).slice(0, 6) : [];
     document.getElementById('ncCvCerts').innerHTML = certCards.map(el => {
-      const txt = dedupeWords(cleanText(el.textContent)).slice(0, 115);
+      const txt = dedupeWords(cleanText(el.textContent)).slice(0, 110);
       return '<li>' + esc(txt) + '</li>';
     }).join('');
 
+    // Beceriler
     const skillRoot = document.querySelector('#yetenekler');
     const rawSkills = skillRoot ? Array.from(skillRoot.querySelectorAll('span, li, button, h3, h4')) : [];
     const skills = [];
@@ -2531,6 +2550,7 @@
 </script>
 </body>
 </html>
+
 
 
 
