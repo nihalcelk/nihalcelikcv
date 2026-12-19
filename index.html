@@ -3387,6 +3387,98 @@
     }
   }
 </style>
+<style id="nc-print-fix-v2">
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
+    }
+
+    html, body {
+      width: 196mm !important;
+      min-height: 282mm !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #f6f2ea !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* CV kapsayicisini tam A4 yuksekligine yay ve alt renklendirmeyi tamamla */
+    #nc-print-sheet,
+    [id*="print"],
+    [class*="print"],
+    [class*="cv-"],
+    [class*="resume"] {
+      min-height: 280mm !important;
+      box-sizing: border-box !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Sol kolon / sidebar alt boslugunu doldur */
+    [class*="sidebar"],
+    [class*="left-col"],
+    [class*="cv-left"],
+    aside {
+      min-height: 280mm !important;
+      background-color: #e6dfd3 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Sag sutundaki koyu dikdortgen bloklari / maskeleri tamamen kaldir */
+    [class*="print"] *::before,
+    [class*="print"] *::after,
+    [id*="print"] *::before,
+    [id*="print"] *::after,
+    [class*="cv-"] *::before,
+    [class*="cv-"] *::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    [class*="print"] h1,
+    [class*="print"] h2,
+    [class*="print"] h3,
+    [class*="print"] h4,
+    [id*="print"] h1,
+    [id*="print"] h2,
+    [id*="print"] h3,
+    [id*="print"] h4,
+    [class*="cv-"] h2,
+    [class*="cv-"] h3,
+    [class*="section-title"],
+    [class*="sec-title"] {
+      position: relative !important;
+      z-index: 2 !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
+      color: #2f2822 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      border-bottom: 1.5px solid #b89452 !important;
+      padding: 2px 0 3px 0 !important;
+      margin: 8px 0 5px 0 !important;
+    }
+
+    /* Koyu arka planli bos blok/bar elemanlarini gizle */
+    [class*="print"] [style*="background: #2"],
+    [class*="print"] [style*="background:#2"],
+    [class*="print"] [style*="background: rgb(47"],
+    [class*="print"] [style*="background-color: #2"],
+    [class*="print"] [style*="background-color:#2"],
+    [class*="print"] .bar-bg,
+    [class*="print"] .overlay,
+    [class*="print"] .mask {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+  }
+</style>
 </body>
 </html>
 
