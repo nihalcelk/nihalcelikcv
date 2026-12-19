@@ -3628,6 +3628,25 @@
     }
   }
 </style>
+<style id="nc-print-final-polish">
+  @media print {
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="cv-sheet"],
+    .resume-sheet {
+      background: linear-gradient(90deg, #e6dfd3 0%, #e6dfd3 34%, #faf7f2 34%, #faf7f2 100%) !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    #nc-print-sheet [class*="header"],
+    [class*="cv-sheet"] [class*="header"],
+    .resume-sheet [class*="header"] {
+      background-color: #ebe4d6 !important;
+      border-bottom: 1.5px solid #c6a667 !important;
+    }
+  }
+</style>
 </body>
 </html>
 
