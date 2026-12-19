@@ -2615,8 +2615,144 @@
   new MutationObserver(applyProjelerCleanup).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
+<style id="nc-lang-toggle-css">
+  #nc-lang-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 76px;
+    z-index: 9999;
+    background: #2f2822;
+    color: #d4af6a;
+    border: 1px solid #d4af6a;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  #nc-lang-btn:hover {
+    background: #d4af6a;
+    color: #2f2822;
+    transform: translateY(-1px);
+  }
+  @media print {
+    #nc-lang-btn { display: none !important; }
+  }
+</style>
+
+<script id="nc-lang-toggle-js">
+(function () {
+  if (document.getElementById('nc-lang-btn')) return;
+
+  const btn = document.createElement('button');
+  btn.id = 'nc-lang-btn';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Dili değiştir / Switch language');
+  btn.textContent = 'EN';
+  document.body.appendChild(btn);
+
+  // TR -> EN metin sozlugu (birebir eslesen metinleri cevirir, geri donuste orijinali kullanir)
+  const DICT = [
+    ['ANA SAYFA', 'HOME'],
+    ['HAKKIMDA', 'ABOUT'],
+    ['EĞİTİM', 'EDUCATION'],
+    ['DENEYİMLER', 'EXPERIENCE'],
+    ['PROJELER', 'PROJECTS'],
+    ['YETKİNLİKLER', 'SKILLS'],
+    ['İLETİŞİM', 'CONTACT'],
+    ['Hakkımda', 'About Me'],
+    ['Eğitim', 'Education'],
+    ['Deneyimlerim', 'My Experience'],
+    ['Projelerim', 'My Projects'],
+    ['Yetkinlikler', 'Skills'],
+    ['İletişim', 'Contact'],
+    ['Sertifikalar', 'Certificates'],
+    ['TÜMÜ', 'ALL'],
+    ['AKADEMİK ÇALIŞMALAR', 'ACADEMIC WORK'],
+    ['DİJİTAL PROJELER', 'DIGITAL PROJECTS'],
+    ['ORGANİZASYON VE ETKİNLİK', 'ORGANIZATION & EVENTS'],
+    ['DİJİTAL PROJE', 'DIGITAL PROJECT'],
+    ['AKADEMİK ÇALIŞMA', 'ACADEMIC WORK'],
+    ['ORGANİZASYON', 'ORGANIZATION'],
+    ['Sosyal Hizmet Öğrencisi', 'Social Work Student'],
+    ['Kişisel Portfolyo Sitesi', 'Personal Portfolio Website'],
+    ['Araştırma ve Sunum Çalışması', 'Research & Presentation'],
+    ['Etkinlik Koordinasyon Çalışması', 'Event Coordination'],
+    ['Yeşilay Gönüllülüğü', 'Green Crescent Volunteering'],
+    ['İletişim Birimi Koordinatörlüğü', 'Communications Coordinator'],
+    ['Etkinlik ve Proje Katkıları', 'Event & Project Contributions'],
+    ['CV İndir / Yazdır', 'Download / Print CV'],
+    ['Fikirleri araştırmaya, öğrenmeye ve üretmeye dönüştüren çalışmalar.', 'Works turning ideas into research, learning, and creation.'],
+    ['Öğrenmenin, sorumluluk almanın ve birlikte üretmenin değerine inanıyorum.', 'I believe in the value of learning, taking responsibility, and creating together.'],
+    ['Git ve GitHub sayfaları üzerinde yayına alınan kişisel web vitrini.', 'Personal web portfolio published via Git and GitHub Pages.'],
+    ['Ders ve araştırma kapsamında hazırlanan çalışmalar.', 'Academic works prepared as part of coursework and research.'],
+    ['Program akışı, iletişim ve ekip iş birliği süreçleri.', 'Program flow, communication, and team collaboration processes.'],
+    ['Bağımlılıkla mücadele, farkındalık çalışmaları ve gönüllü etkinlik süreçlerinde katkı.', 'Contributed to addiction prevention, awareness campaigns, and volunteer events.'],
+    ['Kulüp iletişim süreçleri, duyurular ve organizasyon koordinasyonu.', 'Student club communications, announcements, and event coordination.'],
+    ['Ortak üretim, planlama ve sunum süreçlerinden öne çıkan çalışmalar.', 'Highlights from collaborative production, planning, and presentation processes.'],
+    ['04 — SEÇİLİ ÇALIŞMALAR', '04 — SELECTED WORKS'],
+    ['03 — DENEYİMLER', '03 — EXPERIENCE']
+  ];
+
+  const origMap = new WeakMap();
+  let currentLang = localStorage.getItem('nc_lang') || 'tr';
+
+  function getTextNodes() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.parentElement) return NodeFilter.FILTER_REJECT;
+        const tag = node.parentElement.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || node.parentElement.id === 'nc-lang-btn') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    return nodes;
+  }
+
+  function applyLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('nc_lang', lang);
+    document.documentElement.lang = lang;
+    btn.textContent = lang === 'tr' ? 'EN' : 'TR';
+
+    const nodes = getTextNodes();
+    nodes.forEach(node => {
+      if (!origMap.has(node)) {
+        origMap.set(node, node.nodeValue);
+      }
+      const orig = origMap.get(node);
+      if (lang === 'tr') {
+        node.nodeValue = orig;
+        return;
+      }
+      const trimmed = orig.trim();
+      const found = DICT.find(([tr]) => tr === trimmed);
+      if (found) {
+        node.nodeValue = orig.replace(trimmed, found[1]);
+      }
+    });
+  }
+
+  btn.addEventListener('click', () => {
+    applyLang(currentLang === 'tr' ? 'en' : 'tr');
+  });
+
+  if (currentLang === 'en') {
+    applyLang('en');
+  }
+})();
+</script>
 </body>
 </html>
+
 
 
 
