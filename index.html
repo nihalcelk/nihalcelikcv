@@ -3647,6 +3647,50 @@
     }
   }
 </style>
+<style id="nc-ios-single-page-lock">
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 4mm;
+    }
+
+    html, body {
+      height: 286mm !important;
+      max-height: 286mm !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="cv-sheet"],
+    .resume-sheet {
+      height: 284mm !important;
+      max-height: 284mm !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+
+    #nc-print-sheet aside,
+    #nc-print-sheet [class*="sidebar"],
+    #nc-print-sheet [class*="left"],
+    [id*="print-sheet"] aside,
+    [id*="print-sheet"] [class*="sidebar"],
+    [id*="print-sheet"] [class*="left"],
+    [class*="cv-sheet"] aside,
+    [class*="cv-sheet"] [class*="left"] {
+      height: 100% !important;
+      max-height: 100% !important;
+      min-height: 0 !important;
+    }
+  }
+</style>
 </body>
 </html>
 
