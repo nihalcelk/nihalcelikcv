@@ -1319,8 +1319,7 @@
         </div>
 
         <div class="about-text">
-          <p>
-            Merhaba, ben Nihal Çelik. İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisiyim.
+          <p> İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisiyim.
             İnsanları, toplumsal yapıyı ve sosyal değişim süreçlerini anlamaya yönelik bir öğrenme yolculuğu içerisindeyim.
           </p>
           <p>
@@ -2678,7 +2677,7 @@
     ['Akademik öğrenimi kulüp iletişimi, Yeşilay gönüllülüğü ve toplumsal farkındalık etkinlikleriyle destekliyorum.', 'I support my academic learning with student club communications, Green Crescent volunteering, and social awareness events.'],
     ['İZÜ Sosyal Hizmet', 'IZU Social Work'],
     ['İzü Sosyal Hizmet', 'IZU Social Work'],
-    ['Merhaba, ben Nihal Çelik. İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisiyim. İnsanları, toplumsal yapıyı ve sosyal değişim süreçlerini anlamaya yönelik bir öğrenme yolculuğu içerisindeyim.', 'Hello, I am Nihal Çelik, a Social Work student at Istanbul Sabahattin Zaim University. I am on a learning journey aimed at understanding people, social structures, and processes of social change.'],
+    [' İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisiyim. İnsanları, toplumsal yapıyı ve sosyal değişim süreçlerini anlamaya yönelik bir öğrenme yolculuğu içerisindeyim.', 'Hello, I am Nihal Çelik, a Social Work student at Istanbul Sabahattin Zaim University. I am on a learning journey aimed at understanding people, social structures, and processes of social change.'],
     ['Eğitim hayatım boyunca iletişim, ekip çalışması, organizasyon ve toplumsal farkındalık alanlarında kendimi geliştirmeyi önemsiyorum. Yeşilay gönüllülüğü, kulüp iletişimi ve akademik çalışmalarla saha bilincini güçlendiriyorum.', 'Throughout my education, I focus on improving myself in communication, teamwork, organization, and social awareness. I strengthen my field awareness through Green Crescent volunteering, student club communications, and academic work.'],
     ['Sosyal Hizmet', 'Social Work'],
     ['Yeşilay Gönüllülüğü', 'Green Crescent Volunteering'],
@@ -3499,6 +3498,58 @@
     }
   }
 </style>
+<style id="nc-print-about-clean">
+  @media print {
+    #nc-print-sheet [class*="header"],
+    [id*="print-sheet"] [class*="header"],
+    [class*="cv-sheet"] [class*="header"],
+    .resume-sheet [class*="header"] {
+      background-color: #ebe4d6 !important;
+      border-bottom: 1.5px solid #c6a667 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    #nc-print-sheet aside,
+    #nc-print-sheet [class*="sidebar"],
+    #nc-print-sheet [class*="left"],
+    [class*="cv-sheet"] aside,
+    [class*="cv-sheet"] [class*="sidebar"],
+    [class*="cv-sheet"] [class*="left"] {
+      background-color: #e6dfd3 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+<script id="nc-print-about-clean-js">
+(function () {
+  function cleanAboutText() {
+    var roots = document.querySelectorAll('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet, #hakkimda, [id*="about"]');
+    roots.forEach(function (root) {
+      root.querySelectorAll('p, div, span, blockquote').forEach(function (el) {
+        if (el.children.length > 0) return;
+        var t = el.textContent || '';
+        var cleaned = t
+          .replace(/Nihal\s+[ÇC]elik\s+[İI]z[uü]\s+Sosyal\s+Hizmet\s+Merhaba,\s*ben\s+Nihal\s+[ÇC]elik\.?/gi, '')
+          .replace(/Merhaba,\s*ben\s+Nihal\s+[ÇC]elik\.?/gi, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+        if (cleaned !== t.trim()) {
+          el.textContent = cleaned;
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', cleanAboutText);
+  } else {
+    cleanAboutText();
+  }
+  window.addEventListener('beforeprint', cleanAboutText);
+})();
+</script>
 </body>
 </html>
 
