@@ -1605,8 +1605,7 @@
             <h3 class="card-title">Kişisel Portfolyo Sitesi</h3>
             <p class="card-desc">Git ve GitHub sayfaları üzerinde yayına alınan kişisel web vitrini.</p>
           </div>
-          <span class="card-action-link">Detayları İncele →</span>
-        </article>
+          </article>
 
         <article class="project-card" data-category="akademik" data-kicker="Akademik Çalışmalar" data-title="Sosyal Hizmet ve İnsan Davranışı Çalışmaları" data-desc="Ders ve araştırma kapsamında hazırlanan okuma, analiz ve sunum çalışmaları.">
           <div>
@@ -1615,18 +1614,7 @@
             <h3 class="card-title">Araştırma ve Sunum Çalışması</h3>
             <p class="card-desc">Ders ve araştırma kapsamında hazırlanan çalışmalar.</p>
           </div>
-          <span class="card-action-link">Detayları İncele →</span>
-        </article>
-
-        <article class="project-card" data-category="sosyal" data-kicker="Sosyal Sorumluluk Projeleri" data-title="Yeşilay ve Toplumsal Farkındalık Çalışmaları" data-desc="Bağımlılıkla mücadele, gönüllü farkındalık etkinlikleri ve toplumsal bilinçlendirme odağındaki çalışmalar.">
-          <div>
-            <div class="project-cover">Sosyal Sorumluluk</div>
-            <span class="card-date">Sosyal Sorumluluk</span>
-            <h3 class="card-title">Toplumsal Farkındalık Projesi</h3>
-            <p class="card-desc">Toplum odaklı bilinçlendirme ve destek çalışmaları.</p>
-          </div>
-          <span class="card-action-link">Detayları İncele →</span>
-        </article>
+          </article>
 
         <article class="project-card" data-category="organizasyon" data-kicker="Organizasyon ve Etkinlik Çalışmaları" data-title="İletişim ve Etkinlik Koordinasyonu" data-desc="Duyuru planlaması, ekip içi koordinasyon ve katılımcı iletişimi süreçleri.">
           <div>
@@ -1635,8 +1623,7 @@
             <h3 class="card-title">Etkinlik Koordinasyon Çalışması</h3>
             <p class="card-desc">Program akışı, iletişim ve ekip iş birliği süreçleri.</p>
           </div>
-          <span class="card-action-link">Detayları İncele →</span>
-        </article>
+          </article>
       </div>
     </div>
   </section>
@@ -2575,57 +2562,55 @@
   new MutationObserver(killProjectCta).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
-<style id="nc-proj-detail-off">
-  #projeler .detay-btn,
-  #projeler .detail-btn,
-  #projeler .detail-link,
-  #projeler .card-link,
-  #projeler .project-cta,
-  #projeler [data-project-detail],
-  #projeler [onclick*="openProject"],
-  #projeler [onclick*="openModal"],
-  #projectsGrid a[href="#"],
-  #projectsGrid button {
+<style id="nc-proj-final-fix">
+  #projeler [data-nc-hidden-card="1"],
+  #projeler [data-nc-hidden-cta="1"] {
     display: none !important;
-    pointer-events: none !important;
   }
 </style>
-<script id="nc-proj-detail-off-js">
+<script id="nc-proj-final-fix-js">
 (function () {
-  const RE = /(detaylar[ıi]\s*i̇?ncele|ayr[ıi]nt[ıi]lar[ıi]\s*g[oö]r[uü]nt[uü]le)/i;
-
-  function disableProjelerDetails() {
+  function applyProjelerCleanup() {
     const root = document.querySelector('#projeler');
     if (!root) return;
 
-    // 1) Metni eslesen elemanlari gizle ve tiklamasini kapat
-    root.querySelectorAll('a, button, span, div, p').forEach(el => {
-      if (el.id === 'nc-print-sheet' || el.closest('#nc-print-sheet')) return;
-      const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (text.length <= 45 && RE.test(text)) {
-        el.removeAttribute('onclick');
-        el.style.setProperty('display', 'none', 'important');
-        el.style.setProperty('pointer-events', 'none', 'important');
+    // Sagdaki "Toplumsal Farkindalik Projesi" kartini gizle (filtre butonlarina dokunmaz)
+    root.querySelectorAll('article, .card, .project-card, [class*="card"]').forEach(card => {
+      if (card.closest('.filters, .filter-bar, [class*="filter"]')) return;
+      const t = card.textContent || '';
+      if (/toplumsal fark[ıi]ndal[ıi]k projesi/i.test(t)) {
+        card.setAttribute('data-nc-hidden-card', '1');
+        card.remove();
       }
     });
 
-    // 2) Kart icindeki detay acma tetikleyicilerini pasiflestir
-    root.querySelectorAll('[onclick*="Modal"], [onclick*="Project"], [data-modal], [data-project]').forEach(el => {
-      if (el.tagName === 'A' || el.tagName === 'BUTTON') {
-        el.removeAttribute('onclick');
-        el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }, true);
+    // Kart icindeki "DETAYLARI INCELE ->" metin/link/butonlarini gizle ve sil
+    root.querySelectorAll('a, button, span, div, p').forEach(el => {
+      if (el.closest('#nc-print-sheet, .filters, .filter-bar, [class*="filter"]')) return;
+      const directText = Array.from(el.childNodes)
+        .filter(n => n.nodeType === Node.TEXT_NODE)
+        .map(n => n.textContent)
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const fullText = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      const matchText = directText || fullText;
+      if (matchText.length <= 40 && /^detaylar[ıi]\s*[i̇]?ncele\s*(→|->)?$/i.test(matchText)) {
+        el.setAttribute('data-nc-hidden-cta', '1');
+        el.remove();
       }
     });
   }
 
-  disableProjelerDetails();
-  document.addEventListener('DOMContentLoaded', disableProjelerDetails);
-  window.addEventListener('load', disableProjelerDetails);
-  new MutationObserver(disableProjelerDetails).observe(document.documentElement, { childList: true, subtree: true });
+  applyProjelerCleanup();
+  document.addEventListener('DOMContentLoaded', applyProjelerCleanup);
+  window.addEventListener('load', applyProjelerCleanup);
+  new MutationObserver(applyProjelerCleanup).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 </body>
 </html>
+
 
 
 
