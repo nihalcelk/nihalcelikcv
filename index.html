@@ -3479,6 +3479,60 @@
     }
   }
 </style>
+<style id="nc-mobile-certs-fix">
+  @media (max-width: 768px) {
+    #egitim [class*="grid"],
+    #egitim [class*="cards"],
+    #egitim [class*="certs"],
+    #egitim [class*="certificates"],
+    #egitim .row,
+    [id*="sertifika"] [class*="grid"],
+    [section-id*="egitim"] [class*="grid"] {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 14px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: visible !important;
+    }
+
+    #egitim [class*="card"],
+    #egitim [class*="cert"],
+    #egitim article,
+    [class*="cert-card"],
+    [class*="certificate-card"] {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      box-sizing: border-box !important;
+      padding: 16px !important;
+    }
+
+    #egitim [class*="card"] *,
+    #egitim [class*="cert"] * {
+      max-width: 100% !important;
+      overflow-wrap: break-word !important;
+      word-wrap: break-word !important;
+      white-space: normal !important;
+    }
+
+    #egitim [class*="card"] a,
+    #egitim [class*="card"] button,
+    #egitim [class*="cert"] a,
+    #egitim [class*="cert"] button {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      margin-top: 8px !important;
+      box-sizing: border-box !important;
+    }
+  }
+</style>
 </body>
 </html>
 
