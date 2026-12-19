@@ -2615,8 +2615,254 @@
   new MutationObserver(applyProjelerCleanup).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
-<style id="nc-lang-toggle-css">#nc-lang-btn{position:fixed;right:20px;bottom:76px;z-index:2147483647;background:#2f2822;color:#d4af6a;border:1px solid #d4af6a;border-radius:999px;padding:8px 14px;font:700 12px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.8px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}#nc-lang-btn:hover{background:#d4af6a;color:#2f2822}@media print{#nc-lang-btn{display:none!important}}</style><script id="nc-lang-toggle-js">(function(){const D={"ana sayfa":"Home","hakkımda":"About Me","eğitim":"Education","deneyimler":"Experience","projeler":"Projects","yetkinlikler":"Skills","iletişim":"Contact","cv indir":"Download CV","cv indir / yazdır":"Download / Print CV","beni keşfet ↓":"Explore ↓","beni keşfet":"Explore","kişisel portföyüme hoş geldiniz":"Welcome to My Personal Portfolio","sosyal hizmet öğrencisi":"Social Work Student","01 — hakkında":"01 — ABOUT ME","eğitim yolculuğum":"My Education Journey","03 — deneyimler":"03 — EXPERIENCE","deneyimlerim":"My Experience","04 — seçili çalışmalar":"04 — SELECTED WORKS","projelerim":"My Projects","05 — yetkinlikler":"05 — SKILLS","05 — yetkinliklerim":"05 — MY SKILLS","yetkinliklerim":"My Skills","06 — iletişim":"06 — CONTACT","benimle iletişime geçin":"Get in Touch","sertifikalar & programlar":"Certificates & Programs","beceriler":"Skills","deneyim":"Experience"};const orig=new WeakMap();function mount(){let b=document.getElementById("nc-lang-btn");if(!b){b=document.createElement("button");b.id="nc-lang-btn";b.type="button";document.body.appendChild(b);b.addEventListener("click",()=>{const next=(localStorage.getItem("nc_lang")||"tr")==="tr"?"en":"tr";apply(next);});}b.textContent=(localStorage.getItem("nc_lang")||"tr")==="tr"?"EN":"TR";}function apply(lang){localStorage.setItem("nc_lang",lang);document.documentElement.lang=lang;mount();const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(!n.parentElement||/SCRIPT|STYLE/.test(n.parentElement.tagName)||n.parentElement.id==="nc-lang-btn")continue;if(!n.nodeValue.trim())continue;if(!orig.has(n))orig.set(n,n.nodeValue);const base=orig.get(n);if(lang==="tr"){n.nodeValue=base;continue;}const k=base.replace(/\s+/g," ").trim().toLocaleLowerCase("tr-TR");if(D[k])n.nodeValue=base.replace(base.trim(),D[k]);}}mount();window.addEventListener("load",()=>{mount();if((localStorage.getItem("nc_lang")||"tr")==="en")apply("en");});})();</script></body>
+<style id="nc-lang-toggle-css">
+  #nc-lang-btn {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 76px !important;
+    z-index: 2147483647 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #2f2822 !important;
+    color: #d4af6a !important;
+    border: 1px solid #d4af6a !important;
+    border-radius: 999px !important;
+    padding: 8px 14px !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  }
+  #nc-lang-btn:hover {
+    background: #d4af6a !important;
+    color: #2f2822 !important;
+  }
+  @media print {
+    #nc-lang-btn { display: none !important; }
+  }
+</style>
+
+<script id="nc-lang-toggle-js">
+(function () {
+  const DICT = [
+    // Menu & Butonlar
+    ['Ana Sayfa', 'Home'],
+    ['Hakkımda', 'About Me'],
+    ['Eğitim', 'Education'],
+    ['Deneyimler', 'Experience'],
+    ['Projeler', 'Projects'],
+    ['Yetkinlikler', 'Skills'],
+    ['İletişim', 'Contact'],
+    ['CV İndir', 'Download CV'],
+    ['CV İndir / Yazdır', 'Download / Print CV'],
+    ['Beni Keşfet ↓', 'Explore ↓'],
+    ['Beni Keşfet', 'Explore'],
+    ['Kartı Görüntüle →', 'View Card →'],
+    ['Belgeyi Görüntüle →', 'View Certificate →'],
+    ['Detayı İncele →', 'View Details →'],
+    ['Önizle →', 'Preview →'],
+
+    // Hero
+    ['Kişisel Portföyüme Hoş Geldiniz', 'Welcome to My Personal Portfolio'],
+    ['Sosyal Hizmet Öğrencisi', 'Social Work Student'],
+    ['İnsan, toplum ve değişim odağında bir yolculuk.', 'A journey focused on people, society, and change.'],
+    ['İnsan odaklı üretim ve iletişim', 'People-oriented creation and communication'],
+
+    // 01 - Hakkimda
+    ['01 — HAKKIMDA', '01 — ABOUT ME'],
+    ['“İletişim, empati ve planlı üretim birlikte güçlenir.”', '“Communication, empathy, and planned creation grow stronger together.”'],
+    ['İletişim, empati ve planlı üretim birlikte güçlenir.', 'Communication, empathy, and planned creation grow stronger together.'],
+    ['Akademik öğrenimi kulüp iletişimi, Yeşilay gönüllülüğü ve toplumsal farkındalık etkinlikleriyle destekliyorum.', 'I support my academic learning with student club communications, Green Crescent volunteering, and social awareness events.'],
+    ['İZÜ Sosyal Hizmet', 'IZU Social Work'],
+    ['İzü Sosyal Hizmet', 'IZU Social Work'],
+    ['Merhaba, ben Nihal Çelik. İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü öğrencisiyim. İnsanları, toplumsal yapıyı ve sosyal değişim süreçlerini anlamaya yönelik bir öğrenme yolculuğu içerisindeyim.', 'Hello, I am Nihal Çelik, a Social Work student at Istanbul Sabahattin Zaim University. I am on a learning journey aimed at understanding people, social structures, and processes of social change.'],
+    ['Eğitim hayatım boyunca iletişim, ekip çalışması, organizasyon ve toplumsal farkındalık alanlarında kendimi geliştirmeyi önemsiyorum. Yeşilay gönüllülüğü, kulüp iletişimi ve akademik çalışmalarla saha bilincini güçlendiriyorum.', 'Throughout my education, I focus on improving myself in communication, teamwork, organization, and social awareness. I strengthen my field awareness through Green Crescent volunteering, student club communications, and academic work.'],
+    ['Sosyal Hizmet', 'Social Work'],
+    ['Yeşilay Gönüllülüğü', 'Green Crescent Volunteering'],
+    ['İletişim ve Koordinasyon', 'Communication & Coordination'],
+    ['Toplumsal Farkındalık', 'Social Awareness'],
+
+    // 02 - Egitim ve Sertifikalar
+    ['02 — EĞİTİM VE SERTİFİKALAR', '02 — EDUCATION & CERTIFICATES'],
+    ['Eğitim Yolculuğum', 'My Education Journey'],
+    ['Bilgi, deneyim ve sürekli gelişim üzerine kurulu bir yolculuk.', 'A journey built on knowledge, experience, and continuous growth.'],
+    ['Sertifika ve Katılım Belgesi', 'Certificates & Participation'],
+    ['Eğitim ve Gelişim Aşaması', 'Education & Growth Stages'],
+    ['Güncel Eğitim ve Gelişim Yılı', 'Current Education & Growth Year'],
+    ['Lisans · Devam Ediyor', 'Bachelor’s · In Progress'],
+    ['İstanbul Sabahattin Zaim Üniversitesi', 'Istanbul Sabahattin Zaim University'],
+    ['Sosyal Hizmet Bölümü — Lisans', 'Department of Social Work — Bachelor’s'],
+    ['Lise Eğitimi', 'High School Education'],
+    ['Lise eğitimi sürecinde edinilen temel akademik ve sosyal birikim.', 'Foundational academic and social experience gained during high school.'],
+    ['Ek Eğitimler', 'Additional Trainings'],
+    ['Katıldığım eğitim, atölye ve farkındalık programlarına ait belgeler aşağıda yer alıyor.', 'Certificates from training sessions, workshops, and awareness programs I attended.'],
+    ['Başarı Sertifikası', 'Certificate of Achievement'],
+    ['Teşekkür Belgesi', 'Certificate of Appreciation'],
+    ['Katılım Belgesi', 'Certificate of Participation'],
+    ['Katılım Sertifikası', 'Participation Certificate'],
+    ['Dijital Üniversite Platformu', 'Digital University Platform'],
+    ['Yapay Zeka · Sosyal Sürdürülebilirlik', 'AI · Social Sustainability'],
+    ['Borusan Eşitlik Okulu', 'Borusan Equality School'],
+    ['Zorlu Deneyimlere Duyarlı Destek', 'Sensitive Support for Challenging Experiences'],
+    ['Türk Kızılay Akademi · 23 Kasım 2025', 'Turkish Red Crescent Academy · Nov 23, 2025'],
+    ['Davranışsal Bağımlılıkları Anlamak', 'Understanding Behavioral Addictions'],
+    ['İzü · 02 Aralık 2025', 'IZU · Dec 2, 2025'],
+    ['İş Kulübü: Özgeçmiş ve Mülakat', 'Job Club: Resume & Interview'],
+    ['İŞKUR · 31 Ekim 2025', 'İŞKUR · Oct 31, 2025'],
+    ['Akran Eğitimi', 'Peer Education'],
+    ['Genç Kızılay · Katılım Belgesi', 'Youth Red Crescent · Participation Certificate'],
+    ['Tez Yazma Süreci Söyleşisi', 'Thesis Writing Process Talk'],
+    ['Sosyal Hizmet Akademisi · 7 Ekim 2025', 'Social Work Academy · Oct 7, 2025'],
+    ['İçerik Üretimi, Hikâye ve Görsel Dil', 'Content Creation, Storytelling & Visual Language'],
+    ['BTK Akademi ve ASBÜ · 26.06.2026', 'BTK Academy & ASBU · 26.06.2026'],
+    ['Madde Bağımlılığı Farkındalık Eğitimi', 'Substance Addiction Awareness Training'],
+    ['MEB · 06/08/2026', 'MoNE · 08/06/2026'],
+
+    // 03 - Deneyimler
+    ['03 — DENEYİMLER', '03 — EXPERIENCE'],
+    ['Deneyimlerim', 'My Experience'],
+    ['Öğrenmenin, sorumluluk almanın ve birlikte üretmenin değerine inanıyorum.', 'I believe in the value of learning, taking responsibility, and creating together.'],
+    ['İletişim Birimi Koordinatörlüğü', 'Communications Coordinator'],
+    ['Etkinlik ve Proje Katkıları', 'Event & Project Contributions'],
+    ['Bağımlılıkla mücadele, farkındalık çalışmaları ve gönüllü etkinlik süreçlerinde katkı.', 'Contributed to addiction prevention, awareness campaigns, and volunteer events.'],
+    ['Kulüp iletişim süreçleri, duyurular ve organizasyon koordinasyonu.', 'Student club communications, announcements, and event coordination.'],
+    ['Ortak üretim, planlama ve sunum süreçlerinden öne çıkan çalışmalar.', 'Highlights from collaborative production, planning, and presentation processes.'],
+
+    // 04 - Projelerim
+    ['04 — SEÇİLİ ÇALIŞMALAR', '04 — SELECTED WORKS'],
+    ['Projelerim', 'My Projects'],
+    ['Fikirleri araştırmaya, öğrenmeye ve üretmeye dönüştüren çalışmalar.', 'Works turning ideas into research, learning, and creation.'],
+    ['TÜMÜ', 'ALL'],
+    ['AKADEMİK ÇALIŞMALAR', 'ACADEMIC WORK'],
+    ['DİJİTAL PROJELER', 'DIGITAL PROJECTS'],
+    ['ORGANİZASYON VE ETKİNLİK', 'ORGANIZATION & EVENTS'],
+    ['DİJİTAL PROJE', 'DIGITAL PROJECT'],
+    ['AKADEMİK ÇALIŞMA', 'ACADEMIC WORK'],
+    ['ORGANİZASYON', 'ORGANIZATION'],
+    ['Kişisel Portfolyo Sitesi', 'Personal Portfolio Website'],
+    ['Araştırma ve Sunum Çalışması', 'Research & Presentation'],
+    ['Etkinlik Koordinasyon Çalışması', 'Event Coordination'],
+    ['Git ve GitHub sayfaları üzerinde yayına alınan kişisel web vitrini.', 'Personal web portfolio published via Git and GitHub Pages.'],
+    ['Ders ve araştırma kapsamında hazırlanan çalışmalar.', 'Academic works prepared as part of coursework and research.'],
+    ['Program akışı, iletişim ve ekip iş birliği süreçleri.', 'Program flow, communication, and team collaboration processes.'],
+
+    // 05 - Yetkinliklerim
+    ['05 — Yetkinlikler', '05 — SKILLS'],
+    ['05 — Yetkinliklerim', '05 — MY SKILLS'],
+    ['Yetkinliklerim', 'My Skills'],
+    ['Kişisel çalışma alışkanlıklarım ve aktif kullandığım dijital araçlar.', 'Personal work habits and digital tools I actively use.'],
+    ['Temel ve Kişisel Yetkinlikler', 'Core & Personal Skills'],
+    ['Dijital Araçlar ve Teknolojiler', 'Digital Tools & Technologies'],
+    ['İletişim Becerileri', 'Communication Skills'],
+    ['Ekip Çalışması', 'Teamwork'],
+    ['Zaman Yönetimi', 'Time Management'],
+    ['Sorumluluk Bilinci', 'Sense of Responsibility'],
+    ['Araştırma ve Öğrenme', 'Research & Learning'],
+    ['Problem Çözme', 'Problem Solving'],
+    ['HTML ve CSS', 'HTML & CSS'],
+
+    // 06 - Iletisim & Footer
+    ['06 — İletişim', '06 — CONTACT'],
+    ['Benimle İletişime Geçin', 'Get in Touch'],
+    ['Yeni fikirler, akademik çalışmalar ve profesyonel iş birlikleri için iletişim kurabilirsiniz.', 'Feel free to reach out for new ideas, academic work, and professional collaborations.'],
+    ['E-Posta', 'Email'],
+    ['LinkedIn profil bağlantısı eklenecek', 'LinkedIn profile link to be added'],
+    ['Ziyaretiniz İçin Teşekkür Ederim', 'Thank You for Visiting'],
+    ['Kişisel Portföy · 2026 · Tüm Hakları Saklıdır', 'Personal Portfolio · 2026 · All Rights Reserved'],
+
+    // PDF / Print Onizleme Basliklari
+    ['Deneyim', 'Experience'],
+    ['Sertifikalar & Programlar', 'Certificates & Programs'],
+    ['Beceriler', 'Skills'],
+    ['Devam Ediyor', 'In Progress']
+  ];
+
+  const MAP = new Map();
+  DICT.forEach(([tr, en]) => {
+    MAP.set(tr.replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR'), en);
+  });
+
+  // Uzun metinler once degistirilsin (kismi eslesme sorununu onler)
+  const SORTED_DICT = [...DICT].sort((a, b) => b[0].length - a[0].length);
+  const origMap = new WeakMap();
+
+  function ensureButton() {
+    let btn = document.getElementById('nc-lang-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'nc-lang-btn';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Dili değiştir / Switch language');
+      document.body.appendChild(btn);
+      btn.addEventListener('click', () => {
+        const next = (localStorage.getItem('nc_lang') || 'tr') === 'tr' ? 'en' : 'tr';
+        applyAll(next);
+      });
+    }
+    const lang = localStorage.getItem('nc_lang') || 'tr';
+    btn.textContent = lang === 'tr' ? 'EN' : 'TR';
+    return btn;
+  }
+
+  function translateText(raw, lang) {
+    if (lang === 'tr') return raw;
+    const norm = raw.replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr-TR');
+    if (MAP.has(norm)) {
+      const leading = (raw.match(/^\s*/) || [''])[0];
+      const trailing = (raw.match(/\s*$/) || [''])[0];
+      return leading + MAP.get(norm) + trailing;
+    }
+    let out = raw;
+    SORTED_DICT.forEach(([tr, en]) => {
+      if (tr.length >= 10) out = out.replaceAll(tr, en);
+    });
+    return out;
+  }
+
+  function applyAll(lang) {
+    localStorage.setItem('nc_lang', lang);
+    document.documentElement.lang = lang;
+    ensureButton();
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.parentElement) return NodeFilter.FILTER_REJECT;
+        const tag = node.parentElement.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || node.parentElement.id === 'nc-lang-btn') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      if (!origMap.has(node)) origMap.set(node, node.nodeValue);
+      const orig = origMap.get(node);
+      node.nodeValue = lang === 'tr' ? orig : translateText(orig, lang);
+    });
+  }
+
+  ensureButton();
+  window.addEventListener('DOMContentLoaded', ensureButton);
+  window.addEventListener('load', () => {
+    ensureButton();
+    if ((localStorage.getItem('nc_lang') || 'tr') === 'en') applyAll('en');
+  });
+  window.addEventListener('beforeprint', () => {
+    if ((localStorage.getItem('nc_lang') || 'tr') === 'en') {
+      setTimeout(() => applyAll('en'), 0);
+    }
+  });
+})();
+</script>
+</body>
 </html>
+
 
 
 
