@@ -3527,7 +3527,7 @@
   });
 })();
 </script>
-<style id="nc-print-warm-lock-v5">
+<style id="nc-print-onepage-kill">
   @media print {
     @page {
       size: A4 portrait;
@@ -3535,15 +3535,23 @@
     }
 
     html, body {
+      width: 202mm !important;
+      height: 286mm !important;
+      min-height: 0 !important;
+      max-height: 286mm !important;
       margin: 0 !important;
       padding: 0 !important;
+      overflow: hidden !important;
       background: #faf7f2 !important;
-      color: #26201b !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
-    /* Ana CV kagidi: tek parca krem-altin zemin */
+    /* Sayfa 2'ye bos zemin tasiran tum sonradan eklenen katmanlari gizle */
+    body > *:not(#nc-print-sheet):not([id*="print-sheet"]):not([class*="cv-sheet"]):not(.resume-sheet) {
+      display: none !important;
+    }
+
     #nc-print-sheet,
     [id*="print-sheet"],
     [class*="cv-sheet"],
@@ -3551,50 +3559,46 @@
       position: relative !important;
       width: 100% !important;
       max-width: 100% !important;
-      min-height: 278mm !important;
+      height: 282mm !important;
+      min-height: 0 !important;
+      max-height: 282mm !important;
       margin: 0 !important;
       padding: 0 !important;
+      overflow: hidden !important;
       border: 1px solid #d8cbb4 !important;
       box-shadow: none !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      break-after: avoid !important;
+      page-break-after: avoid !important;
       background: linear-gradient(90deg, #ede5d8 0%, #ede5d8 33%, #faf7f2 33%, #faf7f2 100%) !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
-    /* Ust baslik bandi: soguk griyi krem-sampanya + altin cizgiye cevir */
     #nc-print-sheet [class*="header"],
-    #nc-print-sheet [class*="top"],
     [id*="print-sheet"] [class*="header"],
-    [id*="print-sheet"] [class*="top"],
     [class*="cv-sheet"] [class*="header"],
-    [class*="cv-sheet"] [class*="top"],
     .resume-sheet header,
     .resume-sheet [class*="header"] {
       background: #e6dcc8 !important;
       background-color: #e6dcc8 !important;
       background-image: none !important;
       border-bottom: 2px solid #c5a467 !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
     }
 
-    /* Sol kolon: ekstra gri kutu/kenarlik kaldir */
     #nc-print-sheet aside,
     #nc-print-sheet [class*="sidebar"],
     #nc-print-sheet [class*="left"],
-    [id*="print-sheet"] aside,
-    [id*="print-sheet"] [class*="sidebar"],
-    [id*="print-sheet"] [class*="left"],
     [class*="cv-sheet"] aside,
+    [class*="cv-sheet"] [class*="sidebar"],
     [class*="cv-sheet"] [class*="left"] {
       background: transparent !important;
       background-color: transparent !important;
-      background-image: none !important;
       border: 0 !important;
       box-shadow: none !important;
     }
 
-    /* Foto: temiz, ortali ve kucuk-dengeli */
     #nc-print-sheet img,
     [id*="print-sheet"] img,
     [id*="cv-print"] img,
@@ -3609,11 +3613,9 @@
       margin: 0 auto 4mm auto !important;
       border: 1.5px solid #c5a467 !important;
       border-radius: 2mm !important;
-      box-shadow: none !important;
       display: block !important;
     }
 
-    /* Basliklarda koyu maske/kutu birakma */
     #nc-print-sheet h1, #nc-print-sheet h2, #nc-print-sheet h3, #nc-print-sheet h4,
     [id*="print-sheet"] h1, [id*="print-sheet"] h2, [id*="print-sheet"] h3, [id*="print-sheet"] h4,
     [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4 {
@@ -3624,30 +3626,6 @@
     }
   }
 </style>
-<script id="nc-print-warm-lock-v5-js">
-(function () {
-  function warmPrintNodes() {
-    var root = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
-    if (!root) return;
-    root.querySelectorAll('*').forEach(function (el) {
-      var cs = window.getComputedStyle(el);
-      var bg = cs.backgroundColor || '';
-      var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
-      if (!m) return;
-      var r = +m[1], g = +m[2], b = +m[3];
-      var h = el.getBoundingClientRect().height;
-      // Soguk gri/mavi-gri header bandini yakala
-      if (b >= r && g >= r - 8 && r > 140 && r < 225 && h > 35 && h < 170) {
-        el.style.setProperty('background', '#e6dcc8', 'important');
-        el.style.setProperty('background-color', '#e6dcc8', 'important');
-        el.style.setProperty('border-bottom', '2px solid #c5a467', 'important');
-      }
-    });
-  }
-  window.addEventListener('beforeprint', warmPrintNodes);
-  setTimeout(warmPrintNodes, 250);
-})();
-</script>
 </body>
 </html>
 
