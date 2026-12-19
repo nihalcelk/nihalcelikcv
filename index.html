@@ -3548,6 +3548,46 @@
     }
   }
 </style>
+<style id="nc-print-single-page-fix">
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 5mm;
+    }
+
+    html, body {
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: 282mm !important;
+      overflow: hidden !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="cv-sheet"],
+    #nc-print-sheet aside,
+    #nc-print-sheet [class*="sidebar"],
+    #nc-print-sheet [class*="left"],
+    [id*="print-sheet"] aside,
+    [id*="print-sheet"] [class*="sidebar"],
+    [id*="print-sheet"] [class*="left"],
+    [class*="cv-sheet"] aside,
+    [class*="cv-sheet"] [class*="sidebar"],
+    [class*="cv-sheet"] [class*="left"] {
+      min-height: 0 !important;
+      height: auto !important;
+      max-height: 274mm !important;
+      box-decoration-break: slice !important;
+      -webkit-box-decoration-break: slice !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+  }
+</style>
 </body>
 </html>
 
