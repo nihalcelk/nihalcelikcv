@@ -2860,56 +2860,211 @@
   });
 })();
 </script>
-<script id="nc-footer-lang-js">
+<style id="nc-mobile-menu-css">
+  @media (max-width: 768px) {
+    #anasayfa img,
+    .hero img,
+    .hero-photo img,
+    .profile-photo img,
+    [class*="hero"] img,
+    [class*="photo"] img,
+    [class*="avatar"] img {
+      max-width: 240px !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: 300px !important;
+      object-fit: cover !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      display: block !important;
+    }
+
+    #nc-mobile-drawer {
+      position: fixed;
+      top: 64px;
+      right: 16px;
+      left: 16px;
+      z-index: 2147483640;
+      background: #241e19;
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    #nc-mobile-drawer.is-open {
+      display: flex;
+    }
+
+    #nc-mobile-drawer a {
+      color: #f3ead8;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    #nc-mobile-drawer a:hover,
+    #nc-mobile-drawer a:active {
+      background: rgba(212, 175, 106, 0.16);
+      color: #d4af6a;
+    }
+  }
+
+  @media (min-width: 769px), print {
+    #nc-mobile-drawer { display: none !important; }
+  }
+</style>
+
+<script id="nc-mobile-menu-js">
 (function () {
   const EN_FOOTER = 'PERSONAL PORTFOLIO \u00B7 2026 \u00B7 ALL RIGHTS RESERVED';
-  const origHtml = new WeakMap();
-  let busy = false;
+  const TR_FOOTER = 'K\u0130\u015E\u0130SEL PORTF\u00D6Y \u00B7 2026 \u00B7 TÜM HAKLARI SAKLIDIR';
+  let syncingFooter = false;
 
-  function applyFooter() {
-    if (busy) return;
-    busy = true;
+  function buildMobileDrawer() {
+    if (document.getElementById('nc-mobile-drawer')) return;
+
+    const navLinks = [...document.querySelectorAll('header nav a, nav a, header a[href^="#"]')];
+    const seen = new Set();
+    const items = [];
+
+    for (const a of navLinks) {
+      const href = a.getAttribute('href') || '';
+      const label = (a.textContent || '').trim();
+      if (!href.startsWith('#') || !label || /^men[uü]$/i.test(label)) continue;
+      if (seen.has(href)) continue;
+      seen.add(href);
+      items.push({ href, label });
+    }
+
+    if (!items.length) return;
+
+    const drawer = document.createElement('div');
+    drawer.id = 'nc-mobile-drawer';
+    drawer.setAttribute('role', 'navigation');
+    drawer.setAttribute('aria-label', 'Mobil Menü');
+
+    items.forEach(item => {
+      const link = document.createElement('a');
+      link.href = item.href;
+      link.textContent = item.label;
+      link.addEventListener('click', () => {
+        drawer.classList.remove('is-open');
+      });
+      drawer.appendChild(link);
+    });
+
+    document.body.appendChild(drawer);
+  }
+
+  function findMenuTriggers() {
+    return [...document.querySelectorAll('header button, header a, nav button, nav a, [class*="menu"], [id*="menu"]')].filter(el => {
+      if (el.id === 'nc-mobile-drawer' || el.closest('#nc-mobile-drawer')) return false;
+      const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      const aria = (el.getAttribute('aria-label') || '').trim();
+      return /^men[uü]$/i.test(t) || /menu|hamburger/i.test(aria);
+    });
+  }
+
+  function bindMenuTriggers() {
+    buildMobileDrawer();
+    const drawer = document.getElementById('nc-mobile-drawer');
+    if (!drawer) return;
+
+    findMenuTriggers().forEach(el => {
+      if (el.dataset.ncMenuBound === '1') return;
+      el.dataset.ncMenuBound = '1';
+      el.addEventListener('click', (e) => {
+        const href = el.getAttribute('href') || '';
+        if (!href || href === '#' || /^men[uü]$/i.test((el.textContent || '').trim())) {
+          e.preventDefault();
+          e.stopPropagation();
+          drawer.classList.toggle('is-open');
+        }
+      }, true);
+    });
+  }
+
+  function syncDrawerLabels() {
+    const drawer = document.getElementById('nc-mobile-drawer');
+    if (!drawer) return;
+    const lang = localStorage.getItem('nc_lang') || 'tr';
+    const map = {
+      '#anasayfa': lang === 'en' ? 'HOME' : 'ANA SAYFA',
+      '#hakkimda': lang === 'en' ? 'ABOUT ME' : 'HAKKIMDA',
+      '#egitim': lang === 'en' ? 'EDUCATION' : 'EĞİTİM',
+      '#deneyimler': lang === 'en' ? 'EXPERIENCE' : 'DENEYİMLER',
+      '#projeler': lang === 'en' ? 'PROJECTS' : 'PROJELER',
+      '#yetkinlikler': lang === 'en' ? 'SKILLS' : 'YETKİNLİKLER',
+      '#iletisim': lang === 'en' ? 'CONTACT' : 'İLETİŞİM'
+    };
+    drawer.querySelectorAll('a').forEach(a => {
+      const h = (a.getAttribute('href') || '').toLowerCase();
+      if (map[h]) a.textContent = map[h];
+    });
+  }
+
+  function syncFooterNow() {
+    if (syncingFooter) return;
+    syncingFooter = true;
     try {
       const lang = localStorage.getItem('nc_lang') || 'tr';
-      const candidates = [...document.querySelectorAll('footer *, div, p, span, small')].filter(el => {
-        if (el.id === 'nc-lang-btn' || el.closest('#nc-lang-btn')) return false;
+      const nodes = [...document.querySelectorAll('footer *, body *')].filter(el => {
+        if (el.children.length > 0) return false;
+        if (el.id === 'nc-lang-btn' || el.closest('#nc-lang-btn, #nc-mobile-drawer')) return false;
         const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
-        if (!txt || txt.length > 140) return false;
-        return /portf[oö]y/i.test(txt) && /sakl[ıi]d[ıi]r/i.test(txt);
+        return /portf[oö]y/i.test(txt) && (/(haklar[ıi]\s*sakl[ıi]d[ıi]r|rights\s*reserved)/i.test(txt) || /2026/.test(txt) && /sakl/i.test(txt));
       });
 
-      // En icteki (en kucuk) eslesen elementi sec
-      const target = candidates.sort((a, b) => a.textContent.length - b.textContent.length)[0];
-      if (!target) return;
-
-      if (!origHtml.has(target)) origHtml.set(target, target.innerHTML);
-      if (lang === 'en') {
-        if (target.textContent.trim() !== EN_FOOTER) target.textContent = EN_FOOTER;
-      } else {
-        const saved = origHtml.get(target);
-        if (saved && target.innerHTML !== saved) target.innerHTML = saved;
-      }
+      nodes.forEach(el => {
+        if (!el.dataset.ncTrFooter) {
+          el.dataset.ncTrFooter = (el.textContent || '').trim() || TR_FOOTER;
+        }
+        const desired = lang === 'en' ? EN_FOOTER : el.dataset.ncTrFooter;
+        if ((el.textContent || '').trim() !== desired) {
+          el.textContent = desired;
+        }
+      });
     } finally {
-      busy = false;
+      syncingFooter = false;
     }
   }
 
   document.addEventListener('click', (e) => {
-    const btn = e.target && e.target.closest && e.target.closest('#nc-lang-btn');
-    if (btn) {
-      [0, 60, 200, 500].forEach(ms => setTimeout(applyFooter, ms));
+    const drawer = document.getElementById('nc-mobile-drawer');
+    if (drawer && drawer.classList.contains('is-open')) {
+      const insideDrawer = drawer.contains(e.target);
+      const onTrigger = findMenuTriggers().some(t => t.contains(e.target));
+      if (!insideDrawer && !onTrigger) drawer.classList.remove('is-open');
+    }
+
+    if (e.target && e.target.closest && e.target.closest('#nc-lang-btn')) {
+      [0, 80, 250].forEach(ms => setTimeout(() => {
+        syncFooterNow();
+        syncDrawerLabels();
+      }, ms));
     }
   });
 
-  window.addEventListener('load', () => {
-    [100, 400].forEach(ms => setTimeout(applyFooter, ms));
-  });
+  function init() {
+    bindMenuTriggers();
+    syncDrawerLabels();
+    syncFooterNow();
+  }
 
-  new MutationObserver(applyFooter).observe(document.body || document.documentElement, {
-    childList: true,
-    subtree: true,
-    characterData: true
-  });
+  init();
+  window.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('load', () => setTimeout(init, 150));
+  new MutationObserver(() => {
+    bindMenuTriggers();
+    syncFooterNow();
+  }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 </body>
