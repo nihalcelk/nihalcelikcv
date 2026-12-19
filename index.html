@@ -3527,128 +3527,93 @@
   });
 })();
 </script>
-<style id="nc-print-cert-lock-v6">
-  @media screen {
-    /* Belge/sertifika modalindaki gorsellerin sagdan-soldan kesilmesini onle */
-    [class*="modal"] img,
-    [class*="cert"] img,
-    [class*="viewer"] img,
-    [id*="modal"] img,
-    [id*="cert"] img,
-    [id*="viewer"] img {
-      max-width: 100% !important;
-      width: auto !important;
-      height: auto !important;
-      max-height: 62vh !important;
-      object-fit: contain !important;
-      margin: 0 auto !important;
-      display: block !important;
-    }
+<style id="nc-modal-print-fix-v7">
+  #detailModal .modal-panel {
+    width: min(94vw, 900px) !important;
+    max-width: 94vw !important;
+    max-height: 88dvh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  #detailModal #modalBody {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: calc(88dvh - 110px) !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  #detailModal #modalBody iframe,
+  #detailModal #modalBody object,
+  #detailModal #modalBody embed {
+    width: 100% !important;
+    height: min(68dvh, 640px) !important;
+    max-width: 100% !important;
+    border: 0 !important;
+    display: block !important;
+  }
+
+  #detailModal #modalBody img {
+    max-width: 100% !important;
+    max-height: 68dvh !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    display: block !important;
   }
 
   @media print {
+    #detailModal,
+    .modal-backdrop {
+      display: none !important;
+    }
+
     @page {
       size: A4 portrait;
       margin: 3mm;
     }
 
     html, body {
-      width: 100% !important;
-      height: 274mm !important;
-      max-height: 274mm !important;
-      min-height: 0 !important;
+      height: 272mm !important;
+      max-height: 272mm !important;
+      overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
-      overflow: hidden !important;
-      background: #faf7f2 !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
     }
 
-    /* Modallar, sabit barlar ve arka plan katmanlari yazdirmada cikmasin */
-    [class*="modal"], [id*="modal"], [class*="backdrop"], [class*="overlay"],
-    [class*="toast"], [class*="fab"], .lang-toggle, [id*="lang"] {
-      display: none !important;
-    }
-
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="cv-sheet"],
-    .resume-sheet {
-      position: relative !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      height: 270mm !important;
-      max-height: 270mm !important;
-      min-height: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
+    #nc-print-sheet {
+      max-height: 268mm !important;
       overflow: hidden !important;
-      border: 1px solid #d8cbb4 !important;
-      box-shadow: none !important;
       break-inside: avoid !important;
       page-break-inside: avoid !important;
       break-after: avoid !important;
       page-break-after: avoid !important;
-      background: linear-gradient(90deg, #ede5d8 0%, #ede5d8 33%, #faf7f2 33%, #faf7f2 100%) !important;
-    }
-
-    #nc-print-sheet [class*="header"],
-    [id*="print-sheet"] [class*="header"],
-    [class*="cv-sheet"] [class*="header"],
-    .resume-sheet header,
-    .resume-sheet [class*="header"] {
-      background: #e6dcc8 !important;
-      background-color: #e6dcc8 !important;
-      background-image: none !important;
-      border-bottom: 2px solid #c5a467 !important;
-    }
-
-    #nc-print-sheet img,
-    [id*="print-sheet"] img,
-    [id*="cv-print"] img,
-    [class*="cv-sheet"] img,
-    .resume-sheet img {
-      width: 31mm !important;
-      max-width: 31mm !important;
-      height: 34mm !important;
-      max-height: 34mm !important;
-      object-fit: cover !important;
-      object-position: 50% 15% !important;
-      margin: 0 auto 4mm auto !important;
-      border: 1.5px solid #c5a467 !important;
-      border-radius: 2mm !important;
-      display: block !important;
     }
   }
 </style>
-<script id="nc-print-cert-lock-v6-js">
+<script id="nc-modal-print-fix-v7-js">
 (function () {
-  function fitSinglePage() {
-    var sheet = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
-    if (!sheet) return;
-    var targetPx = 1010; // ~267mm A4 ic yukseklik
-    var rect = sheet.getBoundingClientRect();
-    if (rect.height > targetPx) {
-      var scale = Math.max(0.82, targetPx / rect.height);
-      sheet.style.setProperty('transform', 'scale(' + scale.toFixed(3) + ')', 'important');
-      sheet.style.setProperty('transform-origin', 'top left', 'important');
-      sheet.style.setProperty('width', (100 / scale).toFixed(2) + '%', 'important');
-    } else {
-      sheet.style.removeProperty('transform');
-      sheet.style.removeProperty('transform-origin');
-      sheet.style.removeProperty('width');
-    }
+  function tuneModalPdf() {
+    var bodyEl = document.getElementById('modalBody');
+    if (!bodyEl) return;
+    bodyEl.querySelectorAll('iframe, object, embed').forEach(function (el) {
+      el.style.setProperty('width', '100%', 'important');
+      el.style.setProperty('max-width', '100%', 'important');
+      el.style.setProperty('height', '65dvh', 'important');
+    });
   }
-  window.addEventListener('beforeprint', fitSinglePage);
-  window.addEventListener('afterprint', function () {
-    var sheet = document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
-    if (sheet) {
-      sheet.style.removeProperty('transform');
-      sheet.style.removeProperty('transform-origin');
-      sheet.style.removeProperty('width');
-    }
-  });
+
+  var modalEl = document.getElementById('detailModal');
+  if (modalEl) {
+    new MutationObserver(tuneModalPdf).observe(modalEl, {
+      attributes: true,
+      childList: true,
+      subtree: true
+    });
+  }
 })();
 </script>
 </body>
