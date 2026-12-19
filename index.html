@@ -3417,6 +3417,55 @@
     }
   }
 </style>
+<script id="nc-print-btn-fix-js">
+(function () {
+  function isDownloadTrigger(el) {
+    if (!el) return false;
+    const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const aria = (el.getAttribute('aria-label') || '').toLowerCase();
+    const idCls = ((el.id || '') + ' ' + (el.className || '')).toLowerCase();
+    return (
+      txt.includes('cv indir') ||
+      txt.includes('download cv') ||
+      txt.includes('yazdır') ||
+      txt.includes('print') ||
+      aria.includes('cv') ||
+      aria.includes('print') ||
+      idCls.includes('download-cv') ||
+      idCls.includes('print-cv')
+    );
+  }
+
+  function preparePrintSheet() {
+    const sheets = document.querySelectorAll('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], [class*="resume-sheet"]');
+    sheets.forEach(s => {
+      s.style.display = 'block';
+      s.style.visibility = 'visible';
+      s.style.opacity = '1';
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    const trigger = e.target && e.target.closest ? e.target.closest('a, button, [role="button"]') : null;
+    if (!trigger || !isDownloadTrigger(trigger)) return;
+
+    const href = (trigger.getAttribute('href') || '').trim();
+    if (!href || href === '#' || href.startsWith('javascript:')) {
+      e.preventDefault();
+    }
+    e.stopPropagation();
+
+    preparePrintSheet();
+    setTimeout(function () {
+      try {
+        window.print();
+      } catch (err) {
+        console.warn('Print trigger fallback:', err);
+      }
+    }, 60);
+  }, true);
+})();
+</script>
 </body>
 </html>
 
