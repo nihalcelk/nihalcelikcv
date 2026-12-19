@@ -1313,8 +1313,7 @@
             Akademik öğrenimi kulüp iletişimi, Yeşilay gönüllülüğü ve toplumsal farkındalık etkinlikleriyle destekliyorum.
           </p>
           <div class="signature-block">
-            <span class="signature-script">Nihal Çelik</span>
-            <span style="font-size: 0.78rem; color: var(--espresso);">İzü Sosyal Hizmet</span>
+            <span class="signature-script"></span>
           </div>
         </div>
 
@@ -3413,31 +3412,27 @@
   }, true);
 })();
 </script>
-<style id="nc-print-final-clean">
+<style id="nc-print-palette-fix">
   @media print {
     @page {
       size: A4 portrait;
       margin: 5mm;
     }
 
+    html, body {
+      background: #faf7f2 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
     #nc-print-sheet,
     [id*="print-sheet"],
     [class*="cv-sheet"],
     .resume-sheet {
+      position: relative !important;
+      background: linear-gradient(90deg, #e6dfd3 0%, #e6dfd3 34%, #faf7f2 34%, #faf7f2 100%) !important;
       border: 0 !important;
-      outline: 0 !important;
       box-shadow: none !important;
-      box-sizing: border-box !important;
-    }
-
-    #nc-print-sheet [class*="header"],
-    [id*="print-sheet"] [class*="header"],
-    [class*="cv-sheet"] [class*="header"],
-    .resume-sheet [class*="header"] {
-      background-color: #ebe4d6 !important;
-      border: 0 !important;
-      border-bottom: 1.5px solid #c6a667 !important;
-      margin-top: 0 !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
@@ -3450,9 +3445,22 @@
     [id*="print-sheet"] [class*="left"],
     [class*="cv-sheet"] aside,
     [class*="cv-sheet"] [class*="left"] {
-      padding-top: 0 !important;
-      margin-top: 0 !important;
+      background: transparent !important;
+      background-color: transparent !important;
       border: 0 !important;
+      padding-top: 0 !important;
+    }
+
+    #nc-print-sheet [class*="header"],
+    [id*="print-sheet"] [class*="header"],
+    [class*="cv-sheet"] [class*="header"],
+    .resume-sheet [class*="header"] {
+      background: #ebe4d6 !important;
+      background-color: #ebe4d6 !important;
+      border: 0 !important;
+      border-bottom: 1.5px solid #c6a667 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
 
     #nc-print-sheet img,
@@ -3471,45 +3479,40 @@
     }
   }
 </style>
-<script id="nc-print-final-clean-js">
+<script id="nc-print-palette-fix-js">
 (function () {
-  var pattern = /(?:Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*)?Merhaba[\s,.-]*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi;
+  var reFull = /Nihal\s+[ÇC]elik[\s,.-]*[İI]z[uü][\s,.-]*Sosyal\s+Hizmet[\s,.-]*Merhaba,\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi;
+  var reHi = /Merhaba,\s*ben\s+Nihal\s+[ÇC]elik[.!?"\s]*/gi;
 
-  function cleanNodes(root) {
+  function cleanRoot(root) {
     if (!root) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var node;
     while ((node = walker.nextNode())) {
-      if (pattern.test(node.nodeValue)) {
-        pattern.lastIndex = 0;
-        node.nodeValue = node.nodeValue.replace(pattern, '').replace(/\s{2,}/g, ' ').trimEnd();
+      var v = node.nodeValue;
+      if (reFull.test(v) || reHi.test(v)) {
+        reFull.lastIndex = 0;
+        reHi.lastIndex = 0;
+        node.nodeValue = v.replace(reFull, '').replace(reHi, '').replace(/[ \t]{2,}/g, ' ').trimEnd();
       }
-      pattern.lastIndex = 0;
+      reFull.lastIndex = 0;
+      reHi.lastIndex = 0;
     }
   }
 
-  function runClean() {
-    cleanNodes(document.body);
+  function run() {
+    cleanRoot(document.body);
   }
 
-  runClean();
-  window.addEventListener('beforeprint', runClean);
-
-  var observer = new MutationObserver(function (mutations) {
-    for (var i = 0; i < mutations.length; i++) {
-      var m = mutations[i];
-      if (m.type === 'characterData') {
-        cleanNodes(m.target.parentNode);
-      } else if (m.addedNodes && m.addedNodes.length) {
-        for (var j = 0; j < m.addedNodes.length; j++) {
-          cleanNodes(m.addedNodes[j]);
-        }
-      }
-    }
-  });
+  run();
+  window.addEventListener('beforeprint', run);
+  setTimeout(run, 200);
+  setTimeout(run, 800);
 
   if (document.body) {
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(function () {
+      run();
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 })();
 </script>
