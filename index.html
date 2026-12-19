@@ -2556,34 +2556,6 @@
     display: none !important;
   }
 </style>
-<style id="nc-proj-detail-hide">
-  #projeler .card-link,
-  #projeler .detail-link,
-  #projeler .btn-detail,
-  #projeler a[href="#"],
-  #projeler button,
-  #projectsGrid a,
-  #projectsGrid button {
-    display: none !important;
-  }
-</style>
-<script id="nc-proj-detail-clean">
-(function () {
-  function removeDetailLinks() {
-    const root = document.querySelector('#projeler');
-    if (!root) return;
-    root.querySelectorAll('a, button, span, div').forEach(el => {
-      if (el.children.length === 0 && /detaylar[ıi]\s*i̇?ncele/i.test(el.textContent || '')) {
-        el.remove();
-      }
-    });
-  }
-  removeDetailLinks();
-  window.addEventListener('DOMContentLoaded', removeDetailLinks);
-  const obs = new MutationObserver(removeDetailLinks);
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-})();
-</script>
 <script id="nc-proj-cta-kill">
 (function () {
   function killProjectCta() {
@@ -2603,53 +2575,58 @@
   new MutationObserver(killProjectCta).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
-<style id="nc-proj-force-hide">
-  #projeler .card-footer,
-  #projeler .project-link,
-  #projeler .card-link,
+<style id="nc-proj-detail-off">
+  #projeler .detay-btn,
+  #projeler .detail-btn,
   #projeler .detail-link,
-  #projeler .btn-detail,
-  #projeler [class*="detail"],
-  #projeler [class*="incele"],
-  #projeler a::after,
-  #projeler span::after,
-  #projeler div::after {
-    content: none !important;
-  }
-  #projeler .project-card > a:last-child,
-  #projeler .card > a:last-child,
-  #projectsGrid > div > a:last-child,
-  #projectsGrid > article > a:last-child {
+  #projeler .card-link,
+  #projeler .project-cta,
+  #projeler [data-project-detail],
+  #projeler [onclick*="openProject"],
+  #projeler [onclick*="openModal"],
+  #projectsGrid a[href="#"],
+  #projectsGrid button {
     display: none !important;
+    pointer-events: none !important;
   }
 </style>
-<script id="nc-proj-force-clean">
+<script id="nc-proj-detail-off-js">
 (function () {
-  function nuke() {
+  const RE = /(detaylar[ıi]\s*i̇?ncele|ayr[ıi]nt[ıi]lar[ıi]\s*g[oö]r[uü]nt[uü]le)/i;
+
+  function disableProjelerDetails() {
     const root = document.querySelector('#projeler');
     if (!root) return;
-    root.querySelectorAll('*').forEach(el => {
-      if (el.children.length > 0) return;
-      const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/detaylar[ıi]\s*i̇?ncele/i.test(t) || /^→$/.test(t)) {
-        const parent = el.parentElement;
-        el.remove();
-        if (parent && parent !== root && /^(a|button|span|div|p)$/i.test(parent.tagName) && (parent.textContent || '').trim() === '') {
-          parent.remove();
-        }
+
+    // 1) Metni eslesen elemanlari gizle ve tiklamasini kapat
+    root.querySelectorAll('a, button, span, div, p').forEach(el => {
+      if (el.id === 'nc-print-sheet' || el.closest('#nc-print-sheet')) return;
+      const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (text.length <= 45 && RE.test(text)) {
+        el.removeAttribute('onclick');
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('pointer-events', 'none', 'important');
+      }
+    });
+
+    // 2) Kart icindeki detay acma tetikleyicilerini pasiflestir
+    root.querySelectorAll('[onclick*="Modal"], [onclick*="Project"], [data-modal], [data-project]').forEach(el => {
+      if (el.tagName === 'A' || el.tagName === 'BUTTON') {
+        el.removeAttribute('onclick');
+        el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }, true);
       }
     });
   }
-  nuke();
-  document.addEventListener('DOMContentLoaded', nuke);
-  window.addEventListener('load', nuke);
-  setTimeout(nuke, 400);
-  setTimeout(nuke, 1200);
-  new MutationObserver(nuke).observe(document.documentElement, { childList: true, subtree: true });
+
+  disableProjelerDetails();
+  document.addEventListener('DOMContentLoaded', disableProjelerDetails);
+  window.addEventListener('load', disableProjelerDetails);
+  new MutationObserver(disableProjelerDetails).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 </body>
 </html>
+
 
 
 
