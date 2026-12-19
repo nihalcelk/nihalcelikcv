@@ -1906,6 +1906,294 @@
   </main>
 </div>
 
+<style id="nc-cv-template-style">
+  #nc-cv-a4-sheet {
+    display: none;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #2b2520;
+    background: #faf7f2;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    html, body {
+      width: 210mm !important;
+      height: 297mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      background: #faf7f2 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body > *:not(#nc-cv-a4-sheet) {
+      display: none !important;
+    }
+
+    #nc-cv-a4-sheet {
+      display: grid !important;
+      grid-template-columns: 68mm 1fr !important;
+      grid-template-rows: 46mm 1fr !important;
+      width: 210mm !important;
+      height: 296mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      background: #faf7f2 !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: avoid !important;
+      break-after: avoid-page !important;
+    }
+
+    #nc-cv-a4-sheet .nc-left {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      background: #e6dfd3 !important;
+      padding: 8mm 6.5mm !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 5.5mm !important;
+      border-right: 1px solid #d5c7ae !important;
+    }
+
+    #nc-cv-a4-sheet .nc-photo-wrap {
+      width: 36mm;
+      height: 36mm;
+      margin: 0 auto 1mm auto;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid #b9965b;
+      background: #d8ccb8;
+      flex-shrink: 0;
+    }
+
+    #nc-cv-a4-sheet .nc-photo-wrap img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: 50% 15% !important;
+      display: block !important;
+    }
+
+    #nc-cv-a4-sheet .nc-header {
+      grid-column: 2;
+      grid-row: 1;
+      background: #dfd5c3 !important;
+      padding: 10mm 9mm 7mm 9mm !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      border-bottom: 1.5px solid #c5a467 !important;
+    }
+
+    #nc-cv-a4-sheet .nc-name {
+      margin: 0 !important;
+      font-size: 21pt !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+      color: #2b2520 !important;
+      line-height: 1.12 !important;
+      text-decoration: none !important;
+    }
+
+    #nc-cv-a4-sheet .nc-role {
+      margin: 2mm 0 0 0 !important;
+      font-size: 11.5pt !important;
+      font-weight: 500 !important;
+      color: #5b5045 !important;
+      text-decoration: none !important;
+    }
+
+    #nc-cv-a4-sheet .nc-main {
+      grid-column: 2;
+      grid-row: 2;
+      padding: 6.5mm 9mm 7mm 9mm !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4.5mm !important;
+      background: #faf7f2 !important;
+    }
+
+    #nc-cv-a4-sheet .nc-sec-title {
+      margin: 0 0 2mm 0 !important;
+      padding-bottom: 1.2mm !important;
+      font-size: 9.8pt !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.1em !important;
+      text-transform: uppercase !important;
+      color: #3a3129 !important;
+      border-bottom: 1px solid #c5a467 !important;
+      text-decoration: none !important;
+    }
+
+    #nc-cv-a4-sheet p,
+    #nc-cv-a4-sheet li,
+    #nc-cv-a4-sheet div,
+    #nc-cv-a4-sheet span {
+      text-decoration: none !important;
+      text-decoration-line: none !important;
+    }
+
+    #nc-cv-a4-sheet .nc-text {
+      margin: 0 !important;
+      font-size: 8.2pt !important;
+      line-height: 1.42 !important;
+      color: #3b332c !important;
+    }
+
+    #nc-cv-a4-sheet .nc-item {
+      margin-bottom: 2.4mm !important;
+    }
+
+    #nc-cv-a4-sheet .nc-item-title {
+      font-size: 8.8pt !important;
+      font-weight: 700 !important;
+      color: #2b2520 !important;
+    }
+
+    #nc-cv-a4-sheet .nc-item-sub {
+      font-size: 8pt !important;
+      color: #6b5e50 !important;
+    }
+
+    #nc-cv-a4-sheet ul {
+      margin: 1mm 0 0 0 !important;
+      padding-left: 4mm !important;
+    }
+
+    #nc-cv-a4-sheet li {
+      font-size: 7.9pt !important;
+      line-height: 1.35 !important;
+      margin-bottom: 0.8mm !important;
+      color: #3b332c !important;
+    }
+
+    #nc-cv-a4-sheet .nc-skill-row {
+      display: grid !important;
+      grid-template-columns: 36mm 1fr !important;
+      align-items: center !important;
+      gap: 2.5mm !important;
+      margin-bottom: 1.8mm !important;
+      font-size: 8pt !important;
+    }
+
+    #nc-cv-a4-sheet .nc-skill-track {
+      height: 2.2mm !important;
+      background: #e2d9c8 !important;
+      border-radius: 999px !important;
+      overflow: hidden !important;
+    }
+
+    #nc-cv-a4-sheet .nc-skill-fill {
+      height: 100% !important;
+      background: #9c7d4b !important;
+      border-radius: 999px !important;
+    }
+  }
+</style>
+<script id="nc-cv-template-js">
+(function () {
+  function findPhotoSrc() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('img'));
+    var best = imgs.find(function (img) {
+      if (img.closest('#nc-cv-a4-sheet') || img.closest('#detailModal')) return false;
+      var r = img.getBoundingClientRect();
+      return r.width >= 80 && r.height >= 80 && img.src;
+    });
+    return best ? best.currentSrc || best.src : '';
+  }
+
+  function buildCvSheet() {
+    var existing = document.getElementById('nc-cv-a4-sheet');
+    if (existing) existing.remove();
+
+    var photoSrc = findPhotoSrc();
+    var sheet = document.createElement('section');
+    sheet.id = 'nc-cv-a4-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
+
+    sheet.innerHTML = [
+      '<aside class="nc-left">',
+        '<div class="nc-photo-wrap">' + (photoSrc ? '<img src="' + photoSrc + '" alt="Nihal Çelik">' : '') + '</div>',
+        '<div>',
+          '<h2 class="nc-sec-title">HAKKIMDA</h2>',
+          '<p class="nc-text">“İletişim, empati ve planlı üretim birlikte güçlenir.” Akademik öğrenimi kulüp iletişimi, Yeşilay gönüllülüğü ve toplumsal farkındalık etkinlikleriyle destekliyorum.</p>',
+        '</div>',
+        '<div>',
+          '<h2 class="nc-sec-title">İLETİŞİM</h2>',
+          '<p class="nc-text">nihalceliik0@gmail.com<br>github.com/nihalcelk<br>Esenyurt / İstanbul</p>',
+        '</div>',
+        '<div>',
+          '<h2 class="nc-sec-title">EĞİTİM</h2>',
+          '<div class="nc-item">',
+            '<div class="nc-item-title">2024 - Devam Ediyor</div>',
+            '<div class="nc-item-sub">İstanbul Sabahattin Zaim Üniversitesi<br>Sosyal Hizmet Bölümü (Lisans)</div>',
+          '</div>',
+        '</div>',
+      '</aside>',
+      '<header class="nc-header">',
+        '<h1 class="nc-name">NİHAL ÇELİK</h1>',
+        '<div class="nc-role">Sosyal Hizmet Öğrencisi</div>',
+      '</header>',
+      '<main class="nc-main">',
+        '<div>',
+          '<h2 class="nc-sec-title">DENEYİM</h2>',
+          '<div class="nc-item">',
+            '<div class="nc-item-title">Yeşilay Gönüllülüğü</div>',
+            '<div class="nc-item-sub">Saha ve Farkındalık Çalışmaları</div>',
+            '<ul><li>Bağımlılıkla mücadele, gençlik atölyeleri ve saha etkinlikleri.</li></ul>',
+          '</div>',
+          '<div class="nc-item">',
+            '<div class="nc-item-title">İletişim Birimi Koordinatörü</div>',
+            '<div class="nc-item-sub">İzü Sosyal Hizmet Kulübü</div>',
+            '<ul><li>Kulüp iletişim süreçleri, duyurular ve organizasyon koordinasyonu.</li></ul>',
+          '</div>',
+          '<div class="nc-item">',
+            '<div class="nc-item-title">Etkinlik ve Proje Katkıları</div>',
+            '<div class="nc-item-sub">Ekip Üretimi ve Sunum</div>',
+            '<ul><li>Ortak üretim, planlama ve toplumsal farkındalık projeleri.</li></ul>',
+          '</div>',
+        '</div>',
+        '<div>',
+          '<h2 class="nc-sec-title">SERTİFİKALAR &amp; PROGRAMLAR</h2>',
+          '<ul>',
+            '<li>2026–2027 Dijital Üniversite Platformu — Yapay Zeka &amp; Sosyal Sürdürülebilirlik</li>',
+            '<li>Başarı Sertifikası — Borusan Eşitlik Okulu (03/02/2026)</li>',
+            '<li>Teşekkür Belgesi — Zorlu Deneyimlere Duyarlı Destek, Türk Kızılay Akademi</li>',
+            '<li>Katılım Belgesi — Davranışsal Bağımlılıkları Anlamak (İzü)</li>',
+            '<li>Katılım Belgesi — İş Kulübü: Özgeçmiş ve Mülakat (İŞKUR)</li>',
+            '<li>Katılım Belgesi — Akran Eğitimi (Genç Kızılay)</li>',
+          '</ul>',
+        '</div>',
+        '<div>',
+          '<h2 class="nc-sec-title">BECERİLER</h2>',
+          '<div class="nc-skill-row"><span>İletişim Becerileri</span><div class="nc-skill-track"><div class="nc-skill-fill" style="width:92%"></div></div></div>',
+          '<div class="nc-skill-row"><span>Ekip Çalışması</span><div class="nc-skill-track"><div class="nc-skill-fill" style="width:90%"></div></div></div>',
+          '<div class="nc-skill-row"><span>Organizasyon</span><div class="nc-skill-track"><div class="nc-skill-fill" style="width:86%"></div></div></div>',
+          '<div class="nc-skill-row"><span>Zaman Yönetimi</span><div class="nc-skill-track"><div class="nc-skill-fill" style="width:84%"></div></div></div>',
+        '</div>',
+      '</main>'
+    ].join('');
+
+    document.body.appendChild(sheet);
+  }
+
+  function removeCvSheet() {
+    var existing = document.getElementById('nc-cv-a4-sheet');
+    if (existing) existing.remove();
+  }
+
+  window.addEventListener('beforeprint', buildCvSheet);
+  window.addEventListener('afterprint', removeCvSheet);
+})();
+</script>
 </body>
 </html>
 
