@@ -3365,58 +3365,6 @@
     }
   }
 </style>
-<style id="nc-print-safe-css">
-  @media print {
-    @page {
-      size: A4 portrait;
-      margin: 7mm;
-    }
-
-    html, body {
-      width: auto !important;
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      overflow: visible !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    #nc-lang-btn,
-    #nc-mobile-drawer,
-    .scroll-top,
-    .back-to-top,
-    [class*="back-to-top"],
-    [id*="back-to-top"] {
-      display: none !important;
-    }
-
-    #nc-print-sheet,
-    #nc-print-sheet *,
-    [id*="print-sheet"],
-    [id*="print-sheet"] *,
-    [class*="cv-sheet"],
-    [class*="cv-sheet"] * {
-      visibility: visible !important;
-      opacity: 1 !important;
-    }
-
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="cv-sheet"] {
-      position: static !important;
-      transform: none !important;
-      max-width: 100% !important;
-      width: 100% !important;
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-      box-shadow: none !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
-    }
-  }
-</style>
 <script id="nc-print-btn-fix-js">
 (function () {
   function isDownloadTrigger(el) {
@@ -3466,20 +3414,55 @@
   }, true);
 })();
 </script>
-<style id="nc-print-final-fix">
+<style id="nc-print-clean-v1">
   @media print {
     @page {
       size: A4 portrait;
-      margin: 6mm;
+      margin: 4mm;
     }
 
     html, body {
-      background: #f5f0e6 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      background: #faf7f2 !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
-    /* Koyu boya gibi duran bloklari ve sahte katmanlari temizle */
+    #nc-lang-btn,
+    #nc-mobile-drawer,
+    .scroll-top,
+    .back-to-top,
+    [class*="back-to-top"],
+    [id*="back-to-top"] {
+      display: none !important;
+    }
+
+    #nc-print-sheet,
+    [id*="print-sheet"],
+    [class*="cv-sheet"],
+    .resume-sheet {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: 272mm !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      box-shadow: none !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+    }
+
+    /* Koyu blok / maske kiritisi */
     #nc-print-sheet *::before,
     #nc-print-sheet *::after,
     [id*="print-sheet"] *::before,
@@ -3490,83 +3473,17 @@
       display: none !important;
     }
 
-    #nc-print-sheet [class*="bar"],
-    #nc-print-sheet [class*="strip"],
-    #nc-print-sheet [class*="overlay"],
-    #nc-print-sheet [class*="mask"],
-    #nc-print-sheet [class*="backdrop"],
-    [id*="print-sheet"] [class*="bar"],
-    [id*="print-sheet"] [class*="strip"],
-    [id*="print-sheet"] [class*="overlay"],
-    [id*="print-sheet"] [class*="mask"],
-    [class*="cv-sheet"] [class*="bar"],
-    [class*="cv-sheet"] [class*="strip"],
-    [class*="cv-sheet"] [class*="overlay"] {
-      background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-      box-shadow: none !important;
-    }
-
-    /* Baslik metinlerinin koyu kutu altinda kalmasini engelle */
     #nc-print-sheet h1, #nc-print-sheet h2, #nc-print-sheet h3, #nc-print-sheet h4,
     [id*="print-sheet"] h1, [id*="print-sheet"] h2, [id*="print-sheet"] h3, [id*="print-sheet"] h4,
     [class*="cv-sheet"] h1, [class*="cv-sheet"] h2, [class*="cv-sheet"] h3, [class*="cv-sheet"] h4 {
       position: relative !important;
       z-index: 3 !important;
       background: transparent !important;
-      background-color: transparent !important;
       color: #26201b !important;
       -webkit-text-fill-color: #26201b !important;
-      opacity: 1 !important;
-      visibility: visible !important;
     }
 
-    /* Sol kolon ve sayfa zeminini A4 boyunca kesintisiz tamamla */
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="cv-sheet"] {
-      min-height: 278mm !important;
-      height: auto !important;
-      box-decoration-break: clone !important;
-      -webkit-box-decoration-break: clone !important;
-      background-color: #faf7f2 !important;
-    }
-
-    #nc-print-sheet aside,
-    #nc-print-sheet [class*="sidebar"],
-    #nc-print-sheet [class*="left"],
-    [id*="print-sheet"] aside,
-    [id*="print-sheet"] [class*="sidebar"],
-    [id*="print-sheet"] [class*="left"],
-    [class*="cv-sheet"] aside,
-    [class*="cv-sheet"] [class*="left"] {
-      background-color: #e9e2d5 !important;
-      min-height: 278mm !important;
-      box-decoration-break: clone !important;
-      -webkit-box-decoration-break: clone !important;
-    }
-  }
-</style>
-<style id="nc-print-single-page-fix">
-  @media print {
-    @page {
-      size: A4 portrait;
-      margin: 5mm;
-    }
-
-    html, body {
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: 282mm !important;
-      overflow: hidden !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
-    }
-
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="cv-sheet"],
+    /* Sol kolon zeminini icerik yuksekligine esitle */
     #nc-print-sheet aside,
     #nc-print-sheet [class*="sidebar"],
     #nc-print-sheet [class*="left"],
@@ -3576,153 +3493,12 @@
     [class*="cv-sheet"] aside,
     [class*="cv-sheet"] [class*="sidebar"],
     [class*="cv-sheet"] [class*="left"] {
+      background-color: #e6dfd3 !important;
+      height: 100% !important;
       min-height: 0 !important;
-      height: auto !important;
-      max-height: 274mm !important;
-      box-decoration-break: slice !important;
-      -webkit-box-decoration-break: slice !important;
-      page-break-inside: avoid !important;
-      break-inside: avoid !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
     }
   }
 </style>
-<style id="nc-print-bottom-fill-css">
-  @media print {
-    @page {
-      size: A4 portrait;
-      margin: 6mm;
-    }
-
-    html, body {
-      background-color: #faf7f2 !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    /* Sol kolon alt boslugunu ve sayfa zeminini A4 boyunca kesintisiz doldur */
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="cv-sheet"],
-    .resume-sheet {
-      position: relative !important;
-      min-height: 276mm !important;
-      background: linear-gradient(90deg, #e6dfd3 0%, #e6dfd3 34%, #faf7f2 34%, #faf7f2 100%) !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    #nc-print-sheet aside,
-    #nc-print-sheet [class*="sidebar"],
-    #nc-print-sheet [class*="left"],
-    [id*="print-sheet"] aside,
-    [id*="print-sheet"] [class*="sidebar"],
-    [id*="print-sheet"] [class*="left"],
-    [class*="cv-sheet"] aside,
-    [class*="cv-sheet"] [class*="sidebar"],
-    [class*="cv-sheet"] [class*="left"] {
-      background-color: transparent !important;
-      min-height: 100% !important;
-      align-self: stretch !important;
-    }
-  }
-</style>
-<style id="nc-print-final-polish">
-  @media print {
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="cv-sheet"],
-    .resume-sheet {
-      background: linear-gradient(90deg, #e6dfd3 0%, #e6dfd3 34%, #faf7f2 34%, #faf7f2 100%) !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    #nc-print-sheet [class*="header"],
-    [class*="cv-sheet"] [class*="header"],
-    .resume-sheet [class*="header"] {
-      background-color: #ebe4d6 !important;
-      border-bottom: 1.5px solid #c6a667 !important;
-    }
-  }
-</style>
-<style id="nc-ios-print-fit-css">
-  @media print {
-    @page {
-      size: A4 portrait;
-      margin: 4mm;
-    }
-
-    html, body {
-      height: auto !important;
-      max-height: none !important;
-      min-height: 0 !important;
-      overflow: visible !important;
-    }
-
-    #nc-print-sheet,
-    [id*="print-sheet"],
-    [class*="cv-sheet"],
-    .resume-sheet {
-      height: auto !important;
-      max-height: none !important;
-      min-height: 0 !important;
-      overflow: visible !important;
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-      break-after: avoid !important;
-      page-break-after: avoid !important;
-    }
-
-    /* Sayfa sonundaki bos/fazla kucuk bloklari yazdirmada gizle */
-    body > *:empty,
-    #nc-print-sheet > *:empty {
-      display: none !important;
-    }
-  }
-</style>
-<script id="nc-ios-print-fit-js">
-(function () {
-  function getSheet() {
-    return document.querySelector('#nc-print-sheet, [id*="print-sheet"], [class*="cv-sheet"], .resume-sheet');
-  }
-
-  function applyFit() {
-    var sheet = getSheet();
-    if (!sheet) return;
-    sheet.style.zoom = '';
-    sheet.style.transform = '';
-    sheet.style.transformOrigin = '';
-
-    var rect = sheet.getBoundingClientRect();
-    // Yaklasik A4 ic yuksekligi (px, 96dpi bazli)
-    var maxPx = 1040;
-    if (rect.height > maxPx) {
-      var ratio = Math.max(0.82, Math.min(1, maxPx / rect.height));
-      if ('zoom' in document.body.style && !/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-        sheet.style.zoom = ratio.toFixed(3);
-      } else {
-        sheet.style.transformOrigin = 'top center';
-        sheet.style.transform = 'scale(' + ratio.toFixed(3) + ')';
-        sheet.style.width = (100 / ratio).toFixed(2) + '%';
-      }
-    }
-  }
-
-  function resetFit() {
-    var sheet = getSheet();
-    if (!sheet) return;
-    sheet.style.zoom = '';
-    sheet.style.transform = '';
-    sheet.style.transformOrigin = '';
-    sheet.style.width = '';
-  }
-
-  window.addEventListener('beforeprint', applyFit);
-  window.addEventListener('afterprint', resetFit);
-})();
-</script>
 </body>
 </html>
 
