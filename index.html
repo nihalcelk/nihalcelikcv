@@ -3067,6 +3067,38 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
+<style id="nc-mobile-photo-fix">
+  @media (max-width: 768px) {
+    #anasayfa img,
+    .hero img,
+    .hero-photo img,
+    .profile-photo img,
+    [class*="hero"] img,
+    [class*="photo"] img,
+    [class*="avatar"] img {
+      width: auto !important;
+      max-width: 250px !important;
+      max-height: none !important;
+      height: auto !important;
+      object-fit: contain !important;
+      object-position: center top !important;
+      border-radius: 14px !important;
+      margin: 0 auto !important;
+      display: block !important;
+    }
+
+    #anasayfa .hero-photo,
+    #anasayfa .profile-photo,
+    #anasayfa [class*="photo"],
+    #anasayfa [class*="frame"] {
+      max-width: 270px !important;
+      height: auto !important;
+      aspect-ratio: auto !important;
+      overflow: visible !important;
+      margin: 16px auto !important;
+    }
+  }
+</style>
 </body>
 </html>
 
