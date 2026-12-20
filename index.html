@@ -1259,6 +1259,9 @@
   .cert-open-btn { max-width: 100% !important; white-space: normal !important; text-align: left !important; }
   @media (max-width: 960px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; } .site-header { background: rgba(34, 30, 27, 0.92) !important; backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; border-bottom: 1px solid rgba(181, 139, 85, 0.25) !important; } }
   @media (max-width: 640px) { html, body { overflow-x: hidden !important; max-width: 100% !important; } .cert-grid { grid-template-columns: 1fr !important; gap: 14px !important; } .cert-card { padding: 18px !important; width: 100% !important; } .site-header { padding-left: 16px !important; padding-right: 16px !important; } .doc-preview-box { min-height: 220px !important; } .doc-preview-box iframe { height: 60vh !important; min-height: 320px !important; } }
+
+  .doc-preview-box canvas { width: 100% !important; height: auto !important; display: block !important; border-radius: 6px !important; background: #fff !important; box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important; }
+  @media (max-width: 640px) { .doc-preview-box { min-height: auto !important; } }
 </style>
 </head>
 <body>
@@ -1809,18 +1812,18 @@
           if (isImg) {
             mediaHtml = '<div class="doc-preview-box"><img src="' + encodeURI(filePath.replace(/^\/+/, '')) + '" alt="' + title + '" /></div>';
           } else {
-            mediaHtml = '<div class="doc-preview-box"><iframe src="' + encodeURI(filePath.replace(/^\/+/, '')) + '" title="' + title + '" style="width:100%;height:520px;border:0;"></iframe></div>';
+            mediaHtml = '<div class="doc-preview-box" data-pdf-url="' + encodeURI(filePath.replace(/^\/+/, '')) + '"><iframe src="' + encodeURI(filePath.replace(/^\/+/, '')) + '" title="' + title + '" style="width:100%;height:520px;border:0;"></iframe></div>';
           }
           mediaHtml += '<div class="doc-actions-row"><a class="modal-doc-link" href="' + filePath + '" target="_blank" rel="noopener">Belgeyi Yeni Sekmede Aç →</a></div>';
         }
 
         const bodyHtml =
           '<p><strong>Kurum:</strong> ' + org + '</p>' +
-          '<p><strong>Tarih:</strong> ' + date + '</p>' +
+          (date ? '<p><strong>Tarih:</strong> ' + date + '</p>' : '') +
           '<p>' + note + '</p>' +
           mediaHtml;
 
-        showModal('Sertifika ve Katılım Belgesi', title, bodyHtml);
+        showModal('Sertifika ve Katılım Belgesi', title, bodyHtml); if (window.ncRenderPdfInModal) window.ncRenderPdfInModal();
       }
 
       const openBtn = card.querySelector('.cert-open-btn');
@@ -2310,6 +2313,8 @@
     }
   }
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script id="nc-pdf-mobile-js">(function(){var w="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";window.ncRenderPdfInModal=function(){if(location.protocol==="file:"||!window.pdfjsLib)return;var b=document.querySelector("#detailModal [data-pdf-url]");if(!b||b.getAttribute("data-pdf-done")==="1")return;var u=b.getAttribute("data-pdf-url");if(!u)return;b.setAttribute("data-pdf-done","1");try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=w;window.pdfjsLib.getDocument(u).promise.then(function(pdf){var h=document.createElement("div");h.style.cssText="width:100%;display:flex;flex-direction:column;gap:10px;";var bw=Math.max(b.clientWidth||320,260);var dpr=Math.min(window.devicePixelRatio||1,2);var ch=Promise.resolve();for(var n=1;n<=pdf.numPages;n++){(function(pn){ch=ch.then(function(){return pdf.getPage(pn).then(function(pg){var v1=pg.getViewport({scale:1});var vp=pg.getViewport({scale:(bw/v1.width)*dpr});var c=document.createElement("canvas");c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);c.style.cssText="width:100%;height:auto;display:block;";h.appendChild(c);return pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;});});})(n);}return ch.then(function(){b.innerHTML="";b.appendChild(h);});}).catch(function(){});}catch(e){}};})();</script>
 </body>
 </html>
 
